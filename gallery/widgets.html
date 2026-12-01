@@ -3482,7 +3482,7 @@ const UI = (() => {
   const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const fmtD = d => `${DOW[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
   const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  const day0 = (d = new Date()) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const day0 = (d = UI.now()) => new Date(d.getFullYear(), d.getMonth(), d.getDate());   /* today: the library's day (UI.today), or the real one */
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const fromIso = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
   const relDay = (d, today) => { const n = Math.round((d - today) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 1 ? `in ${n} days` : n === -1 ? 'yesterday' : `${-n} days ago`; };
@@ -4361,6 +4361,10 @@ const UI = (() => {
    UI.gantt + UI.initGantt         a Gantt chart: bars on a timeline by day, week or month; drag a bar to move it, its end to resize; today line and dependencies
    UI.mcal + UI.initMcal           a month calendar with records on their days; previous, next, today
    UI.heatmap                      a year of activity, one square a day, darker when busier */
+/* The day the library counts from: date fields ("3 days ago"), date ranges and month calendars. null = the real today.
+   A prototype with a fixed story date sets it once, e.g. UI.today = '2026-11-19', so every "x days ago" matches its data. */
+UI.today = null;
+UI.now = () => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(UI.today || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : new Date(); };
 (() => {
   const U = UI, e = U.esc, at = U.attrs, I = U.icon, cx = (...c) => c.filter(Boolean).join(' ');
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -4505,7 +4509,7 @@ const UI = (() => {
   /* opt: today (Date), onChange(fromIso, toIso) */
   U.initDaterange = (btn, opt = {}) => {
     if (btn._dr) return; btn._dr = 1;
-    const today = day(opt.today || new Date());
+    const today = day(opt.today || UI.now());
     btn.addEventListener('click', () => {
       let a = fromIso(btn.dataset.from), b = fromIso(btn.dataset.to), hov = null, view = new Date((a || today).getFullYear(), (a || today).getMonth(), 1);
       const month = v => { const y = v.getFullYear(), m = v.getMonth(), first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, n = Math.ceil((off + new Date(y, m + 1, 0).getDate()) / 7) * 7, st = add(first, -off), end = b || (a && hov) || null;
@@ -4716,7 +4720,7 @@ const UI = (() => {
   /* opt: today (Date), step (minutes between times, default 30), onChange('YYYY-MM-DDTHH:MM') */
   U.initDatetime = (field, opt = {}) => {
     const b = field.querySelector('.btnlike'); if (b._dt) return; b._dt = 1;
-    const today = opt.today ? new Date(opt.today.getFullYear(), opt.today.getMonth(), opt.today.getDate()) : new Date(new Date().setHours(0, 0, 0, 0));
+    const today = opt.today ? new Date(opt.today.getFullYear(), opt.today.getMonth(), opt.today.getDate()) : new Date(UI.now().setHours(0, 0, 0, 0));
     b.addEventListener('click', () => {
       const cur = fromDT(b.dataset.v); let sel = cur ? new Date(cur) : null, tm = cur ? [cur.getHours(), cur.getMinutes()] : null, view = new Date((sel || today).getFullYear(), (sel || today).getMonth(), 1);
       const sum = () => sel && tm ? dtText(new Date(sel.getFullYear(), sel.getMonth(), sel.getDate(), tm[0], tm[1])) : sel ? 'Now pick a time' : 'Pick a day';
@@ -5015,10 +5019,10 @@ const UI = (() => {
     return `<header class="mh"><b>${MONL[m - 1]} ${y}</b><span class="sp"></span>${o.today ? U.btn({ label: 'Today', size: 'sm', attrs: { 'data-mc': 'today' } }) : ''}${U.ib({ icon: I('left', 15), label: 'Previous month', size: 'sm', attrs: { 'data-mc': 'prev', 'data-tip': 'Previous month' } })}${U.ib({ icon: I('right', 15), label: 'Next month', size: 'sm', attrs: { 'data-mc': 'next', 'data-tip': 'Next month' } })}</header>
       <div class="wk">${WD.map(w => `<span>${w}</span>`).join('')}</div><div class="days">${cells}</div>`;
   };
-  U.mcal = (o = {}) => `<div class="ms-mcal"${at(o.attrs)}>${mcalIn(Object.assign({ events: [], month: (o.today || iso(new Date())).slice(0, 7) }, o))}</div>`;
+  U.mcal = (o = {}) => `<div class="ms-mcal"${at(o.attrs)}>${mcalIn(Object.assign({ events: [], month: (o.today || iso(UI.now())).slice(0, 7) }, o))}</div>`;
   /* opt: the same options as UI.mcal, plus onOpen(id), onDay(isoDate), onMonth('YYYY-MM'). Returns { set(newOptions) } */
   U.initMcal = (box, opt = {}) => {
-    if (box._mc) return box._mc; const o = Object.assign({ events: [], month: (opt.today || iso(new Date())).slice(0, 7) }, opt);
+    if (box._mc) return box._mc; const o = Object.assign({ events: [], month: (opt.today || iso(UI.now())).slice(0, 7) }, opt);
     const go = (m, dir) => { o.month = m; box.innerHTML = mcalIn(o); if (dir) U.anim(box.querySelector('.days'), [{ opacity: 0, transform: `translateX(${dir * 12}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: U.E }); if (opt.onMonth) opt.onMonth(m); };
     const shift = k => { const [y, m] = o.month.split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + k, 1)); go(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`, k); };
     box.addEventListener('click', ev => { const t = ev.target;
@@ -5032,7 +5036,7 @@ const UI = (() => {
 
   /* Activity heatmap: one square a day for the weeks up to `to`. values { 'YYYY-MM-DD': number }; unit: what the number counts (hours); weeks: how many (53 is a year) */
   U.heatmap = ({ to, values = {}, unit = 'hours', weeks = 53, note = '', attrs } = {}) => {
-    const end = dayN(to || iso(new Date())), endMon = end - ((new Date(end * 864e5).getUTCDay() + 6) % 7), start = endMon - (weeks - 1) * 7, vals = Object.values(values).filter(v => v > 0).sort((x, y) => x - y);
+    const end = dayN(to || iso(UI.now())), endMon = end - ((new Date(end * 864e5).getUTCDay() + 6) % 7), start = endMon - (weeks - 1) * 7, vals = Object.values(values).filter(v => v > 0).sort((x, y) => x - y);
     const q = k => vals.length ? vals[Math.min(vals.length - 1, Math.floor(vals.length * k))] : 0, cuts = [q(.25), q(.5), q(.75)];
     const lv = v => !v ? 0 : v <= cuts[0] ? 1 : v <= cuts[1] ? 2 : v <= cuts[2] ? 3 : 4, fmt = v => Number(v.toFixed(2)).toLocaleString('en-US');
     const mOf = w => new Date((start + w * 7) * 864e5).getUTCMonth();
