@@ -3588,11 +3588,8 @@ body.theme-light .x-att i{background:#eceef2}
 .x-att b{font-size:var(--ms-fs-body)}.x-att small{font-size:var(--ms-fs-caption);color:var(--ms-dim)}
 .x-cav>*{position:relative}.x-cav>:nth-child(1){z-index:4}.x-cav>:nth-child(2){z-index:3}.x-cav>:nth-child(3){z-index:2}.x-cav>:nth-child(4){z-index:1}
 /* a person's three conversations: with them, with their Autohuman, and theirs with yours */
-.x-dmtabs{display:flex;gap:2px;margin:12px 16px 0;padding:3px;border:1px solid var(--ms-line);border-radius:var(--ms-r-md);background:var(--ms-bg);width:max-content;max-width:calc(100% - 32px)}
-.x-dmtabs button{position:relative;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:var(--ms-r-sm);font-size:var(--ms-fs-sm);color:var(--ms-mute);white-space:nowrap;transition:background var(--ms-t-fast),color var(--ms-t-fast)}
-.x-dmtabs button:hover{color:var(--ms-text)}
-.x-dmtabs button.on{background:var(--ms-raise);color:var(--ms-text);box-shadow:0 0 0 1px var(--ms-line)}
-body.theme-light .x-dmtabs button.on{background:#fff;box-shadow:0 1px 2px rgba(20,24,34,.08),0 0 0 1px #e1e4ea}
+.x-dmtabs{margin:var(--ms-s-6) var(--ms-s-8) 0;width:max-content;max-width:calc(100% - 32px)}   /* the design system segmented control (.ms-seg) */
+.x-dmtabs>button{gap:7px}
 .x-dmtabs .x-pav,.x-dmtabs .x-av{flex:none}
 .x-dmti{width:18px;height:18px;flex:none;display:grid;place-items:center;border-radius:var(--ms-r-round);background:color-mix(in srgb,var(--ms-ah) 22%,transparent);color:#c7b0ff}
 body.theme-light .x-dmti{background:#efe7ff;color:#6b3fd1}
@@ -3665,7 +3662,6 @@ body.theme-light .x-canvas>.x-tabs{background:#eef0f3}
 .x-canvas .x-tab{position:relative;flex:none;align-self:stretch;height:auto;max-width:170px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 12px;margin:0 0 -1px;border:0;border-radius:0;border-inline-end:1px solid var(--ms-line);color:var(--ms-mute);font-size:var(--ms-fs-sm);font-weight:var(--ms-fw-regular);background:transparent;box-shadow:none;transition:background var(--ms-t-fast),color var(--ms-t-fast)}
 .x-canvas .x-tab:hover{background:color-mix(in srgb,var(--ms-text) 5%,transparent);color:var(--ms-text)}
 .x-canvas .x-tab.on{background:var(--ms-panel);color:var(--ms-text);font-weight:var(--ms-fw-regular);box-shadow:none;margin-inline-end:0}
-body.theme-light .x-canvas .x-tab.on{background:#fff;box-shadow:none}
 .x-canvas .x-tab.on .ti{opacity:1}
 .x-canvas .x-tab.pin{width:40px;max-width:none;padding:0;justify-content:center;margin:0;border-inline-end:1px solid var(--ms-line);color:var(--ms-mute)}
 /* pinned tabs keep their dividers and the strip's bottom line, even when open; the last one meets the separator */
@@ -3774,10 +3770,6 @@ body.theme-light .x-canvas .x-tgp .x-tab.on{background:var(--ms-panel)}
 .x-ph span{flex:1}
 .x-pb{flex:none;height:28px;display:flex;align-items:center;gap:7px;padding-inline:9px 11px;border:1px solid var(--ms-line);border-radius:var(--ms-r);background:var(--ms-raise);color:var(--ms-text);font-size:var(--ms-fs-sm)}
 .x-pb:hover{border-color:color-mix(in srgb,var(--x-accent) 55%,var(--ms-line))}
-.x-sw{width:34px;height:20px;flex:none;border-radius:var(--ms-r-md);background:var(--ms-raise);border:1px solid var(--ms-line);position:relative;transition:background var(--ms-t),border-color var(--ms-t)}
-.x-sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:var(--ms-r-round);background:var(--ms-mute);transition:transform var(--ms-t) var(--ease),background var(--ms-t)}
-.x-sw[aria-checked=true]{background:var(--x-accent);border-color:var(--x-accent)}
-.x-sw[aria-checked=true] i{transform:translateX(14px);background:var(--x-on)}
 .x-role{flex:none;font-style:normal;font-size:var(--ms-fs-caption);color:var(--ms-mute)}
 .x-av.lg,.x-av0.lg{width:32px;height:32px;font-size:var(--ms-fs-label)}
 .x-av.lg img{width:41px;height:41px;margin:-3px 0 0 -3px}
@@ -4844,10 +4836,7 @@ body.has-lw .dock{left:calc(50% + 182px);width:min(680px,calc(100vw - 396px))}
 .lw-gprev:hover .lw-gp{transform:scale(1.12)}
 .lw-gmeta{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px;min-width:0}
 .lw-gmeta b{font-size:var(--ms-fs-sm);font-weight:var(--ms-fw-medium);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lw-gsz{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:var(--ms-r);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);flex:none}
-.lw-gsz button{min-width:24px;height:20px;padding:0 6px;border-radius:var(--ms-r-xs);display:grid;place-items:center;font:inherit;font-size:var(--ms-fs-eyebrow);font-weight:var(--ms-fw-semibold);line-height:1;color:var(--ink3);transition:background .18s,color .18s}
-.lw-gsz button:hover{color:var(--ink)}
-.lw-gsz button[aria-pressed=true]{background:rgba(255,255,255,.14);color:var(--ink)}
+.lw-gsz{flex:none}   /* the design system segmented control (.ms-seg.xs) */
 .lw-gal{margin-top:18px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .lw-gal>p{padding:0 4px 10px;font-size:var(--ms-fs-sm);color:var(--ink2)}
 .lw-gstack{padding:0}
@@ -5508,14 +5497,9 @@ body.theme-light .x-hl .x-at,body.theme-light .x-at{color:color-mix(in srgb,var(
 .x-dmc .x-also{margin:2px 10px 4px}
 .x-dmc.rec{border-radius:14px}
 /* formatting bar over a selection */
-#xfmt{position:fixed;z-index:95;display:flex;gap:2px;padding:4px;border-radius:var(--ms-r-md);background:var(--ms-btn);border:1px solid #323743;box-shadow:0 12px 30px rgba(0,0,0,.45);color:#ededed;opacity:0;transform:translateY(4px) scale(.96);transition:opacity .16s,transform .22s var(--ms-e);pointer-events:none}
+#xfmt{position:fixed;z-index:95;display:flex;gap:2px;padding:4px;border-radius:var(--ms-r-md);background:var(--ms-pop);border:0;box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-pop-line),var(--ms-sh-pop);color:var(--ms-text);opacity:0;transform:translateY(4px) scale(.96);transition:opacity .16s,transform .22s var(--ms-e);pointer-events:none}
 #xfmt.on{opacity:1;transform:none;pointer-events:auto}
-#xfmt button{width:30px;height:28px;border-radius:var(--ms-r-sm);display:grid;place-items:center;font:inherit;font-size:var(--ms-fs-lg);color:inherit}
-#xfmt button:hover{background:#323743}
-#xfmt button.on{background:#3a4152;color:#fff}
-body.theme-light #xfmt{border-color:#e3e6ec;color:#1b1f27;box-shadow:0 12px 30px rgba(20,24,34,.16)}
-body.theme-light #xfmt button:hover{background:#f0f2f6}
-body.theme-light #xfmt button.on{background:#e4e9f5}
+#xfmt .ms-ib{font-size:var(--ms-fs-lg)}   /* design system icon buttons; the active format is .on (the tint) */
 /* group name */
 .x-gname{display:inline-flex;align-items:center;gap:4px;max-width:100%}
 .x-gname .x-ib{opacity:.6}.x-gname .x-ib:hover{opacity:1}
@@ -5893,15 +5877,12 @@ body.xc-room #xcall .xc.pip{opacity:0;transform:translateY(12px) scale(.96);poin
 .x-mlbl{margin:4px 8px 2px;font-size:var(--ms-fs-eyebrow);font-weight:var(--ms-fw-medium);color:var(--ms-dim);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .x-menu button b{flex:1;text-align:start;font-weight:var(--ms-fw-medium)}
 .x-mct{font-style:normal;font-size:var(--ms-fs-label);color:var(--ms-dim)}
-.x-msw{position:relative;display:block;flex:none;width:28px;height:16px;border-radius:var(--ms-r-pill);background:var(--ms-line);transition:background var(--ms-t)}
-.x-msw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:var(--ms-r-round);background:#fff;transition:transform var(--ms-t) var(--ease)}
-.x-msw.on{background:var(--x-accent)}.x-msw.on::after{transform:translateX(12px)}
 .x-mseg{display:flex;gap:2px;margin:4px 2px 4px;padding:3px;border-radius:var(--ms-r-md);background:var(--ms-bg);border:1px solid var(--ms-line)}
 .x-menu .x-mseg button{flex:1;justify-content:center;height:28px;padding:0;border-radius:var(--ms-r-sm);font-size:var(--ms-fs-caption);color:var(--ms-mute);transition:background var(--ms-t-fast),color var(--ms-t-fast)}
 .x-menu .x-mseg button.on{background:var(--ms-raise);color:var(--ms-text);box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .x-o3me{flex:none;font-style:normal;height:18px;padding:0 7px;border-radius:var(--ms-r-pill);display:inline-flex;align-items:center;font-size:var(--ms-fs-eyebrow);font-weight:var(--ms-fw-semibold);color:var(--x-on);background:var(--x-accent);margin-inline-end:6px}
 .x-sdlg header{display:flex;align-items:center;gap:10px}.x-sdlg header b{flex:1}
-.x-sdsw{display:flex;flex:none;padding:6px;margin:-6px;border-radius:var(--ms-r-pill)}.x-sdsw .x-msw{width:34px;height:20px}.x-sdsw .x-msw::after{width:16px;height:16px}.x-sdsw .x-msw.on::after{transform:translateX(14px)}
+.x-sdsw{display:flex;flex:none;padding:6px;margin:-6px;border-radius:var(--ms-r-pill)}
 .x-sdot2{width:12px;height:12px;border-radius:var(--ms-r-round);flex:none}
 .x-sdlg>.x-dnote{margin:4px 0 6px}
 .x-sds{margin-top:16px}.x-sds h4{margin:0 0 8px;font-size:var(--ms-fs-label);font-weight:var(--ms-fw-medium);color:var(--ms-dim);letter-spacing:.02em}.x-sds h4 em{font-style:normal;margin-inline-start:4px}
@@ -6097,7 +6078,7 @@ body.theme-light .x-shdate input{color-scheme:light}
 .x-shpick{margin-top:8px;padding-top:8px;border-top:1px solid var(--ms-line);max-height:220px;overflow:auto}.x-shpick p{margin:8px 0 2px;font-size:var(--ms-fs-eyebrow);color:var(--ms-dim)}.x-shpick small{font-size:var(--ms-fs-caption);color:var(--ms-dim)}
 .x-shdlg footer{display:flex;align-items:center;gap:8px}.x-shdlg footer .sp{flex:1}.x-shdlg footer .x-dgo{display:inline-flex;align-items:center;gap:6px}
 body.nowid .hello,body.nowid #lwcol{display:none!important}
-.setp .sw,.x-sw,.x-msw{border-radius:var(--ms-r-pill)!important;corner-shape:round!important}.setp .sw::after,.x-sw i,.x-msw::after{corner-shape:round!important}
+.setp .sw{border-radius:var(--ms-r-pill)!important;corner-shape:round!important}.setp .sw::after{corner-shape:round!important}
 .x-thp{position:relative}
 .x-pwh{position:absolute;top:0;bottom:0;width:10px;z-index:30;cursor:col-resize;touch-action:none}
 .x-pwh.r{right:-5px}.x-pwh.l{left:-5px}
@@ -6167,8 +6148,6 @@ body .ws.ws,body .x-pop.x-pop,body .x-dlgwrap.x-dlgwrap,body #tw{--x-on:oklch(fr
 .x-seg2 button[aria-pressed=true],.tw-seg button[aria-pressed=true],.x-evtype button[aria-pressed=true]{font-weight:var(--ms-fw-medium)}
 .ar-sph .tw-seg button{height:24px;border-radius:var(--ms-r-xs);font-size:var(--ms-fs-caption)}
 /* switches: one size, 34 × 20 with a 14px knob */
-.x-msw{width:34px;height:20px;border:1px solid var(--ms-line);box-sizing:border-box}.x-msw::after{left:2px;top:2px;width:14px;height:14px;background:var(--ms-mute)}
-.x-msw.on{border-color:var(--x-accent)}.x-msw.on::after{transform:translateX(14px);background:var(--x-on)}
 /* buttons: 32px / radius 8 for regular actions, 36px / radius 10 for the big one in a card */
 .tw-btn{height:32px;border-radius:var(--ms-r)}.tw-btn.round{width:32px}
 .xc-rq{border-radius:var(--ms-r)}
@@ -6930,7 +6909,8 @@ body.m-boot>:not(#ws){visibility:hidden}
 #ws.mob #wsMenu [data-a=leave],#ws.mob #wsMenu [data-a=leave]+hr{display:none}
 
 /* the tabs above a chat (the person · their Autohuman · yours): plain words with an underline, like a phone's tabs */
-#ws.mob .x-dmtabs{display:flex;gap:0;margin:0;padding:0 var(--ms-s-2);border:0;border-bottom:1px solid var(--ms-line);border-radius:0;background:none;overflow-x:auto;scrollbar-width:none}
+#ws.mob .x-dmtabs>.thumb{display:none}
+#ws.mob .x-dmtabs{display:flex;gap:0;margin:0;box-shadow:inset 0 -1px 0 var(--ms-line);isolation:auto;padding:0 var(--ms-s-2);border:0;border-bottom:1px solid var(--ms-line);border-radius:0;background:none;overflow-x:auto;scrollbar-width:none}
 #ws.mob .x-dmtabs button{position:relative;flex:1 0 auto;height:var(--ms-h-button);display:flex;align-items:center;justify-content:center;gap:var(--ms-s-2);padding:0 var(--ms-s-2);border:0;border-radius:0;background:none!important;box-shadow:none!important;color:var(--ms-mute);font-size:var(--ms-fs-caption);font-weight:var(--ms-fw-medium);transition:color var(--ms-t-fast)}
 #ws.mob .x-dmtabs button.on{color:var(--ms-text);font-weight:var(--ms-fw-semibold)}
 #ws.mob .x-dmtabs button.on::after{content:"";position:absolute;left:var(--ms-s-3);right:var(--ms-s-3);bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ms-accent)} /* lint-allow: rounds the underline */
@@ -7587,14 +7567,6 @@ body:is(.theme-light,:not(.theme-light)) :is(.x-seg,.x-seg2,.tw-seg):has(>.thumb
 :is(.x-seg,.x-seg2,.tw-seg)>.thumb{position:absolute;z-index:0;top:3px;left:0;width:0;height:calc(100% - 6px);border-radius:var(--ms-r-sm);background:var(--ms-thumb);pointer-events:none;
   box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-thumb-line),0 1px 3px color-mix(in srgb,var(--ms-black) 22%,transparent);transition:transform .32s var(--ms-e),width .32s var(--ms-e)}
 .x-seg2>.thumb,.ar-sph .tw-seg>.thumb{border-radius:var(--ms-r-xs)}
-/* switch: a recessed track, a knob that stretches while pressed; the accent and a white knob when on */
-body:is(.theme-light,:not(.theme-light)) .x-msw{width:36px;height:22px;border:0;background:var(--ms-track);box-shadow:var(--ms-sh-inset),0 0 0 1px var(--ms-line);transition:background-color var(--ms-t),box-shadow var(--ms-t)}
-body:is(.theme-light,:not(.theme-light)) .x-msw::after{left:3px;top:3px;width:16px;height:16px;background:var(--ms-knob);box-shadow:0 1px 2px color-mix(in srgb,var(--ms-black) 35%,transparent);transition:transform .28s var(--ms-e),width .18s var(--ms-e),background-color var(--ms-t)}
-body.theme-light .x-msw::after{background:var(--ms-white)}
-body:is(.theme-light,:not(.theme-light)) .x-msw.on{background:var(--x-accent);box-shadow:inset 0 1px 1px color-mix(in srgb,var(--ms-black) 15%,transparent),0 0 0 1px color-mix(in srgb,var(--x-accent) 72%,var(--ms-black))}
-body:is(.theme-light,:not(.theme-light)) .x-msw.on::after{transform:translateX(14px);background:var(--ms-white)}
-body:is(.theme-light,:not(.theme-light)) .x-msw:active::after{width:20px}
-body:is(.theme-light,:not(.theme-light)) .x-msw.on:active::after{transform:translateX(10px)}
 /* checkboxes: the field fill, a stronger ring; checked is the accent with a lit edge */
 body:is(.theme-light,:not(.theme-light)) :is(.ws,.x-pop,.x-dlgwrap,#tw) input[type=checkbox]{border:0;background-color:var(--ms-field);background-size:12px 12px;box-shadow:var(--ms-sh-inset),0 0 0 1px var(--ms-line-strong);transition:background-color var(--ms-t-fast),box-shadow var(--ms-t-fast)}
 body:is(.theme-light,:not(.theme-light)) :is(.ws,.x-pop,.x-dlgwrap,#tw) input[type=checkbox]:checked{background-color:var(--x-accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ms-white) 20%,transparent),0 0 0 1px color-mix(in srgb,var(--x-accent) 72%,var(--ms-black))}
@@ -7632,6 +7604,9 @@ body:is(.theme-light,:not(.theme-light)) .x-comp.x-float:focus-within{box-shadow
 .x-menu.x-mem .x-memh small{margin-top:var(--ms-s-1);font-size:var(--ms-fs-chat)}
 .x-menu.x-mem .x-mstat{gap:var(--ms-s-2);padding:var(--ms-s-4) 0 var(--ms-s-2)}
 .x-menu.x-mem .x-mstat button{height:var(--ms-h-big);padding:0 var(--ms-s-6);gap:var(--ms-s-4);font-size:var(--ms-fs-title)}
+/* the picked status: the design system's selected look (a tint fill, medium text, no outline), like the Settings list */
+.x-menu .x-mstat button:hover{background:var(--ms-hover);color:var(--ms-text)}
+.x-menu .x-mstat button.on{background:var(--ms-tint);border-color:transparent;color:var(--ms-text);font-weight:var(--ms-fw-medium)}
 .x-menu.x-mem .x-mcstr{padding:var(--ms-s-2) 0}
 .x-menu.x-mem .x-mcstr .x-mcst{height:var(--ms-h-big);padding:0 var(--ms-s-6);font-size:var(--ms-fs-title)}
 .x-menu.x-mem hr{margin:var(--ms-s-4) calc(-1 * var(--ms-s-4))}
@@ -7820,8 +7795,6 @@ body:is(.theme-light,:not(.theme-light)) .x-appt:hover{border-color:transparent;
   body.lx .lw-gal{background:var(--ms-panel);border:1px solid var(--ms-line);box-shadow:inset 0 1px 0 var(--ms-edge),var(--ms-sh-pop);-webkit-backdrop-filter:none;backdrop-filter:none}
   body.lx .lw-top{background:var(--ms-panel)}
   body.lx .lw-gprev .lw-gp{box-shadow:var(--ms-sh-1)}
-  body.lx .lw-gsz{background:var(--ms-bg);border-color:var(--ms-line)}
-  body.lx .lw-gsz button[aria-pressed=true]{background:var(--ms-panel);color:var(--ms-text);box-shadow:0 0 0 1px var(--ms-line)}
   body.lx .lw-editb,body.lx .lw-done{background:var(--ms-panel);border-color:var(--ms-line);color:var(--ms-mute)}
   body.lx .lw-editb:hover,body.lx .lw-done:hover{background:var(--ms-hover);color:var(--ms-text)}
 
@@ -9343,6 +9316,270 @@ body.m-boot>#login{visibility:visible}   /* phones hide everything but the space
 .apx-pb .ms-stages .bar li,.apx-pb .ms-stages .bar li:last-child{min-width:0;flex:1 1 0;padding-inline-end:var(--ms-s-3)}
 .apx-pb .ms-stages .bar li>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .apx-pb .ms-stages .bar li b,.apx-pb .ms-stages .bar li small{white-space:normal}
+/* ---------- Settings dialog (55-settings.js) ----------
+   Desktop: one dialog, 1040 wide, a 248px list on the left (search, You · Auto · Organization) and the page on the right.
+   Phones (820 and narrower): full screen like a native settings app. The list shows first; a page slides in from the right with Back. */
+.ms-dlg.st-dlg{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(700px,calc(100vh - 48px));max-height:none;padding:0;overflow:hidden}
+.st-nav{display:flex;flex-direction:column;min-height:0;border-inline-end:1px solid var(--ms-line);background:var(--ms-sunken)}
+.st-navtop{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--ms-s-5);padding:var(--ms-s-8) var(--ms-s-6) var(--ms-s-5) var(--ms-s-8)}
+.st-navtop b{font-size:var(--ms-fs-title);font-weight:var(--ms-fw-semibold)}
+.st-navtop .ms-search{grid-column:1/-1}
+.st-nav .st-x{display:none}
+.st-nav-l{flex:1;min-height:0;overflow-y:auto;padding:0 var(--ms-s-5) var(--ms-s-8)}
+.st-grp{display:flex;align-items:center;gap:var(--ms-s-4);padding:var(--ms-s-7) var(--ms-s-4) var(--ms-s-3);font-size:var(--ms-fs-caption);font-weight:var(--ms-fw-medium);color:var(--ms-dim)}
+.st-grp .ms-tag{height:18px;font-size:var(--ms-fs-caption)} /* lint-allow: small group tag */
+.st-ni{display:flex;align-items:center;gap:var(--ms-s-5);width:100%;height:var(--ms-h-control);padding:0 var(--ms-s-4);border-radius:var(--ms-r);color:var(--ms-mute);font-size:var(--ms-fs-control);text-align:start;
+  transition:background-color var(--ms-t-fast),color var(--ms-t-fast)}
+.st-ni:hover{background:var(--ms-hover);color:var(--ms-text)}
+.st-ni{position:relative}
+.st-ni::before{content:"";position:absolute;inset-inline-start:0;top:var(--ms-s-3);bottom:var(--ms-s-3);width:3px;border-radius:var(--ms-r-pill);background:var(--ms-accent-ink);opacity:0;transform:scaleY(.4);transition:opacity var(--ms-t-fast),transform var(--ms-t) var(--ms-e)}
+.st-ni[aria-current=page]{background:var(--ms-tint);color:var(--ms-text);font-weight:var(--ms-fw-semibold)}
+.st-ni[aria-current=page]::before{opacity:1;transform:none}
+.st-ni[aria-current=page]>svg:first-child{color:var(--ms-tint-text)}
+.st-ni>svg{flex:none;width:16px;height:16px}
+.st-ni>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-ni>em{font-style:normal;font-size:var(--ms-fs-caption);color:var(--ms-dim);font-variant-numeric:tabular-nums}
+.st-ni>em.warn{min-width:18px;padding:0 var(--ms-s-2);border-radius:var(--ms-r-pill);background:var(--ms-tint);color:var(--ms-tint-text);text-align:center;font-weight:var(--ms-fw-medium)}
+.st-ni>svg:last-child:not(:first-child){width:14px;height:14px;color:var(--ms-dim)}
+.st-nomatch{padding:var(--ms-s-6) var(--ms-s-4);font-size:var(--ms-fs-sm);color:var(--ms-dim)}
+
+.st-body{display:flex;flex-direction:column;min-width:0;min-height:0}
+.st-bhead{display:flex;align-items:center;gap:var(--ms-s-4);height:52px;flex:none;padding:0 var(--ms-s-6) 0 var(--ms-s-10)} /* lint-allow: header bar */
+.st-crumb{flex:1;font-size:var(--ms-fs-sm);color:var(--ms-dim)}
+.st-back{display:none}
+.st-content{flex:1;min-height:0;overflow-y:auto;padding:var(--ms-s-2) var(--ms-s-10) var(--ms-s-12);scroll-padding-bottom:80px}
+.st-content>*{max-width:720px}
+
+.st-ph{display:flex;align-items:flex-start;gap:var(--ms-s-8);margin-bottom:var(--ms-s-9)}
+.st-ph>div:first-child{flex:1;min-width:0}
+.st-ph h1{margin:0;font-size:var(--ms-fs-page);font-weight:var(--ms-fw-semibold);letter-spacing:-.01em}
+.st-ph p{margin:var(--ms-s-2) 0 0;font-size:var(--ms-fs-control);line-height:1.5;color:var(--ms-mute)}
+.st-ph .acts,.st-sh .acts{display:flex;gap:var(--ms-s-4);flex:none}
+.st-sec{margin-top:var(--ms-s-10)}
+.st-ph+.st-sec,.st-ph+.st-stats,.st-ph+.st-note,.st-ph+.st-tools{margin-top:0}
+.st-sec.st-top{margin-top:var(--ms-s-10)}
+.st-sh{display:flex;align-items:flex-end;gap:var(--ms-s-6);margin-bottom:var(--ms-s-5)}
+.st-sh>div{flex:1;min-width:0}
+.st-sh h3{margin:0;font-size:var(--ms-fs-body);font-weight:var(--ms-fw-semibold)}
+.st-sh p{margin:var(--ms-s-1) 0 0;font-size:var(--ms-fs-sm);line-height:1.45;color:var(--ms-dim)}
+.st-cnt{margin-inline-start:var(--ms-s-2);font-style:normal;font-weight:var(--ms-fw-regular);color:var(--ms-dim);font-variant-numeric:tabular-nums}
+
+/* a card: 1px outline, lit top edge, no shadow */
+.st-card{border-radius:var(--ms-r-lg);background:var(--ms-panel);box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line);overflow:hidden}
+.st-card.st-gap{margin-bottom:var(--ms-s-5)}
+.st-row{display:flex;align-items:center;gap:var(--ms-s-6);min-height:var(--ms-h-row);padding:var(--ms-s-6) var(--ms-s-7)}
+.st-card>.st-row+.st-row,.st-card>.st-row+.st-dim>.st-row,.st-card .st-dim>.st-row+.st-row,.st-card>*+.st-det,.st-det>.st-row,.st-card>.st-dim+.st-row{border-top:1px solid var(--ms-line)}
+.st-row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ms-s-1)}
+.st-row .t b{font-size:var(--ms-fs-control);font-weight:var(--ms-fw-medium);line-height:1.4}
+.st-row .t small{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ms-s-2) var(--ms-s-4);font-size:var(--ms-fs-sm);line-height:1.45;color:var(--ms-dim)}
+.st-row .end{display:flex;align-items:center;gap:var(--ms-s-4);flex:none}
+.st-mute{font-size:var(--ms-fs-sm);color:var(--ms-dim)}
+.st-b{font-size:var(--ms-fs-control);font-weight:var(--ms-fw-semibold)}
+.st-inline{display:flex;flex-direction:column;gap:var(--ms-s-6);padding:var(--ms-s-7);border-top:1px solid var(--ms-line);background:var(--ms-sunken)}
+.st-form{display:grid;gap:var(--ms-s-6);max-width:420px;align-content:start}
+.st-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--ms-s-6);align-items:start}
+.st-btns{display:flex;justify-content:flex-end;gap:var(--ms-s-4);flex-wrap:wrap}
+.st-list{margin:0;padding-inline-start:var(--ms-s-9);font-size:var(--ms-fs-control);line-height:1.7;color:var(--ms-mute)}
+.st-ok{margin-top:var(--ms-s-2)}
+
+.st-note{display:flex;gap:var(--ms-s-5);align-items:flex-start;margin:var(--ms-s-6) 0;padding:var(--ms-s-6) var(--ms-s-7);border-radius:var(--ms-r-lg);background:var(--ms-sunken);box-shadow:0 0 0 1px var(--ms-line);font-size:var(--ms-fs-sm);line-height:1.5;color:var(--ms-mute)}
+.st-note>svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--ms-dim)}
+.st-note.warn{background:color-mix(in srgb,var(--ms-amber) 8%,var(--ms-panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--ms-amber) 28%,var(--ms-line))}
+.st-note.warn>svg{color:var(--ms-warn-text)}
+.st-fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--ms-t) var(--ms-e),opacity var(--ms-t)}
+.st-fold>*{min-height:0;overflow:hidden}
+.st-fold.gone{grid-template-rows:0fr;opacity:0}
+.st-fold.gone>.st-note{margin-block:0}
+.st-dim{transition:opacity var(--ms-t)}
+.st-dim.off{opacity:.45;pointer-events:none}
+
+.st-empty{display:grid;justify-items:center;gap:var(--ms-s-2);padding:var(--ms-s-11) var(--ms-s-8);text-align:center}
+.st-empty b{font-size:var(--ms-fs-control);font-weight:var(--ms-fw-semibold)}
+.st-empty span{font-size:var(--ms-fs-sm);color:var(--ms-dim)}
+.st-more{display:flex;justify-content:center;margin-top:var(--ms-s-6)}
+.st-foot{margin:var(--ms-s-5) 0 0;text-align:center;font-size:var(--ms-fs-sm);color:var(--ms-dim)}
+
+.st-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ms-s-4);margin-bottom:var(--ms-s-5)}
+.st-tools .sp{flex:1}
+.st-tools .ms-select{width:auto}
+.st-apptools{margin-bottom:var(--ms-s-6)}
+.st-apptools .st-srch{flex:0 1 260px} /* lint-allow: search width beside the tabs */
+.st-apptools .ms-seg .st-cnt{margin-inline-start:var(--ms-s-3)}
+.st-narrow{display:none}
+.st-srch{flex:1 1 220px;max-width:320px}
+.st-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:var(--ms-s-6);padding:2px;margin-inline:-2px;scroll-padding-inline:var(--ms-s-8);-webkit-mask-image:linear-gradient(90deg,var(--ms-black) calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,var(--ms-black) calc(100% - 32px),transparent)} /* one row that scrolls sideways */
+.st-chips::-webkit-scrollbar{display:none}
+.st-chips>.ms-chip{flex:none}
+.st-chips .ms-chip em{margin-inline-start:var(--ms-s-2);font-style:normal;color:var(--ms-dim);font-variant-numeric:tabular-nums}
+.st-chk{display:grid;place-items:center;flex:none}
+.st-chk input{width:16px;height:16px;margin:0;accent-color:var(--ms-accent)}
+
+.st-savebar{position:sticky;bottom:0;display:flex;align-items:center;gap:var(--ms-s-4);margin-top:var(--ms-s-8);padding:var(--ms-s-5) var(--ms-s-5) var(--ms-s-5) var(--ms-s-7);border-radius:var(--ms-r-lg);
+  background:var(--ms-raise);box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line-strong);font-size:var(--ms-fs-control);
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--ms-t),transform var(--ms-t) var(--ms-e)}
+.st-savebar>span{flex:1}
+.st-savebar.on{opacity:1;transform:none;pointer-events:auto}
+
+/* stats */
+.st-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ms-s-5);margin-bottom:var(--ms-s-8)}
+.st-stat{display:flex;flex-direction:column;gap:var(--ms-s-2);padding:var(--ms-s-6) var(--ms-s-7);border-radius:var(--ms-r-lg);background:var(--ms-panel);box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line)}
+.st-stat small{font-size:var(--ms-fs-sm);color:var(--ms-dim)}
+.st-stat b{font-size:var(--ms-fs-lg);font-weight:var(--ms-fw-semibold);font-variant-numeric:tabular-nums}
+.st-stat b.sm{font-size:var(--ms-fs-control)}
+.st-stat b span,.st-stat>span{font-size:var(--ms-fs-sm);font-weight:var(--ms-fw-regular);color:var(--ms-dim)}
+.st-bar{display:block;height:4px;margin-top:var(--ms-s-2);border-radius:var(--ms-r-pill);background:var(--ms-track);overflow:hidden}
+.st-bar>i{display:block;height:100%;border-radius:inherit;background:var(--ms-accent);transition:width var(--ms-t) var(--ms-e)}
+.st-bar.sm{width:120px}
+
+/* tables */
+.st-tbl{width:100%;border-collapse:collapse;font-size:var(--ms-fs-control)}
+.st-tbl th{padding:var(--ms-s-5) var(--ms-s-7);text-align:start;font-size:var(--ms-fs-sm);font-weight:var(--ms-fw-medium);color:var(--ms-dim);border-bottom:1px solid var(--ms-line)}
+.st-tbl td{padding:var(--ms-s-5) var(--ms-s-7);vertical-align:middle;font-variant-numeric:tabular-nums}
+.st-tbl tr+tr td{border-top:1px solid var(--ms-line)}
+.st-tbl td small{display:block;font-size:var(--ms-fs-sm);color:var(--ms-dim)}
+.st-tbl .r{text-align:end;white-space:nowrap}
+.st-tbl .r .ms-btn+.ms-btn{margin-inline-start:var(--ms-s-3)}
+.st-sub{background:var(--ms-sunken)}
+.st-tags{display:flex;flex-wrap:wrap;gap:var(--ms-s-3);margin-top:var(--ms-s-4)}
+.st-pedit{display:flex;align-items:flex-end;gap:var(--ms-s-6);flex-wrap:wrap}
+.st-pedit .ms-field{flex:0 1 260px}
+
+/* tools groups */
+.st-det>summary{list-style:none;cursor:pointer}
+.st-det>summary::-webkit-details-marker{display:none}
+.st-det>summary:hover{background:var(--ms-hover)}
+.st-chev svg{width:16px;height:16px;color:var(--ms-dim);transition:transform var(--ms-t-fast) var(--ms-e)}
+.st-det[open] .st-chev svg{transform:rotate(90deg)}
+.st-det>.st-row:not(:first-child){padding-inline-start:var(--ms-s-11)}
+
+/* connected apps */
+.st-logo{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:var(--ms-r);background:var(--ms-raise);box-shadow:0 0 0 1px var(--ms-line);color:var(--ms-text)} /* lint-allow: logo tile */
+.st-logo svg{width:18px;height:18px}
+.st-logo.lg{width:var(--ms-h-tap);height:var(--ms-h-tap);border-radius:var(--ms-r-lg)}
+.st-logo.lg svg{width:24px;height:24px}
+.st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ms-s-4)}
+.st-tile{display:flex;align-items:flex-start;gap:var(--ms-s-6);padding:var(--ms-s-6);border-radius:var(--ms-r-lg);background:var(--ms-panel);box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line);transition:box-shadow var(--ms-t-fast)}
+.st-tile:hover{box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line-strong)}
+.st-tile .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ms-s-1)}
+.st-tile .tn{align-self:flex-start;font-size:var(--ms-fs-control);font-weight:var(--ms-fw-semibold);text-align:start}
+.st-tile .tn:hover{text-decoration:underline;text-underline-offset:3px}
+.st-tile small{font-size:var(--ms-fs-sm);line-height:1.45;color:var(--ms-dim)}
+.st-tile .tnr{display:flex;align-items:center;gap:var(--ms-s-4);min-width:0;height:var(--ms-h-tag)}
+.st-tile .tnr .tn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-tile .ta{flex:none}
+.st-backl{margin:0 0 var(--ms-s-6) calc(-1 * var(--ms-s-4))}
+.st-backl svg{width:16px;height:16px}
+.st-ahead{display:flex;align-items:center;gap:var(--ms-s-7);margin-bottom:var(--ms-s-8)}
+.st-ahead .t{flex:1;min-width:0}
+.st-ahead h2{margin:0;font-size:var(--ms-fs-page);font-weight:var(--ms-fw-semibold)}
+.st-ahead small{font-size:var(--ms-fs-sm);color:var(--ms-dim)}
+.st-ahead .end{display:flex;gap:var(--ms-s-4);flex-wrap:wrap}
+
+/* something just added fades in */
+.st-in{animation:st-in .32s var(--ms-e) both}
+@keyframes st-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ---------- phones: full screen, list first, then the page slides in ---------- */
+@media (max-width:820px){
+  .st-scrim{padding:0;place-items:stretch}
+  .ms-dlg.st-dlg{display:block;position:relative;width:100%!important;height:100%;max-height:none;border:0;border-radius:0;background:var(--ms-bg);transform:translateY(24px);opacity:0;
+    transition:transform 380ms var(--ms-e-sheet),opacity 240ms var(--ms-e)}
+  .st-scrim.on .ms-dlg.st-dlg{transform:none;opacity:1}
+  .st-nav,.st-body{position:absolute;inset:0;background:var(--ms-bg);transition:transform 380ms var(--ms-e-sheet),opacity 380ms var(--ms-e-sheet)}
+  .st-nav{border:0}
+  .st-body{transform:translateX(100%)}
+  .st-dlg[data-view=page] .st-body{transform:none}
+  .st-dlg[data-view=page] .st-nav{transform:translateX(-30%);opacity:.6;pointer-events:none}
+  .st-navtop{padding:calc(var(--ms-s-6) + env(safe-area-inset-top)) var(--ms-s-6) var(--ms-s-6) var(--ms-s-8)}
+  .st-navtop b{font-size:var(--ms-fs-phone-title)}
+  .st-nav .st-x{display:grid}
+  .st-navtop{grid-template-columns:auto 1fr;gap:var(--ms-s-2) var(--ms-s-4)}
+  .st-x,.st-back{width:var(--ms-h-tap);height:var(--ms-h-tap);margin-inline-start:calc(-1 * var(--ms-s-4));color:var(--ms-text)}
+  .st-x svg,.st-back svg{width:26px;height:26px} /* lint-allow: phone back chevron */
+  .st-bhead>[data-x=close]{display:none}
+  .st-bhead::after{content:"";width:var(--ms-h-tap);flex:none}
+  .st-navtop .ms-search{height:var(--ms-h-tap);border-radius:var(--ms-r-lg)}
+  .st-navtop .ms-search input{font-size:var(--ms-fs-phone)}
+  .st-nav-l{padding:0 var(--ms-s-6) calc(var(--ms-s-10) + env(safe-area-inset-bottom))}
+  .st-grp{padding:var(--ms-s-8) var(--ms-s-4) var(--ms-s-4)}
+  .st-ni{height:var(--ms-h-tap);padding:0 var(--ms-s-6);border-radius:0;background:var(--ms-panel);font-size:var(--ms-fs-phone);color:var(--ms-text)}
+  .st-grp+.st-ni{border-radius:var(--ms-r-lg) var(--ms-r-lg) 0 0}
+  .st-ni:has(+.st-grp),.st-ni:has(+.st-nomatch){border-radius:0 0 var(--ms-r-lg) var(--ms-r-lg)}
+  .st-grp+.st-ni:has(+.st-grp),.st-grp+.st-ni:has(+.st-nomatch){border-radius:var(--ms-r-lg)}
+  .st-ni+.st-ni{box-shadow:inset 0 1px 0 var(--ms-line)}
+  .st-ni[aria-current=page]{background:var(--ms-panel);font-weight:var(--ms-fw-regular);box-shadow:none}
+  .st-ni::before{display:none}
+  .st-ni+.st-ni[aria-current=page]{box-shadow:inset 0 1px 0 var(--ms-line)}
+  .st-ni>svg:first-child{width:20px;height:20px;color:var(--ms-mute)} /* lint-allow: phone list icon */
+  .st-ni::after{content:"";width:8px;height:8px;flex:none;margin-inline-end:var(--ms-s-2);border:solid var(--ms-dim);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+  .st-ni>svg:last-child:not(:first-child){display:none}
+  .st-body{display:flex}
+  .st-bhead{height:auto;padding:calc(var(--ms-s-4) + env(safe-area-inset-top)) var(--ms-s-4) var(--ms-s-4)}
+  .st-back{display:grid}
+  .st-crumb{text-align:center;font-size:var(--ms-fs-phone);font-weight:var(--ms-fw-semibold);color:var(--ms-text)}
+  .st-content{padding:var(--ms-s-4) var(--ms-s-6) calc(var(--ms-s-12) + env(safe-area-inset-bottom))}
+  .st-ph{flex-direction:column;gap:var(--ms-s-5)}
+  .st-ph h1{display:none}
+  .st-ph p{margin:0}
+  .st-row{flex-wrap:wrap;min-height:var(--ms-h-tap)}
+  .st-row .t b{font-size:var(--ms-fs-phone)}
+  .st-row .end{flex-wrap:wrap}
+  .st-row .end:has(.ms-seg){width:100%}
+  .st-row .end .ms-seg{flex:1}
+  .st-row .end .ms-seg>button{flex:1;justify-content:center}
+  .st-two,.st-tiles{grid-template-columns:minmax(0,1fr)}
+  .st-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-srch{max-width:none}
+  .st-tools>.ms-seg{overflow-x:auto;scrollbar-width:none}
+  .st-apptools .sp{display:none}
+  .st-apptools .st-srch{flex:1 1 100%}
+  .st-apptools>.ms-seg{flex:1 1 100%}
+  .st-apptools>.ms-seg>button{flex:1;justify-content:center}
+  .st-wide{display:none}
+  .st-narrow{display:inline}
+  .st-tbl thead{display:none}
+  .st-tbl,.st-tbl tbody,.st-tbl tr,.st-tbl td{display:block}
+  .st-tbl td{padding:var(--ms-s-2) var(--ms-s-7)}
+  .st-tbl tr{padding:var(--ms-s-5) 0}
+  .st-tbl tr+tr{border-top:1px solid var(--ms-line)}
+  .st-tbl tr+tr td{border-top:0}
+  .st-tbl .r{text-align:start}
+  .st-savebar{bottom:calc(var(--ms-s-4) + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  .st-nav,.st-body,.ms-dlg.st-dlg,.st-savebar,.st-fold{transition:opacity 120ms}
+  .st-in{animation:none}
+}
+body.calm .st-nav,body.calm .st-body,body.calm .ms-dlg.st-dlg{transition:opacity 120ms}
+body.calm .st-in{animation:none}
+@media (max-width:820px){.st-crumb .g{display:none}}
+/* profile */
+.st-pphoto{display:flex;align-items:center;gap:var(--ms-s-8)}
+.st-pav{display:grid;place-items:center;width:72px;height:72px;flex:none;border-radius:var(--ms-r-round);overflow:hidden;background:color-mix(in srgb,var(--h) 26%,var(--ms-panel));color:color-mix(in srgb,var(--h) 60%,var(--ms-text));font-size:var(--ms-fs-figure);font-weight:var(--ms-fw-semibold)} /* lint-allow: profile photo */
+.st-pav img{width:100%;height:100%;object-fit:cover}
+.st-pav b{font-weight:inherit}
+.st-card.st-top2{margin-top:var(--ms-s-5)}
+.st-pphoto .st-btns{justify-content:flex-start}
+.st-inline.st-plain{background:transparent}
+.st-dlg select,.st-dlg input{font-family:inherit}
+/* memory */
+#stMemSet>.st-row+.st-row,.st-card>.st-det+.st-row,.st-card>.st-det+.st-inline{border-top:1px solid var(--ms-line)}
+.st-fact .t b{font-weight:var(--ms-fw-regular)}
+.st-fact small{gap:var(--ms-s-2) var(--ms-s-3)}
+.st-dot{width:3px;height:3px;flex:none;border-radius:var(--ms-r-round);background:var(--ms-dim);opacity:.6}
+.st-shared{display:inline-flex;align-items:center;gap:var(--ms-s-2);color:var(--ms-tint-text)}
+.st-shared svg{width:13px;height:13px}
+.st-row .end.st-hov{gap:var(--ms-s-1)}
+@media (hover:hover) and (min-width:821px){
+  .st-hov{opacity:0;transition:opacity var(--ms-t-fast)}
+  .st-fact:hover .st-hov,.st-fact:focus-within .st-hov{opacity:1}
+}
+@media (max-width:820px){ .st-fact{flex-wrap:nowrap} .st-fact .end{flex-wrap:nowrap} }
+.st-fold>div>.st-note{margin-top:var(--ms-s-6);margin-bottom:0}
+/* this space */
+.st-sdot{width:8px;height:8px;flex:none;border-radius:var(--ms-r-round);background:var(--h)}
+.st-link{font-family:inherit;font-variant-numeric:tabular-nums;word-break:break-all}
+.st-row>.x-pav{flex:none}
 /* ===== Accounting app (Al-Ghadeer AG Finance) — built on the Mindspace design system ===== */
 .agx{container-type:inline-size;padding:20px 0 112px;max-width:1240px}
 .agx *{box-sizing:border-box}
@@ -9481,10 +9718,6 @@ body.theme-light .ag-js:hover span{color:color-mix(in srgb,var(--x-accent) 75%,v
 .ag-ok{display:inline-flex;align-items:center;gap:6px;font-size:var(--ms-fs-sm);color:var(--ms-mute)}
 .ag-ok i{width:8px;height:8px;border-radius:50%;corner-shape:round;background:var(--ms-mint)}
 .ag-ok.bad i{background:var(--ms-red)}
-.ag-sw{position:relative;display:inline-block;flex:none;width:34px;height:var(--ms-h-tag);border:1px solid var(--ms-line);border-radius:var(--ms-r-pill);corner-shape:round;background:var(--ms-line);padding:0;transition:background .2s,border-color .2s;vertical-align:middle}
-.ag-sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;corner-shape:round;background:var(--ms-mute);transition:transform .2s var(--ease),background .2s}
-.ag-sw[aria-checked=true]{background:var(--x-accent);border-color:var(--x-accent)}
-.ag-sw[aria-checked=true]::after{transform:translateX(14px);background:var(--x-on)}
 .ag-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 24px}
 .ag-kv div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ms-line);font-size:var(--ms-fs-control)}
 .ag-kv span{color:var(--ms-mute)}
@@ -10571,7 +10804,7 @@ body.theme-light .fz-hero{background:var(--ms-panel)}
 <div class="grain" aria-hidden="true"></div>
 
 <script>
-const MS_BUILT = '26.12.01';
+const MS_BUILT = '26.12.05';
 /* The Mindspace app library in code: builders that return the HTML of each component, and the behaviours that make them move.
    Every screen is built from the same pieces: change a component here (or its CSS) and every app that uses it changes with it.
    Text you pass is escaped. Anything named `html` (and table cells, card bodies) is inserted as it is, so build it from other UI calls.
@@ -14893,7 +15126,7 @@ function panelHTML(s, d, sel, v, c){
   if (X.pc === 'inst') return ['Instructions', `<p class="x-plead">How assistants should work in ${esc(sel[1])}. These apply to every chat here.</p>
     <div class="x-pl">${c.rules.map((r, i) => `<div class="x-pi"><i>${i + 1}</i><span><b>${esc(r)}</b></span>${del(i, 'Remove')}</div>`).join('') || '<p class="x-cnone">No instructions yet. Add the first one below.</p>'}</div>${adm ? '' : lockN(`Set by ${esc(ow)}. Only the owner and admins can change instructions.`)}`, adm ? 'Add an instruction...' : null];
   if (X.pc === 'mem') return ['Memory', `<p class="x-plead">What Auto has learned in ${esc(sel[1])}. It uses these to answer without asking again.</p>
-    <div class="x-ph"><span>Use memory in this context</span><button class="x-sw" role="switch" aria-checked="${c.memOn}" data-a="pc-mem" aria-label="Use memory in this context" ${adm ? '' : 'disabled'}><i></i></button></div>
+    <div class="x-ph"><span>Use memory in this context</span><button type="button" class="ms-switch" data-manual role="switch" aria-checked="${c.memOn}" data-a="pc-mem" aria-label="Use memory in this context" ${adm ? '' : 'disabled'}><i></i></button></div>
     <div class="x-pl ${c.memOn ? '' : 'off'}">${c.mem.map((m, i) => `<div class="x-pi"><i>${xi('db', 16, 1.200)}</i><span><b>${esc(m[0])}</b><small>${esc(m[1])}</small></span>${del(i, 'Forget')}</div>`).join('') || '<p class="x-cnone">Nothing remembered yet.</p>'}</div>${adm ? '' : lockN(`Only ${esc(ow)} and admins can change what Auto remembers here.`)}`, c.memOn && adm ? 'Tell Auto something to remember...' : null];
   if (X.pc === 'arts') return ['Artifacts', `<p class="x-plead">Things made in this context’s chats. Pin one to keep it on the canvas.</p>
     <div class="x-pl">${c.arts.map((a, i) => `<div class="x-pi"><i>${xi(a.w ? (a.kind === 'Checklist' ? 'task' : 'perf') : 'file', 16, 1.200)}</i><span><b>${esc(a.t)}</b><small>${esc(a.kind)} · from “${esc(a.src)}”</small></span>${ed ? '' : '<!--'}<button class="x-px pin ${a.pin ? 'on' : ''}" data-a="pc-pin" data-i="${i}" aria-pressed="${a.pin}" title="${a.pin ? 'Unpin from the canvas' : 'Pin to the canvas'}" aria-label="${a.pin ? 'Unpin from the canvas' : 'Pin to the canvas'}">${xi('pin', 18, 1.300)}</button>${ed ? '' : '-->'}</div>`).join('')}</div>${ed ? '' : lockN('View only. You can open these, but not pin them.')}`, null];
@@ -15610,7 +15843,7 @@ function setCaret(el, off){
 function ceFocus(el){ if (!el) return; el.focus({preventScroll:true}); if (X.ceR && X.ceR.el === el && el.contains(X.ceR.r.startContainer)) { const sl = getSelection(); sl.removeAllRanges(); sl.addRange(X.ceR.r); } else setCaret(el, null); }
 function ceInsert(where, html){ const el = ceOf(where); if (!el) return; ceFocus(el); document.execCommand('insertHTML', false, html); ceTyped(el); }
 function fmtBar(){ let b = document.getElementById('xfmt'); if (!b) { b = document.createElement('div'); b.id = 'xfmt'; b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', 'Formatting');
-  b.innerHTML = [['b', 'Bold', '<b>B</b>'], ['i', 'Italic', '<i>I</i>'], ['s', 'Strikethrough', '<s>S</s>'], ['code', 'Code', xi('code', 16, 1.5)]].map(f => `<button data-fmt="${f[0]}" aria-label="${f[1]}" title="${f[1]}">${f[2]}</button>`).join('');
+  b.innerHTML = [['b', 'Bold', '<b>B</b>'], ['i', 'Italic', '<i>I</i>'], ['s', 'Strikethrough', '<s>S</s>'], ['code', 'Code', xi('code', 16, 1.5)]].map(f => `<button type="button" class="ms-ib" data-fmt="${f[0]}" aria-label="${f[1]}" title="${f[1]}">${f[2]}</button>`).join('');
   b.addEventListener('mousedown', e => e.preventDefault()); b.addEventListener('click', e => { const x = e.target.closest('[data-fmt]'); if (x) fmtApply(x.dataset.fmt); }); document.body.appendChild(b); } return b; }
 const ceSelIn = () => { const sl = getSelection(); if (!sl.rangeCount) return null; const n = sl.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement).closest('.x-ce'); return el; };
 function fmtState(){ const n = getSelection().anchorNode, inCode = !!(n && (n.nodeType === 1 ? n : n.parentElement).closest('.x-ce code')); return {b:document.queryCommandState('bold'), i:document.queryCommandState('italic'), s:document.queryCommandState('strikeThrough'), code:inCode}; }
@@ -15656,11 +15889,10 @@ function cstSwap(){ const m = $('#meMenu'); cstRefresh(!!X.meCst); if (m && !SET
 function meMenuHTML(s, d){
   if (X.meCst) return cstEditHTML();
   if (X.meLite) return `<p class="x-mlbl">Your status in ${esc(s.name)}</p>` + meStatusHTML();
-  /* like the phone's You menu: who you are, your status, then Settings and Invite. Notifications, Appearance and Members live in Settings. */
+  /* like the phone's You menu: who you are, your status, then Settings. Invite, Notifications, Appearance and Members live in Settings. */
   return `<button class="x-memh" role="menuitem" data-a="me-profile">${pAv(ME, 'MA', 48)}<span><b>${esc(meName())}</b><small>${esc(meProf().role || s.role)} · Edit profile</small></span>${xi('right', 16, 1.5)}</button>
     ${meStatusHTML()}<hr>
     <button role="menuitem" data-a="me-go" data-p="info">${xi('gear', 18, 1.3)}<b>Settings</b><small class="x-msub">${esc(s.name)}</small>${xi('right', 16, 1.5)}</button>
-    <button role="menuitem" data-a="me-invite">${xi('invite', 18, 1.3)}<b>Invite people</b></button>
 `;
 }
 function meStatusHTML(){ return `<div class="x-mstat" role="radiogroup" aria-label="Your status">${STATS.map(([st, col]) => `<button role="radio" data-a="stat" data-s="${st}" aria-checked="${X.stat === st}" class="${X.stat === st ? 'on' : ''}"><i class="x-sdot" style="background:${col}"></i>${st}</button>`).join('')}</div>
@@ -15669,7 +15901,7 @@ function meStatusHTML(){ return `<div class="x-mstat" role="radiogroup" aria-lab
 function spaceDlg(focus){
   const sp = S(current), d = WS[current], hue = getComputedStyle($('#ws')).getPropertyValue('--hue') || '#83b7ac', ppl = [ME, ...humans(d).map(p => p[0])], link = 'mindspace.app/join/' + current;
   const dl = document.createElement('div'); dl.className = 'x-dlgwrap'; dl.style.setProperty('--x-accent', hue);
-  const sw = () => { const on = !(X.mute && X.mute[current]); return `<button class="x-sdsw" role="switch" aria-checked="${on}" data-k="mute" aria-label="Notifications from ${esc(sp.name)}"><i class="x-msw ${on ? 'on' : ''}"></i></button>`; };
+  const sw = () => { const on = !(X.mute && X.mute[current]); return `<button class="x-sdsw" role="switch" aria-checked="${on}" data-k="mute" aria-label="Notifications from ${esc(sp.name)}"><span class="ms-switch" data-manual aria-hidden="true" aria-checked="${on}"><i></i></span></button>`; };
   dl.innerHTML = `<div class="x-dlg x-sdlg" role="dialog" aria-modal="true" aria-labelledby="spT">
     <header><span class="x-sdot2" style="background:${hue}"></span><b id="spT">${esc(sp.name)}</b><button class="x-dx" data-k="close" aria-label="Close">${xi('close', 18, 1.4)}</button></header>
     <p class="x-dnote">You are ${esc(sp.role || 'a member')} here.</p>
@@ -15686,7 +15918,7 @@ function spaceDlg(focus){
     if (k === 'close') close();
     if (k === 'theme') { SET.theme = b.dataset.th; setSave(); applySettings(); b.parentElement.querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); }); toast(SET.theme === 'light' ? 'Light mode is on inside your spaces' : SET.theme === 'dark' ? 'Dark mode' : 'Following your system'); }
     if (k === 'copy') { try { navigator.clipboard && navigator.clipboard.writeText('https://' + link).catch(() => {}); } catch (er) {} b.innerHTML = `${xi('check', 15, 1.6)}Copied`; toast(`Invite link to ${sp.name} copied`); }
-    if (k === 'mute') { X.mute = X.mute || {}; X.mute[current] = !X.mute[current]; b.setAttribute('aria-checked', !X.mute[current]); b.firstElementChild.classList.toggle('on', !X.mute[current]); toast(X.mute[current] ? `${sp.name} is muted` : `Notifications on for ${sp.name}`); }
+    if (k === 'mute') { X.mute = X.mute || {}; X.mute[current] = !X.mute[current]; b.setAttribute('aria-checked', !X.mute[current]); b.firstElementChild.setAttribute('aria-checked', !X.mute[current]); toast(X.mute[current] ? `${sp.name} is muted` : `Notifications on for ${sp.name}`); }
     if (k === 'msg') { const n = b.dataset.n; close(); openWin(n); renderSpace(S(current)); focusComposer('w:' + n); } });
 }
 /* search everything in this space: people, chats, contexts, events, files, rooms and assistants */
@@ -15936,7 +16168,7 @@ function chatsMain(s, d){
   const baseK = dmBase(X.dmk), bp = d.people.find(q => q[0] === baseK), tabbed = !!bp && !isGroup(bp) && !isAH(bp), tab = isAHn(X.dmk) ? 'ah' : String(X.dmk).endsWith(AHM) ? 'mine' : 'p';
   const c = convOf(X.dmk); c.unread = 0; const p = tab === 'mine' ? c.p : d.people.find(q => q[0] === X.dmk);
   const fb = baseK.split(' ')[0], bell = !!(X.ahBell || {})[baseK + AHM], tu = k => { const cc = d.people.some(q => q[0] === k) || k.endsWith(AHM) ? convOf(k) : null; return cc && cc.unread ? '<i class="x-dmtd"></i>' : ''; };
-  const dmTabs = tabbed ? `<div class="x-dmtabs" role="tablist" aria-label="Conversations with ${esc(fb)}">${[['p', baseK, esc(fb), pAv(baseK, bp[1], 18, false)], ['ah', baseK + AHS, `${esc(fb)}’s Autohuman`, `<span class="x-dmti ah">${xi('spark', 12, 1.6)}</span>`], ['mine', baseK + AHM, 'Your Autohuman', `<span class="x-dmti mine">${xi('spark', 12, 1.6)}</span>`]].map(([t2, k, l, ic]) => `<button role="tab" aria-selected="${tab === t2}" class="${tab === t2 ? 'on' : ''}" data-a="dm-tab" data-k="${esc(k)}">${ic}<span>${l}</span>${tab === t2 ? '' : tu(k)}</button>`).join('')}</div>` : '';
+  const dmTabs = tabbed ? `<div class="x-dmtabs ms-seg" data-manual role="tablist" aria-label="Conversations with ${esc(fb)}">${[['p', baseK, esc(fb), pAv(baseK, bp[1], 18, false)], ['ah', baseK + AHS, `${esc(fb)}’s Autohuman`, `<span class="x-dmti ah">${xi('spark', 12, 1.6)}</span>`], ['mine', baseK + AHM, 'Your Autohuman', `<span class="x-dmti mine">${xi('spark', 12, 1.6)}</span>`]].map(([t2, k, l, ic]) => `<button role="tab" aria-selected="${tab === t2}" class="${tab === t2 ? 'on' : ''}" data-a="dm-tab" data-k="${esc(k)}">${ic}<span>${l}</span>${tab === t2 ? '' : tu(k)}</button>`).join('')}</div>` : '';
   const tabNote = !tabbed || tab === 'p' ? '' : tab === 'ah' ? `<div class="x-dmnote">${xi('users', 14, 1.4)}<span>${esc(fb)} can read this and reply. They aren’t notified unless they turn it on.</span></div>`
     : `<div class="x-dmnote">${xi('users', 14, 1.4)}<span>${esc(fb)} talks to your Autohuman here. You can read along and reply as yourself.</span><button class="x-ib sm ${bell ? 'on' : ''}" data-a="dm-ahbell" data-k="${esc(baseK + AHM)}" aria-pressed="${bell}" aria-label="${bell ? 'Turn notifications off' : 'Turn notifications on'}" data-tip="${bell ? 'Notifications on' : 'Notifications off'}">${xi('bell', 15, 1.4)}</button></div>`;
   const g = isGroup(p), mem = membersOf(d, p), pins = c.msgs.filter(m => m.pin && !m.del);
@@ -16844,9 +17076,9 @@ function secClick(a, el, e, wasOpen){
     case 'me-profile': profileDlg(); return true;
     case 'me-go': spaceDlg(el.dataset.p); return true;
     case 'me-invite': { try { navigator.clipboard && navigator.clipboard.writeText('https://mindspace.app/join/' + current).catch(() => {}); } catch (er) {} toast(`Invite link to ${s.name} copied`); return true; }
-    case 'me-mute': { X.mute = X.mute || {}; X.mute[current] = !X.mute[current]; const on = !X.mute[current]; el.setAttribute('aria-checked', on); el.querySelector('.x-msw').classList.toggle('on', on); toast(on ? `Notifications on for ${s.name}` : `${s.name} is muted. No sounds or pop-ups from here.`); meMenuKeep(); return true; }
+    case 'me-mute': { X.mute = X.mute || {}; X.mute[current] = !X.mute[current]; const on = !X.mute[current]; el.setAttribute('aria-checked', on); el.querySelector('.ms-switch').setAttribute('aria-checked', on); toast(on ? `Notifications on for ${s.name}` : `${s.name} is muted. No sounds or pop-ups from here.`); meMenuKeep(); return true; }
     case 'me-theme': { SET.theme = el.dataset.th; setSave(); applySettings(); el.parentElement.querySelectorAll('button').forEach(b => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); meMenuKeep(); return true; }
-    case 'me-tg': { const k2 = el.dataset.tg; SET[k2] = !SET[k2]; setSave(); applySettings(); el.setAttribute('aria-checked', SET[k2]); el.querySelector('.x-msw').classList.toggle('on', !!SET[k2]); if (k2 === 'sound' && SET.sound) chime(true); meMenuKeep(); return true; }
+    case 'me-tg': { const k2 = el.dataset.tg; SET[k2] = !SET[k2]; setSave(); applySettings(); el.setAttribute('aria-checked', SET[k2]); el.querySelector('.ms-switch').setAttribute('aria-checked', !!SET[k2]); if (k2 === 'sound' && SET.sound) chime(true); meMenuKeep(); return true; }
     case 'grp': X.gc = X.gc || {}; X.gc[el.dataset.g] = !X.gc[el.dataset.g]; if (X.sec === 'office' && $('#ws .x-oside')) { const g = el.dataset.g; offSide(s, d); if (!X.gc[g]) { const b = $(`#ws .x-oside [data-gb="${g}"]`); if (b) expandBox(b); } return true; } return R();
     case 'threads': X.cview = 'threads'; X.th = null; return R();
     case 'dm-tab': { const k2 = el.dataset.k; if (isAHn(k2) && !d.people.some(q => q[0] === k2)) d.people.push([k2, (d.people.find(q => q[0] === ahOf(k2)) || [0, ini(ahOf(k2))])[1], 0]); X.th = null; X.csearch = null; X.dmk = k2; X.cview = null; X.sec = 'chats'; R(); const L2 = $('#ws .x-dlist'); if (L2 && !SET.calm) L2.animate([{opacity:.4, transform:'translateY(6px)'}, {opacity:1, transform:'none'}], {duration:220, easing:UI_E}); return true; }
@@ -17321,7 +17553,7 @@ function lwRender(o = {}){
   const keep = document.activeElement && document.activeElement.matches('.lw-note') ? [document.activeElement.selectionStart] : null, sc = col.scrollTop;
   const off = Object.keys(LWD).filter(id => !LW.list.some(w => w.id === id)), SZ = {s:'Small', m:'Medium', l:'Large'};
   col.innerHTML = `${LW.edit ? `<header class="lw-top" data-fk="top"><span><b>Edit widgets</b><small>${has ? 'Drag to reorder' : 'Pick what you want to see'}</small></span><button class="lw-done" data-lw-done="1">Done</button></header>` : ''}<div class="lw-stack">${LW.list.map(w => { const sz = lwSize(w), d = LWD[w.id]; return `<div class="lw-slot ${sz}" data-lw="${w.id}" data-fk="w:${w.id}"><section class="lw ${sz} ${d.tone ? d.tone(sz, w) : ''}" aria-label="${esc(d.name)}">${d.render(sz, w)}</section>${LW.edit ? `<button class="lw-rm" data-lw-rm="${w.id}" aria-label="Remove ${esc(d.name)}"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>${d.styles ? `<div class="lw-stp" role="radiogroup" aria-label="Clock style">${d.styles.map(([k, n]) => `<button role="radio" data-lw-st="${w.id}|${k}" aria-checked="${lwClockSt(sz, w) === k}" title="${n}" aria-label="${n}"></button>`).join('')}<b>${d.styles.find(x => x[0] === lwClockSt(sz, w))[1]}</b></div>` : ''}${d.sizes.length > 1 ? `<button class="lw-sz" data-lw-sz="${w.id}" aria-label="Change size, now ${SZ[sz]}" data-tip="${SZ[sz]} · click to resize">${SZ[sz][0]}</button>` : ''}` : ''}</div>`; }).join('')}</div>
-    ${LW.edit ? `<div class="lw-gal" data-fk="gal"><p>${has ? 'Add widgets' : 'Pick widgets for your home'}</p>${off.length ? `<div class="lw-gstack">${off.map(id => { const d = LWD[id], gs = (LW.gsz || {})[id] || d.sizes[0]; return `<div class="lw-gcard ${gs}" data-fk="g:${id}"><button class="lw-gprev" data-lw-add="${id}" aria-label="Add ${esc(d.name)}, ${SZ[gs].toLowerCase()}"><section class="lw ${gs} ${d.tone ? d.tone(gs) : ''}" aria-hidden="true">${d.render(gs).replace(/<textarea[^>]*>([\s\S]*?)<\/textarea>/, '<div class="lw-note">$1</div>').replace(/<(\/?)button/g, '<$1span')}</section><span class="lw-gp">+</span></button><div class="lw-gmeta"><b>${d.name}</b>${d.sizes.length > 1 ? `<span class="lw-gsz" role="group" aria-label="Size">${d.sizes.map(z => `<button data-lw-gsz="${id}|${z}" aria-pressed="${z === gs}" aria-label="${SZ[z]}" title="${SZ[z]}">${SZ[z][0]}</button>`).join('')}</span>` : ''}</div></div>`; }).join('')}</div>` : '<small class="lw-all">Every widget is on your home.</small>'}</div>` : ''}
+    ${LW.edit ? `<div class="lw-gal" data-fk="gal"><p>${has ? 'Add widgets' : 'Pick widgets for your home'}</p>${off.length ? `<div class="lw-gstack">${off.map(id => { const d = LWD[id], gs = (LW.gsz || {})[id] || d.sizes[0]; return `<div class="lw-gcard ${gs}" data-fk="g:${id}"><button class="lw-gprev" data-lw-add="${id}" aria-label="Add ${esc(d.name)}, ${SZ[gs].toLowerCase()}"><section class="lw ${gs} ${d.tone ? d.tone(gs) : ''}" aria-hidden="true">${d.render(gs).replace(/<textarea[^>]*>([\s\S]*?)<\/textarea>/, '<div class="lw-note">$1</div>').replace(/<(\/?)button/g, '<$1span')}</section><span class="lw-gp">+</span></button><div class="lw-gmeta"><b>${d.name}</b>${d.sizes.length > 1 ? `<span class="lw-gsz ms-seg xs" data-manual role="group" aria-label="Size">${d.sizes.map(z => `<button data-lw-gsz="${id}|${z}" aria-pressed="${z === gs}" aria-label="${SZ[z]}" title="${SZ[z]}">${SZ[z][0]}</button>`).join('')}</span>` : ''}</div></div>`; }).join('')}</div>` : '<small class="lw-all">Every widget is on your home.</small>'}</div>` : ''}
     ${LW.edit ? '' : `<footer class="lw-foot" data-fk="foot"><span></span><button class="lw-editb" data-lw-edit="1">Edit widgets</button></footer>`}`;
   col.scrollTop = sc;
   if (keep) { const t = col.querySelector('.lw-note'); if (t) { t.focus({preventScroll:true}); t.selectionStart = t.selectionEnd = keep[0]; } }
@@ -18502,8 +18734,8 @@ function arPrefs(){ const P = AR.pref;
   return {k:'prefs', body:`<p class="tw-lead">These follow you in every AutoHuman app, on the web and on your phone.</p>
     <div class="tw-fld"><span>Send recaps by</span>${seg('pf-ch', P.ch, [['chat', 'Chat'], ['email', 'Email'], ['each', 'Each person’s choice']])}</div>
     <div class="tw-fld"><span>Include by default</span><div class="ar-chips">${INC.map(i => `<button data-tw="pf-inc" data-v="${i[0]}" aria-pressed="${!!P.inc[i[0]]}">${i[1]}</button>`).join('')}</div></div>
-    <div class="tw-sw"><span><b>Send recaps automatically</b><small>Otherwise you review them first</small></span><button class="x-sw" role="switch" aria-checked="${P.auto}" data-tw="pf-auto"><i></i></button></div>
-    <div class="tw-sw"><span><b>Your Autohuman can attend for you</b><small>Only meetings you send it to</small></span><button class="x-sw" role="switch" aria-checked="${P.ah}" data-tw="pf-ah"><i></i></button></div>
+    <div class="tw-sw"><span><b>Send recaps automatically</b><small>Otherwise you review them first</small></span><button type="button" class="ms-switch" data-manual role="switch" aria-checked="${P.auto}" data-tw="pf-auto"><i></i></button></div>
+    <div class="tw-sw"><span><b>Your Autohuman can attend for you</b><small>Only meetings you send it to</small></span><button type="button" class="ms-switch" data-manual role="switch" aria-checked="${P.ah}" data-tw="pf-ah"><i></i></button></div>
     <div class="tw-fld"><span>Keep recordings for</span>${seg('pf-keep', P.keep, [['30 days', '30 days'], ['90 days', '90 days'], ['1 year', '1 year']])}</div>`};
 }
 const TVR = {home:arHome, rec:arRec, proc:arProc, done:arDone, send:arSend, ah:arAh, prefs:arPrefs};
@@ -18871,7 +19103,7 @@ document.addEventListener('click', e => {
     else if (MOB_BAR_ACT[k]) MOB_BAR_ACT[k](m);
     else if (k === 'me') mobMe(true);
     else if (k === 'theme') { SET.theme = m.dataset.k; setSave(); applySettings(); m.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b === m)); }
-    else if (k === 'set') { const s = m.dataset.k; SET[s] = !SET[s]; setSave(); applySettings(); m.setAttribute('aria-checked', SET[s]); m.querySelector('.x-msw').classList.toggle('on', SET[s]); if (s === 'sound' && SET.sound) chime(true); }
+    else if (k === 'set') { const s = m.dataset.k; SET[s] = !SET[s]; setSave(); applySettings(); m.setAttribute('aria-checked', SET[s]); m.querySelector('.ms-switch').setAttribute('aria-checked', !!SET[s]); if (s === 'sound' && SET.sound) chime(true); }
     else mobMenu(k === 'menu' ? !w.classList.contains('m-open') : false);
     return; }
   if (X.mMe && !e.target.closest('#mMe')) { e.stopPropagation(); mobMe(false); return; }    /* a tap outside the sheet closes it */
@@ -19490,7 +19722,7 @@ MA_APPS.cal = {
     inv: st => `${mhead('Invites', st.inv.length ? 'Waiting on your answer' : 'All answered')}
       ${st.inv.length ? `<div class="m-appr">${st.inv.map(([t, d, who], i) => `<div class="m-ap"><div class="top">${mav(who, 40)}<span><b>${esc(t)}</b><small>From ${esc(who)}</small></span></div><p>${esc(d)}</p><div class="m-row2"><button class="ms-btn" data-ma="x" data-x="no" data-i="${i}">Decline</button><button class="ms-btn primary" data-ma="x" data-x="yes" data-i="${i}">Accept</button></div></div>`).join('')}</div>` : `<div class="m-done">${xi('check', 36, 1.6)}<b>You’re all caught up</b><span>New invites will show here.</span></div>`}`,
     free: st => `${mhead('Free time', 'When people can book you')}
-      <div class="m-group">${[['focus', 'Protect focus time', '2–4 PM stays free of meetings'], ['lunch', 'Keep lunch free', '1–2 PM every day'], ['late', 'Allow late meetings', 'Up to 7 PM']].map(([k, t, s]) => `<button class="m-set" role="switch" aria-checked="${st.hrs[k]}" data-ma="x" data-x="hrs" data-k="${k}"><span><b>${t}</b><small>${s}</small></span><i class="x-msw ${st.hrs[k] ? 'on' : ''}"></i></button>`).join('')}</div>
+      <div class="m-group">${[['focus', 'Protect focus time', '2–4 PM stays free of meetings'], ['lunch', 'Keep lunch free', '1–2 PM every day'], ['late', 'Allow late meetings', 'Up to 7 PM']].map(([k, t, s]) => `<button class="m-set" role="switch" aria-checked="${st.hrs[k]}" data-ma="x" data-x="hrs" data-k="${k}"><span><b>${t}</b><small>${s}</small></span><span class="ms-switch" data-manual aria-hidden="true" aria-checked="${!!st.hrs[k]}"><i></i></span></button>`).join('')}</div>
       <h2>Free this week</h2>${maList([['Mon 26 Oct', '1:00 – 5:00 PM'], ['Tue 27 Oct', '9:00 – 12:00 AM'], ['Thu 29 Oct', 'All day']], ([t, s], i) => maLi({ lead: maIc('clock', 'green'), t, s, act: 'toast' }, i))}
       <button class="ms-btn primary m-mt" data-ma="toast" data-t="Booking link copied">Share my booking link</button>`,
   },
@@ -19501,7 +19733,7 @@ MA_APPS.cal = {
   form: () => `<p class="m-lbl">New event</p>${maFld('Title', 't', '')}${maSel('Day', 'd', ['Today', 'Tomorrow', 'Tue 27 Oct', 'Wed 28 Oct'])}${maSel('Time', 'h', ['10:00', '12:00', '15:00', '16:30'])}${maSheetBtns('x" data-x="add', 'Add event')}`,
   act: (st, k, b) => { const x = b.dataset.x, i = +b.dataset.i;
     if (x === 'yes' || x === 'no') { const v = st.inv.splice(i, 1)[0]; toast(`${x === 'yes' ? 'Accepted' : 'Declined'}: ${v[0]}`); return; }
-    if (x === 'hrs') { st.hrs[b.dataset.k] = !st.hrs[b.dataset.k]; return; }
+    if (x === 'hrs') { const on = st.hrs[b.dataset.k] = !st.hrs[b.dataset.k]; b.setAttribute('aria-checked', on); const sw = b.querySelector('.ms-switch'); if (sw) sw.setAttribute('aria-checked', on); return; }
     if (x === 'add') { const t = maF('t') || 'New event', d = { Today: 25, Tomorrow: 26, 'Tue 27 Oct': 27, 'Wed 28 Oct': 28 }[maF('d')], h = maF('h'); (CAL_EV[d] = CAL_EV[d] || []).push([h, h.replace(/^(\d+)/, m => +m + 1), t, 'Just you', 'Call', 'blue']); CAL_EV[d].sort((p, q) => parseFloat(p[0].replace(':', '.')) - parseFloat(q[0].replace(':', '.'))); st.day = d; st.tab = 'day'; mobSheet(null); toast('Event added'); return; }
     return false; },
 };
@@ -20151,7 +20383,7 @@ Object.assign(MOB_BAR_ACT, {
   'ai-ctx': m => { X.sel = m.dataset.id; X.tab = 'ov'; X.an = null; X.cv = null; X.mcvKeep = null; mobGo('ai', 'ctx'); },
   'ai-canvas': m => { X.sel = m.dataset.id; X.tab = 'ov'; X.an = null; mobGo('ai', 'canvas'); },
   'ai-pin': m => { const L = mobPins(S(current)), id = m.dataset.id, i = L.indexOf(id); if (i >= 0) L.splice(i, 1); else L.push(id); toast(i >= 0 ? 'Unpinned' : 'Pinned to the menu'); renderSpace(S(current)); },
-  'sch-tog': m => { const sc = mobScheds()[+m.dataset.i]; sc.on = !sc.on; m.setAttribute('aria-checked', sc.on); m.querySelector('.x-msw').classList.toggle('on', sc.on); toast(sc.on ? `${sc.t} is on` : `${sc.t} is paused`); },
+  'sch-tog': m => { const sc = mobScheds()[+m.dataset.i]; sc.on = !sc.on; m.setAttribute('aria-checked', sc.on); m.querySelector('.ms-switch').setAttribute('aria-checked', !!sc.on); toast(sc.on ? `${sc.t} is on` : `${sc.t} is paused`); },
   'sch-new': () => mobSheet(`<p class="m-lbl">New schedule</p><label class="ms-field"><span>What should Auto do?</span><input class="ms-input" data-f="t" value="Summarise the week's approvals"></label><label class="ms-field"><span>When</span><select class="ms-select" data-f="w">${['Every day, 9:00 AM', 'Weekdays, 9:30 AM', 'Every Sunday, 9:00 AM', 'First of each month, 10:00 AM'].map(x => `<option>${x}</option>`).join('')}</select></label><button class="ms-btn primary m-mt" data-m="sch-save">Create schedule</button>`),
   'sch-save': () => { const sh = $('#mSheet'), t = sh.querySelector('[data-f=t]').value.trim() || 'New schedule', w = sh.querySelector('[data-f=w]').value; mobScheds().unshift({ t, w, c: 'Main', on: true }); mobSheet(null); toast('Schedule created'); renderSpace(S(current)); },
   'sch-open': m => { const i = +m.dataset.i, sc = mobScheds()[i]; mobSheet(`<p class="m-lbl">${esc(sc.t)}</p><div class="m-group"><div class="m-set"><span><b>${esc(sc.w)}</b><small>Results go to ${esc(sc.c)}</small></span></div></div><button class="ms-btn primary m-mt" data-m="sch-run" data-i="${i}">Run now</button><button class="m-link" data-m="sch-del" data-i="${i}">Delete schedule</button>`); },
@@ -20450,7 +20682,7 @@ Object.assign(MOB_VIEWS, {
   'ai-schedules'(s){
     const L = mobScheds();
     return `${mhead('Schedules', `${L.length} schedules · ${L.filter(x => x.on).length} on`, '')}
-      <div class="ms-card flush m-flat"><button class="m-eadd m-schadd" data-m="sch-new">${xi('plus', 18, 1.6)}<span>New schedule</span></button>${L.map((sc, i) => `<div class="ms-li m-sch"><button class="m-schb" data-m="sch-open" data-i="${i}"><span class="m-amic lg">${xi('clock', 20, 1.5)}</span><span><b>${esc(sc.t)}</b><small>${esc(sc.w)}</small><small class="m-when">${esc(sc.c)}</small></span></button><button class="m-schsw" role="switch" aria-checked="${sc.on}" aria-label="${esc(sc.t)}" data-m="sch-tog" data-i="${i}"><i class="x-msw ${sc.on ? 'on' : ''}"></i></button></div>`).join('') || '<p class="ms-empty">Nothing scheduled yet.</p>'}</div>`;
+      <div class="ms-card flush m-flat"><button class="m-eadd m-schadd" data-m="sch-new">${xi('plus', 18, 1.6)}<span>New schedule</span></button>${L.map((sc, i) => `<div class="ms-li m-sch"><button class="m-schb" data-m="sch-open" data-i="${i}"><span class="m-amic lg">${xi('clock', 20, 1.5)}</span><span><b>${esc(sc.t)}</b><small>${esc(sc.w)}</small><small class="m-when">${esc(sc.c)}</small></span></button><button class="m-schsw" role="switch" aria-checked="${sc.on}" aria-label="${esc(sc.t)}" data-m="sch-tog" data-i="${i}"><span class="ms-switch" data-manual aria-hidden="true" aria-checked="${!!sc.on}"><i></i></span></button></div>`).join('') || '<p class="ms-empty">Nothing scheduled yet.</p>'}</div>`;
   },
 });
 
@@ -20468,7 +20700,7 @@ function mobSettings(stay){
   const opt = k => go(k, MOB_SET_OPTS[k][0], mobSetVal(k), MOB_SET_OPTS[k][1]);
   mobSheet(`<header class="m-shh m-pageh"><button class="ms-ib" data-m="set-back" aria-label="Back">${xi('left', 22, 1.6)}</button><b>Settings</b><i aria-hidden="true"></i></header><div class="m-setpg">
     <p class="m-lbl">General</p><div class="m-group m-links">${opt('theme')}${opt('lang')}
-      <button class="m-set" role="switch" aria-checked="${!!SET.sound}" data-m="set" data-k="sound">${xi('music', 20, 1.4)}<span><b>Message sounds</b></span><i class="x-msw ${SET.sound ? 'on' : ''}"></i></button></div>
+      <button class="m-set" role="switch" aria-checked="${!!SET.sound}" data-m="set" data-k="sound">${xi('music', 20, 1.4)}<span><b>Message sounds</b></span><span class="ms-switch" data-manual aria-hidden="true" aria-checked="${!!SET.sound}"><i></i></span></button></div>
     <p class="m-lbl">AI</p><div class="m-group m-links">${opt('mswipe')}</div>
     <p class="m-lbl">${esc(S(current).name)}</p><div class="m-group m-links"><button class="m-row" data-a="me-go" data-p="info">${xi('brief', 20, 1.4)}<b>Space settings</b><small></small>${xi('right', 16, 1.4)}</button></div>
     <div class="m-group m-links">${go('about', 'About AutoHuman Mindspace', '', 'info')}</div></div>`);
@@ -21449,7 +21681,7 @@ P.coa = () => { const gl = GL(), sign = a => ['Asset', 'Expense'].includes(a.roo
   return `<div class="agx">${top('Chart of accounts', 'The Standard template with the AG accounts added. Balances show, as the company settings ask.')}
   <div class="ag-sec"><div class="ag-tw"><table class="ag-t"><thead><tr><th>Account</th><th>Type</th><th class="num">Balance (IQD)</th></tr></thead><tbody>${ordered().map(a => { const b = treeBal(a, gl) * sign(a); return `<tr class="${a.group ? 'ag-grp' : ''}"><td class="ind${Math.min(depth(a), 4)}">${e(a.group ? a.label : a.name)}${['Unearned Property Billings - AG', '241 - AG', 'Property Sales Income - AG', 'Finished Property - AG', 'Customer Advances - AG', 'Al-Ghadeer Main Bank - AG', 'Employee Benefits Obligation - AG'].includes(a.name) ? ' <span class="ag-tag tn-purple">AG</span>' : ''}</td><td class="mute">${e(a.group ? 'Group' : a.type || a.root)}</td><td class="num">${b ? N(b) : '<span class="mute">0</span>'}</td></tr>`; }).join('')}</tbody></table></div></div></div>`; };
 P.rules = () => `<div class="agx">${top('Posting rules', 'The GL Bridge catalog: which event debits and credits which account. Accounts are stored without the company suffix and resolved per company. Switching a rule off makes its events refuse.')}
-  <div class="ag-sec"><div class="ag-tw"><table class="ag-t"><thead><tr><th>Rule</th><th>Event</th><th>Debit</th><th>Credit</th><th>Resolves to</th><th>Active</th></tr></thead><tbody>${RULES.map(r => { const dr = resolve(r.dr), cr = resolve(r.cr); return `<tr><td class="mono">${e(r.code)}</td><td class="mute">${e(r.event)}</td><td>${e(r.dr)}</td><td>${e(r.cr)}</td><td>${dr && cr ? `<span class="ag-ok"><i></i>${e(dr.replace(' - AG', ''))} / ${e(cr.replace(' - AG', ''))}</span>` : `<span class="ag-ok bad"><i></i>${e(!dr ? r.dr : r.cr)} is not in the chart</span>`}</td><td><button class="ag-sw" role="switch" aria-checked="${r.active}" aria-label="${e(r.code)} active" data-ag="rule" data-n="${r.code}"></button></td></tr>`; }).join('')}</tbody></table></div></div>
+  <div class="ag-sec"><div class="ag-tw"><table class="ag-t"><thead><tr><th>Rule</th><th>Event</th><th>Debit</th><th>Credit</th><th>Resolves to</th><th>Active</th></tr></thead><tbody>${RULES.map(r => { const dr = resolve(r.dr), cr = resolve(r.cr); return `<tr><td class="mono">${e(r.code)}</td><td class="mute">${e(r.event)}</td><td>${e(r.dr)}</td><td>${e(r.cr)}</td><td>${dr && cr ? `<span class="ag-ok"><i></i>${e(dr.replace(' - AG', ''))} / ${e(cr.replace(' - AG', ''))}</span>` : `<span class="ag-ok bad"><i></i>${e(!dr ? r.dr : r.cr)} is not in the chart</span>`}</td><td><button class="ms-switch" data-manual role="switch" aria-checked="${r.active}" aria-label="${e(r.code)} active" data-ag="rule" data-n="${r.code}"><i></i></button></td></tr>`; }).join('')}</tbody></table></div></div>
   <p class="ag-foot">reservation_fee’s event type is masked in dev; it is shown here as reservation.fee. Only System Managers can change rules.</p></div>`;
 P.trace = () => { const f = segv('tr', 'all'), L = D.trace.filter(t => f === 'all' || t.status === f);
   return `<div class="agx">${top('Posting trace', 'The audit trail of every attempt to post, with its idempotency key. A refusal is recorded with its reason, never silently dropped.')}
@@ -24669,7 +24901,6 @@ const LX_BGS = [['octa', 'Whisper tiles'], ['rings', 'Soft rings'], ['shapes', '
     const poly = (x, y, n, s, rot, st, fill = 'none', fo = 0, sw = 1) => `<polygon transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" points="${P(n, s, rot)}" fill="${fill}" fill-opacity="${fo}" stroke="${st}" stroke-width="${sw}"/>`;
     const R8 = Math.PI / 8, mask = m => `style="-webkit-mask-image:${m};mask-image:${m}"`, fadeTR = mask('radial-gradient(60% 70% at 85% 10%,#000 0,transparent 100%)');
     const svg = (inner, extra = '') => `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true" ${extra}>${inner}</svg>`;
-    const glow = (x, y, r, col, a) => `<radialGradient id="lxg${x}${y}" cx="${x}" cy="${y}" r="${r}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${col}" stop-opacity="${a}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`;
     let g = '';
     if (v === 'octa') {                 /* octagon and diamond tiling at two scales */
       for (let r = 0; r < 8; r++) for (let c = 0; c < 12; c++) { const x = c * 150 + 75, y = r * 150 + 75;
@@ -24680,7 +24911,6 @@ const LX_BGS = [['octa', 'Whisper tiles'], ['rings', 'Soft rings'], ['shapes', '
     }
     if (v === 'rings') {                /* orbit rings with tick marks and yellow arcs */
       const cx = 1340, cy = 120;
-      g += `<defs>${glow(cx, cy, 460, Y, yo(.16, .05))}</defs><rect width="1600" height="1000" fill="url(#lxg${cx}${cy})"/>`;
       [120, 220, 330, 450, 580, 720, 870].forEach((r, i) => g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ink(.05 - i * .005)}"/>`);
       for (let a = 90; a <= 180; a += 6) { const t = a * Math.PI / 180, l = a % 30 ? 5 : 10;
         g += `<line x1="${cx + 330 * Math.cos(t)}" y1="${cy + 330 * Math.sin(t)}" x2="${cx + (330 + l) * Math.cos(t)}" y2="${cy + (330 + l) * Math.sin(t)}" stroke="${ink(.08)}"/>`; }
@@ -29611,6 +29841,486 @@ const LX_BGS = [['octa', 'Whisper tiles'], ['rings', 'Soft rings'], ['shapes', '
         mobSheet(`<p class="m-lbl">${esc(AI(h.app).name)} · ${esc(h.type)}</p><div class="ms-card tom-det"><div class="hd">${aic(h.app)}<span class="t"><small>${esc(h.who)}</small><b>${esc(h.what)}</b></span>${mtag(h.v, tone)}</div>${kv([['Decided', X5.dayL(h.d)], ['Reason', h.why || 'None given']])}</div>
           <button class="ms-btn m-mt tom-wide" data-ma="ap-app" data-k="${esc(h.key)}">${ic('popout', 18)}Open in ${esc(AI(h.app).name)}</button>`); return false; }
       return false; } };
+})();
+/* Connected apps: brand marks from Simple Icons (CC0, simpleicons.org), [hex colour, 24×24 path]. Only the apps Settings lists. */
+const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"],"discord":["5865F2","M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"],"whatsapp":["25D366","M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"],"telegram":["26A5E4","M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"],"zoom":["0B5CFF","M5.033 14.649H.743a.74.74 0 0 1-.686-.458.74.74 0 0 1 .16-.808L3.19 10.41H1.06A1.06 1.06 0 0 1 0 9.35h3.957c.301 0 .57.18.686.458a.74.74 0 0 1-.161.808L1.51 13.59h2.464c.585 0 1.06.475 1.06 1.06zM24 11.338c0-1.14-.927-2.066-2.066-2.066-.61 0-1.158.265-1.537.686a2.061 2.061 0 0 0-1.536-.686c-1.14 0-2.066.926-2.066 2.066v3.311a1.06 1.06 0 0 0 1.06-1.06v-2.251a1.004 1.004 0 0 1 2.013 0v2.251c0 .586.474 1.06 1.06 1.06v-3.311a1.004 1.004 0 0 1 2.012 0v2.251c0 .586.475 1.06 1.06 1.06zM16.265 12a2.728 2.728 0 1 1-5.457 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0zm-4.82 0a2.728 2.728 0 1 1-5.458 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0z"],"todoist":["E44332","M21 0H3C1.35 0 0 1.35 0 3v3.858s3.854 2.24 4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.608 8.136-4.675.279-.161.58-.107.748-.01.164.097.606.348.84.48.232.134.221.502.013.622l-9.712 5.59c-.346.2-.69.204-1.048.002C3.478 10.907.998 9.463 0 8.882v2.02l4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.609 8.136-4.676.279-.16.58-.106.748-.008.164.096.606.347.84.48.232.133.221.5.013.62-.208.121-9.288 5.346-9.712 5.59-.346.2-.69.205-1.048.002C3.478 14.951.998 13.506 0 12.926v2.02l4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.609 8.136-4.676.279-.16.58-.106.748-.009.164.097.606.348.84.48.232.133.221.502.013.622l-9.712 5.59c-.346.199-.69.204-1.048.001C3.478 18.994.998 17.55 0 16.97V21c0 1.65 1.35 3 3 3h18c1.65 0 3-1.35 3-3V3c0-1.65-1.35-3-3-3z"],"linear":["5E6AD2","M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"],"asana":["F06A6A","M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z"],"trello":["0052CC","M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"],"jira":["0052CC","M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"],"clickup":["7B68EE","M2 18.439l3.69-2.828c1.961 2.56 4.044 3.739 6.363 3.739 2.307 0 4.33-1.166 6.203-3.704L22 18.405C19.298 22.065 15.941 24 12.053 24 8.178 24 4.788 22.078 2 18.439zM12.04 6.15l-6.568 5.66-3.036-3.52L12.055 0l9.543 8.296-3.05 3.509z"],"caldotcom":["292929","M2.408 14.488C1.035 14.488 0 13.4 0 12.058c0-1.346.982-2.443 2.408-2.443.758 0 1.282.233 1.691.765l-.66.55a1.343 1.343 0 0 0-1.03-.442c-.93 0-1.44.711-1.44 1.57 0 .86.559 1.557 1.44 1.557.413 0 .765-.147 1.043-.443l.651.573c-.391.51-.929.743-1.695.743zM6.948 10.913h.89v3.49h-.89v-.51c-.185.362-.493.604-1.083.604-.943 0-1.695-.82-1.695-1.826 0-1.007.752-1.825 1.695-1.825.585 0 .898.241 1.083.604zm.026 1.758c0-.546-.374-.998-.964-.998-.568 0-.938.457-.938.998 0 .528.37.998.938.998.586 0 .964-.456.964-.998zM8.467 9.503h.89v4.895h-.89zM9.752 13.937a.53.53 0 0 1 .542-.528c.313 0 .533.242.533.528a.527.527 0 0 1-.533.537.534.534 0 0 1-.542-.537zM14.23 13.839c-.33.403-.832.658-1.426.658a1.806 1.806 0 0 1-1.84-1.826c0-1.007.778-1.825 1.84-1.825.572 0 1.07.241 1.4.622l-.687.577c-.172-.215-.396-.376-.713-.376-.568 0-.938.456-.938.998 0 .541.37.997.938.997.343 0 .58-.179.757-.42zM14.305 12.671c0-1.007.78-1.825 1.84-1.825 1.061 0 1.84.818 1.84 1.825 0 1.007-.779 1.826-1.84 1.826-1.06-.005-1.84-.82-1.84-1.826zm2.778 0c0-.546-.37-.998-.938-.998-.568-.004-.937.452-.937.998 0 .542.37.998.937.998.568 0 .938-.456.938-.998zM24 12.269v2.13h-.89v-1.911c0-.604-.281-.864-.704-.864-.396 0-.678.197-.678.864v1.91h-.89v-1.91c0-.604-.285-.864-.704-.864-.396 0-.744.197-.744.864v1.91h-.89v-3.49h.89v.484c.185-.376.52-.564 1.035-.564.489 0 .898.241 1.123.649.224-.417.554-.65 1.153-.65.731.005 1.299.56 1.299 1.442z"],"calendly":["006BFF","M19.655 14.262c.281 0 .557.023.828.064 0 .005-.005.01-.005.014-.105.267-.234.534-.381.786l-1.219 2.106c-1.112 1.936-3.177 3.127-5.411 3.127h-2.432c-2.23 0-4.294-1.191-5.412-3.127l-1.218-2.106a6.251 6.251 0 0 1 0-6.252l1.218-2.106C6.736 4.832 8.8 3.641 11.035 3.641h2.432c2.23 0 4.294 1.191 5.411 3.127l1.219 2.106c.147.252.271.519.381.786 0 .004.005.009.005.014-.267.041-.543.064-.828.064-1.816 0-2.501-.607-3.291-1.306-.764-.676-1.711-1.517-3.44-1.517h-1.029c-1.251 0-2.387.455-3.2 1.278-.796.805-1.233 1.904-1.233 3.099v1.411c0 1.196.437 2.295 1.233 3.099.813.823 1.949 1.278 3.2 1.278h1.034c1.729 0 2.676-.841 3.439-1.517.791-.703 1.471-1.306 3.287-1.301Zm.005-3.237c.399 0 .794-.036 1.179-.11-.002-.004-.002-.01-.002-.014-.073-.414-.193-.823-.349-1.218.731-.12 1.407-.396 1.986-.819 0-.004-.005-.013-.005-.018-.331-1.085-.832-2.101-1.489-3.03-.649-.915-1.435-1.719-2.331-2.395-1.867-1.398-4.088-2.138-6.428-2.138-1.448 0-2.855.28-4.175.841-1.273.543-2.423 1.315-3.407 2.299S2.878 6.552 2.341 7.83c-.557 1.324-.842 2.726-.842 4.175 0 1.448.281 2.855.842 4.174.542 1.274 1.314 2.423 2.298 3.407s2.129 1.761 3.407 2.299c1.324.556 2.727.841 4.175.841 2.34 0 4.561-.74 6.428-2.137a10.815 10.815 0 0 0 2.331-2.396c.652-.929 1.158-1.949 1.489-3.03 0-.004.005-.014.005-.018-.579-.423-1.255-.699-1.986-.819.161-.395.276-.804.349-1.218.005-.009.005-.014.005-.023.869.166 1.692.506 2.404 1.035.685.505.552 1.075.446 1.416C22.184 20.437 17.619 24 12.221 24c-6.625 0-12-5.375-12-12s5.37-12 12-12c5.398 0 9.963 3.563 11.471 8.464.106.341.239.915-.446 1.421-.717.529-1.535.873-2.404 1.034.128.716.128 1.45 0 2.166-.387-.074-.782-.11-1.182-.11-4.184 0-3.968 2.823-6.736 2.823h-1.029c-1.899 0-3.15-1.357-3.15-3.095v-1.411c0-1.738 1.251-3.094 3.15-3.094h1.034c2.768 0 2.552 2.823 6.731 2.827Z"],"googlecalendar":["4285F4","M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"],"googlemeet":["00897B","M5.53 2.13 0 7.75h5.53zm.398 0v5.62h7.608v3.65l5.47-4.45c-.014-1.22.031-2.25-.025-3.46-.148-1.09-1.287-1.47-2.236-1.36zM23.1 4.32c-.802.295-1.358.995-2.047 1.49-2.506 2.05-4.982 4.12-7.468 6.19 3.025 2.59 6.04 5.18 9.065 7.76 1.218.671 1.428-.814 1.328-1.64v-13a.828.828 0 0 0-.877-.825zM.038 8.15v7.7h5.53v-7.7zm13.577 8.1H6.008v5.62c3.864-.006 7.737.011 11.58-.009 1.02-.07 1.618-1.12 1.468-2.07v-2.51l-5.47-4.68v3.65zm-13.577 0c.02 1.44-.041 2.88.033 4.31.162.948 1.158 1.43 2.047 1.31h3.464v-5.62z"],"notion":["000000","M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"],"googledrive":["4285F4","M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"],"googledocs":["4285F4","M14.727 6.727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zm-.545 10.455H7.09v-1.364h7.09v1.364zm2.727-3.273H7.091v-1.364h9.818v1.364zm0-3.273H7.091V9.273h9.818v1.363zM14.727 6h6l-6-6v6z"],"googlesheets":["34A853","M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"],"dropbox":["0061FF","M6 1.807L0 5.629l6 3.822 6.001-3.822L6 1.807zM18 1.807l-6 3.822 6 3.822 6-3.822-6-3.822zM0 13.274l6 3.822 6.001-3.822L6 9.452l-6 3.822zM18 9.452l-6 3.822 6 3.822 6-3.822-6-3.822zM6 18.371l6.001 3.822 6-3.822-6-3.822L6 18.371z"],"box":["0061D5","M.959 5.523c-.54 0-.959.42-.959.899v7.549a4.59 4.59 0 004.613 4.494 4.717 4.717 0 004.135-2.457c.779 1.438 2.337 2.457 4.074 2.457 2.577 0 4.674-2.037 4.674-4.613.06-2.457-2.037-4.495-4.613-4.495-1.738 0-3.295.959-4.074 2.397-.78-1.438-2.338-2.397-4.135-2.397-1.079 0-2.038.36-2.817.899V6.422a.92.92 0 00-.898-.899zM17.602 9.26a.95.95 0 00-.704.158c-.36.3-.479.899-.18 1.318l2.397 3.116-2.396 3.115c-.3.42-.24.96.18 1.26.419.3 1.016.298 1.316-.122l2.039-2.636 2.096 2.697c.3.36.899.419 1.318.12.36-.3.42-.84.121-1.259l-2.338-3.115 2.338-3.057c.3-.419.298-1.018-.121-1.318-.48-.3-1.019-.24-1.318.18l-2.096 2.576-2.04-2.695c-.149-.18-.373-.3-.612-.338zM4.613 11.154c1.558 0 2.817 1.26 2.817 2.758 0 1.558-1.259 2.756-2.817 2.756-1.558 0-2.816-1.198-2.816-2.756 0-1.498 1.258-2.758 2.816-2.758zm8.27 0c1.558 0 2.816 1.26 2.816 2.758-.06 1.558-1.318 2.756-2.816 2.756-1.558 0-2.817-1.198-2.817-2.756 0-1.498 1.259-2.758 2.817-2.758Z"],"confluence":["172B4D","M.87 18.257c-.248.382-.53.875-.763 1.245a.764.764 0 0 0 .255 1.04l4.965 3.054a.764.764 0 0 0 1.058-.26c.199-.332.454-.763.733-1.221 1.967-3.247 3.945-2.853 7.508-1.146l4.957 2.337a.764.764 0 0 0 1.028-.382l2.364-5.346a.764.764 0 0 0-.382-1 599.851 599.851 0 0 1-4.965-2.361C10.911 10.97 5.224 11.185.87 18.257zM23.131 5.743c.249-.405.531-.875.764-1.25a.764.764 0 0 0-.256-1.034L18.675.404a.764.764 0 0 0-1.058.26c-.195.335-.451.763-.734 1.225-1.966 3.246-3.945 2.85-7.508 1.146L4.437.694a.764.764 0 0 0-1.027.382L1.046 6.422a.764.764 0 0 0 .382 1c1.039.49 3.105 1.467 4.965 2.361 6.698 3.246 12.392 3.029 16.738-4.04z"],"hubspot":["FF7A59","M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"],"zendesk":["03363D","M12.914 2.904V16.29L24 2.905H12.914zM0 2.906C0 5.966 2.483 8.45 5.543 8.45s5.542-2.484 5.543-5.544H0zm11.086 4.807L0 21.096h11.086V7.713zm7.37 7.84c-3.063 0-5.542 2.48-5.542 5.543H24c0-3.06-2.48-5.543-5.543-5.543z"],"intercom":["6AFDEF","M21 0H3C1.343 0 0 1.343 0 3v18c0 1.658 1.343 3 3 3h18c1.658 0 3-1.342 3-3V3c0-1.657-1.342-3-3-3zm-5.801 4.399c0-.44.36-.8.802-.8.44 0 .8.36.8.8v10.688c0 .442-.36.801-.8.801-.443 0-.802-.359-.802-.801V4.399zM11.2 3.994c0-.44.357-.799.8-.799s.8.359.8.799v11.602c0 .44-.357.8-.8.8s-.8-.36-.8-.8V3.994zm-4 .405c0-.44.359-.8.799-.8.443 0 .802.36.802.8v10.688c0 .442-.36.801-.802.801-.44 0-.799-.359-.799-.801V4.399zM3.199 6c0-.442.36-.8.802-.8.44 0 .799.358.799.8v7.195c0 .441-.359.8-.799.8-.443 0-.802-.36-.802-.8V6zM20.52 18.202c-.123.105-3.086 2.593-8.52 2.593-5.433 0-8.397-2.486-8.521-2.593-.335-.288-.375-.792-.086-1.128.285-.334.79-.375 1.125-.09.047.041 2.693 2.211 7.481 2.211 4.848 0 7.456-2.186 7.479-2.207.334-.289.839-.25 1.128.086.289.336.25.84-.086 1.128zm.281-5.007c0 .441-.36.8-.801.8-.441 0-.801-.36-.801-.8V6c0-.442.361-.8.801-.8.441 0 .801.357.801.8v7.195z"],"mailchimp":["FFE01B","M11.267 0C6.791-.015-1.82 10.246 1.397 12.964l.79.669a3.88 3.88 0 0 0-.22 1.792c.084.84.518 1.644 1.22 2.266.666.59 1.542.964 2.392.964 1.406 3.24 4.62 5.228 8.386 5.34 4.04.12 7.433-1.776 8.854-5.182.093-.24.488-1.316.488-2.267 0-.956-.54-1.352-.885-1.352-.01-.037-.078-.286-.172-.586-.093-.3-.19-.51-.19-.51.375-.563.382-1.065.332-1.35-.053-.353-.2-.653-.496-.964-.296-.311-.902-.63-1.753-.868l-.446-.124c-.002-.019-.024-1.053-.043-1.497-.014-.32-.042-.822-.197-1.315-.186-.668-.508-1.253-.911-1.627 1.112-1.152 1.806-2.422 1.804-3.511-.003-2.095-2.576-2.729-5.746-1.416l-.672.285A678.22 678.22 0 0 0 12.7.504C12.304.159 11.817.002 11.267 0zm.073.873c.166 0 .322.019.465.058.297.084 1.28 1.224 1.28 1.224s-1.826 1.013-3.52 2.426c-2.28 1.757-4.005 4.311-5.037 7.082-.811.158-1.526.618-1.963 1.253-.261-.218-.748-.64-.834-.804-.698-1.326.761-3.902 1.781-5.357C5.834 3.44 9.37.867 11.34.873zm3.286 3.273c.04-.002.06.05.028.074-.143.11-.299.26-.413.414a.04.04 0 0 0 .031.064c.659.004 1.587.235 2.192.574.041.023.012.103-.034.092-.915-.21-2.414-.369-3.97.01-1.39.34-2.45.863-3.224 1.426-.04.028-.086-.023-.055-.06.896-1.035 1.999-1.935 2.987-2.44.034-.018.07.019.052.052-.079.143-.23.447-.278.678-.007.035.032.063.062.042.615-.42 1.684-.868 2.622-.926zm3.023 3.205l.056.001a.896.896 0 0 1 .456.146c.534.355.61 1.216.638 1.845.015.36.059 1.229.074 1.478.034.571.184.651.487.751.17.057.33.098.563.164.706.198 1.125.4 1.39.658.157.162.23.333.253.497.083.608-.472 1.36-1.942 2.041-1.607.746-3.557.935-4.904.785l-.471-.053c-1.078-.145-1.693 1.247-1.046 2.201.417.615 1.552 1.015 2.688 1.015 2.604 0 4.605-1.111 5.35-2.072a.987.987 0 0 0 .06-.085c.036-.055.006-.085-.04-.054-.608.416-3.31 2.069-6.2 1.571 0 0-.351-.057-.672-.182-.255-.1-.788-.344-.853-.891 2.333.72 3.801.039 3.801.039a.072.072 0 0 0 .042-.072.067.067 0 0 0-.074-.06s-1.911.283-3.718-.378c.197-.64.72-.408 1.51-.345a11.045 11.045 0 0 0 3.647-.394c.818-.234 1.892-.697 2.727-1.356.281.618.38 1.299.38 1.299s.219-.04.4.073c.173.106.299.326.213.895-.176 1.063-.628 1.926-1.387 2.72a5.714 5.714 0 0 1-1.666 1.244c-.34.18-.704.334-1.087.46-2.863.935-5.794-.093-6.739-2.3a3.545 3.545 0 0 1-.189-.522c-.403-1.455-.06-3.2 1.008-4.299.065-.07.132-.153.132-.256 0-.087-.055-.179-.102-.243-.374-.543-1.669-1.466-1.409-3.254.187-1.284 1.31-2.189 2.357-2.135.089.004.177.01.266.015.453.027.85.085 1.223.1.625.028 1.187-.063 1.853-.618.225-.187.405-.35.71-.401.028-.005.092-.028.215-.028zm.022 2.18a.42.42 0 0 0-.06.005c-.335.054-.347.468-.228 1.04.068.32.187.595.32.765.175-.02.343-.022.498 0 .089-.205.104-.557.024-.942-.112-.535-.261-.872-.554-.868zm-3.66 1.546a1.724 1.724 0 0 0-1.016.326c-.16.117-.311.28-.29.378.008.032.031.056.088.063.131.015.592-.217 1.122-.25.374-.023.684.094.923.2.239.104.386.173.443.113.037-.038.026-.11-.031-.204-.118-.192-.36-.387-.618-.497a1.601 1.601 0 0 0-.621-.129zm4.082.81c-.171-.003-.313.186-.317.42-.004.236.131.43.303.432.172.003.314-.185.318-.42.004-.236-.132-.429-.304-.432zm-3.58.172c-.05 0-.102.002-.155.008-.311.05-.483.152-.593.247-.094.082-.152.173-.152.237a.075.075 0 0 0 .075.076c.07 0 .228-.063.228-.063a1.98 1.98 0 0 1 1.001-.104c.157.018.23.027.265-.026.01-.016.022-.049-.01-.1-.063-.103-.311-.269-.66-.275zm2.26.4c-.127 0-.235.051-.283.148-.075.154.035.363.246.466.21.104.443.063.52-.09.075-.155-.035-.364-.246-.467a.542.542 0 0 0-.237-.058zm-11.635.024c.048 0 .098 0 .149.003.73.04 1.806.6 2.052 2.19.217 1.41-.128 2.843-1.449 3.069-.123.02-.248.029-.374.026-1.22-.033-2.539-1.132-2.67-2.435-.145-1.44.591-2.548 1.894-2.811.117-.024.252-.04.398-.042zm-.07.927a1.144 1.144 0 0 0-.847.364c-.38.418-.439.988-.366 1.19.027.073.07.094.1.098.064.008.16-.039.22-.2a1.2 1.2 0 0 0 .017-.052 1.58 1.58 0 0 1 .157-.37.689.689 0 0 1 .955-.199c.266.174.369.5.255.81-.058.161-.154.469-.133.721.043.511.357.717.64.738.274.01.466-.143.515-.256.029-.067.005-.107-.011-.125-.043-.053-.113-.037-.18-.021a.638.638 0 0 1-.16.022.347.347 0 0 1-.294-.148c-.078-.12-.073-.3.013-.504.011-.028.025-.058.04-.092.138-.308.368-.825.11-1.317-.195-.37-.513-.602-.894-.65a1.135 1.135 0 0 0-.138-.01z"],"typeform":["262627","M15.502 13.035c-.5 0-.756-.411-.756-.917 0-.505.252-.894.756-.894.513 0 .756.407.756.894-.004.515-.261.917-.756.917Zm-4.888-1.81c.292 0 .414.17.414.317 0 .357-.365.514-1.126.536 0-.442.253-.854.712-.854Zm-3.241 1.81c-.473 0-.67-.384-.67-.917 0-.527.202-.894.67-.894.477 0 .702.38.702.894 0 .537-.234.917-.702.917Zm-3.997-2.334h-.738l1.224 2.808c-.234.519-.36.648-.522.648-.171 0-.333-.138-.45-.259l-.324.43c.22.232.522.366.832.366.387 0 .685-.224.856-.626l1.413-3.371h-.725l-.738 2.012-.828-2.008Zm19.553.523c.36 0 .432.246.432.823v1.516H24v-1.914c0-.689-.473-.988-.91-.988-.386 0-.742.241-.94.688a.901.901 0 0 0-.891-.688c-.365 0-.73.232-.927.666v-.626h-.64v2.857h.64v-1.22c0-.617.324-1.114.765-1.114.36 0 .427.246.427.823v1.516h.64l-.005-1.225c0-.617.329-1.114.77-1.114Zm-5.1-.523h-.324v2.857h.639v-1.095c0-.693.306-1.163.76-1.163.118 0 .217.005.325.05l.099-.676c-.081-.009-.153-.018-.225-.018-.45 0-.774.309-.964.707V10.7h-.31Zm-2.327-.045c-.846 0-1.418.644-1.418 1.458 0 .845.58 1.475 1.418 1.475.85 0 1.431-.648 1.431-1.475-.004-.818-.594-1.458-1.431-1.458Zm-4.852 2.38c-.333 0-.581-.17-.685-.515.847-.036 1.675-.242 1.675-.988 0-.43-.423-.872-1.03-.872-.82 0-1.374.666-1.374 1.457 0 .828.545 1.476 1.36 1.476.567 0 .927-.228 1.21-.559l-.31-.42c-.329.335-.531.42-.846.42Zm-3.151-2.38c-.324 0-.648.188-.774.483v-.438h-.64v3.98h.64v-1.422c.135.205.445.34.72.34.85 0 1.3-.631 1.3-1.48-.004-.841-.445-1.463-1.246-1.463Zm-4.483-1.1H0v.622h1.18v3.38h.67v-3.38h1.166v-.622Zm9.502 1.145h-.383v.572h.383v2.285h.639v-2.285h.621v-.572h-.621v-.447c0-.286.117-.385.382-.385.1 0 .19.027.311.068l.144-.537c-.117-.067-.351-.094-.504-.094-.612 0-.972.367-.972 1.002v.393Z"],"airtable":["18BFFF","M11.992 1.966c-.434 0-.87.086-1.28.257L1.779 5.917c-.503.208-.49.908.012 1.116l8.982 3.558a3.266 3.266 0 0 0 2.454 0l8.982-3.558c.503-.196.503-.908.012-1.116l-8.957-3.694a3.255 3.255 0 0 0-1.272-.257zM23.4 8.056a.589.589 0 0 0-.222.045l-10.012 3.877a.612.612 0 0 0-.38.564v8.896a.6.6 0 0 0 .821.552L23.62 18.1a.583.583 0 0 0 .38-.551V8.653a.6.6 0 0 0-.6-.596zM.676 8.095a.644.644 0 0 0-.48.19C.086 8.396 0 8.53 0 8.69v8.355c0 .442.515.737.908.54l6.27-3.006.307-.147 2.969-1.436c.466-.22.43-.908-.061-1.092L.883 8.138a.57.57 0 0 0-.207-.044z"],"googleanalytics":["E37400","M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z"],"mixpanel":["7856FF","M6.967 9.996h3.053c-.763-.477-1.048-1.145-1.431-2.384L7.443 3.366C6.919 1.458 6.49.551 4.39.551H.004v1.145h.621c1.286 0 1.431.477 1.814 1.908L3.44 7.326c.524 1.814 1.337 2.67 3.53 2.67h-.003Zm7.06 0h3.053c2.194 0 2.956-.86 3.484-2.67l1.001-3.722c.382-1.431.57-1.908 1.814-1.908H24V.551h-4.34c-2.146 0-2.576.86-3.053 2.815l-1.145 4.246c-.384 1.286-.673 1.907-1.435 2.384Zm-4.007 4.008h4.007V9.996H10.02v4.008ZM0 23.449h4.39c2.1 0 2.529-.907 3.053-2.815l1.146-4.246c.383-1.239.668-1.907 1.431-2.384H6.967c-2.194 0-3.007.86-3.531 2.67l-1.001 3.722c-.383 1.431-.524 1.907-1.814 1.907H0v1.146Zm19.65 0h4.343v-1.146h-.622c-1.239 0-1.431-.476-1.814-1.907l-1.001-3.722c-.524-1.814-1.286-2.67-3.483-2.67h-3.046c.762.477 1.041 1.098 1.424 2.384l1.145 4.246c.477 1.955.907 2.815 3.054 2.815Z"],"snowflake":["29B5E8","M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"],"postgresql":["4169E1","M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"],"stripe":["635BFF","M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"],"quickbooks":["2CA01C","M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z"],"xero":["13B5EA","M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm6.585 14.655c-1.485 0-2.69-1.206-2.69-2.689 0-1.485 1.207-2.691 2.69-2.691 1.485 0 2.69 1.207 2.69 2.691s-1.207 2.689-2.69 2.689zM7.53 14.644c-.099 0-.192-.041-.267-.116l-2.043-2.04-2.052 2.047c-.069.068-.16.108-.258.108-.202 0-.368-.166-.368-.368 0-.099.04-.191.111-.263l2.04-2.05-2.038-2.047c-.075-.069-.113-.162-.113-.261 0-.203.166-.366.368-.366.098 0 .188.037.258.105l2.055 2.048 2.048-2.045c.069-.071.162-.108.26-.108.211 0 .375.165.375.366 0 .098-.029.188-.104.258l-2.056 2.055 2.055 2.051c.068.069.104.16.104.258 0 .202-.165.368-.365.368h-.01zm8.017-4.591c-.796.101-.882.476-.882 1.404v2.787c0 .202-.165.366-.366.366-.203 0-.367-.165-.368-.366v-4.53c0-.204.16-.366.362-.366.166 0 .316.125.346.289.27-.209.6-.317.93-.317h.105c.195 0 .359.165.359.368 0 .201-.164.352-.375.359 0 0-.09 0-.164.008l.053-.002zm-3.091 2.205H8.625c0 .019.003.037.006.057.02.105.045.211.083.31.194.531.765 1.275 1.829 1.29.33-.003.631-.086.9-.229.21-.12.391-.271.525-.428.045-.058.09-.112.12-.168.18-.229.405-.186.54-.083.164.135.18.391.045.57l-.016.016c-.21.27-.435.495-.689.66-.255.164-.525.284-.811.345-.33.09-.645.104-.975.06-1.095-.135-2.01-.93-2.28-2.01-.06-.21-.09-.42-.09-.645 0-.855.421-1.695 1.125-2.205.885-.615 2.085-.66 3-.075.63.405 1.035 1.021 1.185 1.771.075.419-.21.794-.734.81l.068-.046zm6.129-2.223c-1.064 0-1.931.865-1.931 1.931 0 1.064.866 1.931 1.931 1.931s1.931-.867 1.931-1.931c0-1.065-.866-1.933-1.931-1.933v.002zm0 2.595c-.367 0-.666-.297-.666-.666 0-.367.3-.665.666-.665.367 0 .667.299.667.665 0 .369-.3.667-.667.666zm-8.04-2.603c-.91 0-1.672.623-1.886 1.466v.03h3.776c-.203-.855-.973-1.494-1.891-1.494v-.002z"],"odoo":["714B67","M21.1002 15.7957c-1.6015 0-2.8997-1.2983-2.8997-2.8998s1.2983-2.8997 2.8997-2.8997c1.6015 0 2.8998 1.2982 2.8998 2.8997 0 1.5999-1.2979 2.8998-2.8998 2.8998zm0-1.2c.9388.0006 1.7003-.7601 1.7008-1.6989.0004-.9388-.7602-1.7003-1.699-1.7007h-.0018c-.9388.0004-1.6994.7619-1.699 1.7007.0005.9381.761 1.6985 1.699 1.699zm-6.0655 1.2c-1.6014 0-2.8997-1.2983-2.8997-2.8998s1.2983-2.8997 2.8997-2.8997c1.6015 0 2.8998 1.2982 2.8998 2.8997 0 1.5999-1.2999 2.8998-2.8998 2.8998zm0-1.2c.9389.0006 1.7003-.7601 1.7008-1.6989.0005-.9388-.7602-1.7003-1.699-1.7007h-.0018c-.9388.0004-1.6994.7619-1.699 1.7007.0005.9381.761 1.6985 1.699 1.699zM11.865 12.858c0 1.6199-1.2979 2.9378-2.8977 2.9378s-2.8998-1.314-2.8998-2.9358 1.1799-2.8597 2.8998-2.8597c.6359 0 1.2239.134 1.6998.484v-1.68a.6.6 0 0 1 1.2 0v4.0537h-.002zm-2.8977 1.7399c.9388.0005 1.7002-.7602 1.7007-1.699.0005-.9388-.7602-1.7003-1.699-1.7007h-.0017c-.9389.0004-1.6995.7619-1.699 1.7007.0004.9381.7608 1.6985 1.699 1.699zm-6.0675 1.1979C1.2983 15.7957 0 14.4974 0 12.8959s1.2983-2.8997 2.8998-2.8997 2.8997 1.2982 2.8997 2.8997c0 1.5999-1.2999 2.8998-2.8997 2.8998zm0-1.2c.9388.0006 1.7002-.7601 1.7007-1.699.0005-.9387-.7602-1.7002-1.699-1.7006h-.0017c-.9388.0004-1.6995.7619-1.699 1.7007.0004.9381.7608 1.6985 1.699 1.699z"],"shopify":["7AB55C","M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"],"github":["181717","M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"],"gitlab":["FC6D26","m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"],"huggingface":["FFD21E","M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"],"sentry":["362D59","M13.91 2.505c-.873-1.448-2.972-1.448-3.844 0L6.904 7.92a15.478 15.478 0 0 1 8.53 12.811h-2.221A13.301 13.301 0 0 0 5.784 9.814l-2.926 5.06a7.65 7.65 0 0 1 4.435 5.848H2.194a.365.365 0 0 1-.298-.534l1.413-2.402a5.16 5.16 0 0 0-1.614-.913L.296 19.275a2.182 2.182 0 0 0 .812 2.999 2.24 2.24 0 0 0 1.086.288h6.983a9.322 9.322 0 0 0-3.845-8.318l1.11-1.922a11.47 11.47 0 0 1 4.95 10.24h5.915a17.242 17.242 0 0 0-7.885-15.28l2.244-3.845a.37.37 0 0 1 .504-.13c.255.14 9.75 16.708 9.928 16.9a.365.365 0 0 1-.327.543h-2.287c.029.612.029 1.223 0 1.831h2.297a2.206 2.206 0 0 0 1.922-3.31z"],"vercel":["000000","m12 1.608 12 20.784H0Z"],"postman":["FF6C37","M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"],"zapier":["FF4F00","M4.157 0A4.151 4.151 0 0 0 0 4.161v15.678A4.151 4.151 0 0 0 4.157 24h15.682A4.152 4.152 0 0 0 24 19.839V4.161A4.152 4.152 0 0 0 19.839 0H4.157Zm10.61 8.761h.03a.577.577 0 0 1 .23.038.585.585 0 0 1 .201.124.63.63 0 0 1 .162.431.612.612 0 0 1-.162.435.58.58 0 0 1-.201.128.58.58 0 0 1-.23.042.529.529 0 0 1-.235-.042.585.585 0 0 1-.332-.328.559.559 0 0 1-.038-.235.613.613 0 0 1 .17-.431.59.59 0 0 1 .405-.162Zm2.853 1.572c.03.004.061.004.095.004.325-.011.646.064.937.219.238.144.431.355.552.609.128.279.189.582.185.888v.193a2 2 0 0 1 0 .219h-2.498c.003.227.075.45.204.642a.78.78 0 0 0 .646.265.714.714 0 0 0 .484-.136.642.642 0 0 0 .23-.318l.915.257a1.398 1.398 0 0 1-.28.537c-.14.159-.321.284-.521.355a2.234 2.234 0 0 1-.836.136 1.923 1.923 0 0 1-1.001-.245 1.618 1.618 0 0 1-.665-.703 2.221 2.221 0 0 1-.227-1.036 1.95 1.95 0 0 1 .48-1.398 1.9 1.9 0 0 1 1.3-.488Zm-9.607.023c.162.004.325.026.48.079.207.065.4.174.563.314.26.302.393.692.366 1.088v2.276H8.53l-.109-.711h-.065c-.064.163-.155.31-.272.439a1.122 1.122 0 0 1-.374.264 1.023 1.023 0 0 1-.453.083 1.334 1.334 0 0 1-.866-.264.965.965 0 0 1-.329-.801.993.993 0 0 1 .076-.431 1.02 1.02 0 0 1 .242-.363 1.478 1.478 0 0 1 1.043-.303h.952v-.181a.696.696 0 0 0-.136-.454.553.553 0 0 0-.438-.154.695.695 0 0 0-.378.086.48.48 0 0 0-.193.254l-.99-.144a1.26 1.26 0 0 1 .257-.563c.14-.174.321-.302.533-.378.261-.091.54-.136.82-.129.053-.003.106-.007.163-.007Zm4.384.007c.174 0 .347.038.506.114.182.083.34.211.458.374.257.423.377.911.351 1.406a2.53 2.53 0 0 1-.355 1.448 1.148 1.148 0 0 1-1.009.517c-.204 0-.401-.045-.582-.136a1.052 1.052 0 0 1-.48-.457 1.298 1.298 0 0 1-.114-.234h-.045l.004 1.784h-1.059v-4.713h.904l.117.805h.057c.068-.208.177-.401.328-.56a1.129 1.129 0 0 1 .843-.344h.076v-.004Zm7.559.084h.903l.113.805h.053a1.37 1.37 0 0 1 .235-.484.813.813 0 0 1 .313-.242.82.82 0 0 1 .39-.076h.234v1.051h-.401a.662.662 0 0 0-.313.008.623.623 0 0 0-.272.155.663.663 0 0 0-.174.26.683.683 0 0 0-.027.314v1.875h-1.054v-3.666Zm-17.515.003h3.262v.896L3.73 13.104l.034.113h1.973l.042.9H2.4v-.9l1.931-1.754-.045-.117H2.441v-.896Zm11.815 0h1.055v3.659h-1.055V10.45Zm3.443.684.019.016a.69.69 0 0 0-.351.045.756.756 0 0 0-.287.204c-.11.155-.174.336-.189.522h1.545c-.034-.526-.257-.787-.74-.787h.003Zm-5.718.163c-.026 0-.057 0-.083.004a.78.78 0 0 0-.31.053.746.746 0 0 0-.257.189 1.016 1.016 0 0 0-.204.695v.064c-.015.257.057.507.204.711a.634.634 0 0 0 .253.196.638.638 0 0 0 .314.061.644.644 0 0 0 .578-.265c.14-.223.204-.48.189-.74a1.216 1.216 0 0 0-.181-.711.677.677 0 0 0-.503-.257Zm-4.509 1.266a.464.464 0 0 0-.268.102.373.373 0 0 0-.114.276c0 .053.008.106.027.155a.375.375 0 0 0 .087.132.576.576 0 0 0 .397.11v.004a.863.863 0 0 0 .563-.182.573.573 0 0 0 .211-.457v-.14h-.903Z"],"figma":["F24E1E","M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"],"miro":["050038","M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"]};
+/* ---------- Settings: one dialog for you, Auto and your organisation ----------
+   Opened from the landing's gear, the profile menu's Settings and the phone's You sheet. A searchable list on the left (You · Auto · Organization),
+   the page on the right; on phones it's a full-screen page: the list first, then each page slides in with Back.
+   Organization shows for admins only. Everything you change is kept in localStorage (ms-settings). */
+(() => {
+  const $1 = (s, r = document) => r.querySelector(s), $$1 = (s, r = document) => [...r.querySelectorAll(s)];
+  const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const TODAY = '5 Dec 2026';
+  let uid = 0; const nid = p => p + Date.now().toString(36) + (uid++);
+  const ADMIN = true;   /* the prototype's viewer is an admin; others never see Organization */
+  const say = m => toast(m);
+  const isCalm = () => (typeof calm === 'function' && calm()) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOBQ = matchMedia('(max-width: 820px)');
+
+  /* icons: the prototype's own set where it has one, else the same 1.5 outline drawn here */
+  const own = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const OWN = {
+    profile: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5 7-5s6.2 1.5 7 5"/>', lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    memory: '<path d="M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"/>', apps: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M17 14v6M14 17h6"/>',
+    ask: '<circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/>', chart: '<path d="M4 13h4v7H4zM10 8h4v12h-4zM16 4h4v16h-4z"/>', toggles: '<rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="15" cy="12" r="3"/>',
+    people: '<circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 6.5a3 3 0 0 1 0 5.5M17.5 14.8c1.7.7 2.7 2.1 3 4.2"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2"/>', pen: '<path d="M14.5 5.5 18.5 9.5 9 19H5v-4z"/>', plug: '<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/>',
+    clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>', info: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>', space: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/>',
+    chat: '<path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9z"/>', task: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>', card: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>', code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>', trash: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', back: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>', down: '<path d="m6 9 6 6 6-6"/>'
+  };
+  const ic = n => own(OWN[n] || OWN.info);
+
+  /* ---------- state ---------- */
+  const KEY = 'ms-settings';
+  const sampleFacts = () => { const SRC = ['Design review', 'Swibit', 'Payroll', 'Weekly note', '', 'Budoor']; const D = ['5 Dec', '4 Dec', '3 Dec', '2 Dec', '1 Dec', '28 Nov', '25 Nov', '20 Nov', '14 Nov', '6 Nov'];
+    const F = { 'About you': ['You’re a product designer.', 'You work from the Baghdad office.', 'You speak Arabic and English.', 'You use a Mac.', 'You’re in the Asia/Baghdad time zone.'],
+      'How you like answers': ['You prefer short answers with bullet points.', 'Write in plain words, no jargon.', 'Use British spelling.', 'Show numbers in tables when there are more than three.', 'Don’t use emoji.', 'Give one recommendation, not a list of options.', 'Put the answer first, then the reasons.'],
+      'Work': ['Your team is Design at Swibit.', 'You’re designing AutoHuman Mindspace.', 'Design reviews are on Mondays at 11:00.', 'You hand off designs with a written spec.', 'Releases go out every second Wednesday.', 'You track your tasks in Todoist.', 'You own the design system.', 'You report progress in the Thursday note.'],
+      'People': ['Weekly reports go to Ahmed Ali on Thursdays.', 'Your manager is Ahmed Ali.', 'Alhassan Ghazwan is your developer partner.', 'Sara leads HR.', 'Omar runs finance approvals.', 'Noor reviews all Arabic copy.'],
+      'Schedule': ['You work Sunday to Thursday.', 'You’re off on Fridays and Saturdays.', 'No meetings before 10:00.', 'Thursday afternoons are for focus time.', 'Remind you about timesheets on Thursday at 15:00.'],
+      'Money': ['Use IQD for money unless asked otherwise.', 'Your expense limit is 500,000 IQD a month.', 'Taxi rides count as travel expenses.', 'Payroll closes on the 25th.'] };
+    let i = 0; return Object.entries(F).flatMap(([t, L]) => L.map(f => { i++; return { id: 'f' + i, f, t, src: SRC[i % 6], d: D[i % 10], sc: i % 7 === 3 ? 'Swibit' : 'me' }; })); };
+  const APPLIST = [
+    ['Gmail', 'gmail', 'Communication', 'Search, read and draft email.', 'p'], ['Slack', '', 'Communication', 'Read channels and post messages.'], ['Microsoft Teams', '', 'Communication', 'Read chats and post in channels.', 's'], ['Outlook', '', 'Communication', 'Read mail and draft replies.', 's'], ['Discord', 'discord', 'Communication', 'Read and post in servers.', 's'], ['WhatsApp Business', 'whatsapp', 'Communication', 'Send and read business messages.', 's'], ['Telegram', 'telegram', 'Communication', 'Send messages from a bot.', 's'],
+    ['Todoist', 'todoist', 'Projects and tasks', 'See and add tasks.', 'op'], ['Linear', 'linear', 'Projects and tasks', 'See and create issues.'], ['Asana', 'asana', 'Projects and tasks', 'See projects and add tasks.'], ['Trello', 'trello', 'Projects and tasks', 'See boards and move cards.'], ['Jira', 'jira', 'Projects and tasks', 'Search and update issues.', 's'], ['ClickUp', 'clickup', 'Projects and tasks', 'See and add tasks.', 's'], ['monday.com', '', 'Projects and tasks', 'See boards and update items.', 's'],
+    ['Cal.com', '', 'Calendar and meetings', 'See and book meetings.'], ['Calendly', 'calendly', 'Calendar and meetings', 'See scheduled events.'], ['Google Calendar', 'googlecalendar', 'Calendar and meetings', 'See your day and book meetings.', 'p'], ['Google Meet', 'googlemeet', 'Calendar and meetings', 'Find meeting notes and recordings.', 's'], ['Zoom', 'zoom', 'Calendar and meetings', 'Schedule meetings and find recordings.'],
+    ['Notion', 'notion', 'Files and documents', 'Search pages and databases.'], ['Google Drive', 'googledrive', 'Files and documents', 'Find and read files.', 'p'], ['Google Docs', 'googledocs', 'Files and documents', 'Read and draft documents.'], ['Google Sheets', 'googlesheets', 'Files and documents', 'Read and update sheets.'], ['Dropbox', 'dropbox', 'Files and documents', 'Find and read files.'], ['Box', 'box', 'Files and documents', 'Find and read files.', 's'], ['Confluence', 'confluence', 'Files and documents', 'Search and read pages.'], ['OneDrive', '', 'Files and documents', 'Find and read files.', 's'], ['DocuSign', '', 'Files and documents', 'Send documents for signature.', 's'],
+    ['HubSpot', 'hubspot', 'Sales and customers', 'See contacts, deals and notes.'], ['Salesforce', '', 'Sales and customers', 'See accounts and opportunities.', 's'], ['Zendesk', 'zendesk', 'Sales and customers', 'Read and answer tickets.', 's'], ['Intercom', 'intercom', 'Sales and customers', 'Read conversations.', 's'], ['Mailchimp', 'mailchimp', 'Sales and customers', 'See audiences and campaigns.', 's'], ['Typeform', 'typeform', 'Sales and customers', 'Read form responses.'],
+    ['Airtable', 'airtable', 'Data and analytics', 'Read and update bases.'], ['Google Analytics', 'googleanalytics', 'Data and analytics', 'Read traffic reports.'], ['Mixpanel', 'mixpanel', 'Data and analytics', 'Read product reports.', 's'], ['Snowflake', 'snowflake', 'Data and analytics', 'Run read-only queries.', 's'], ['PostgreSQL', 'postgresql', 'Data and analytics', 'Run read-only queries.', 's'],
+    ['Odoo', 'odoo', 'Finance', 'See invoices, expenses and stock.', 'p'], ['Stripe', 'stripe', 'Finance', 'See payments and customers.'], ['QuickBooks', 'quickbooks', 'Finance', 'See invoices and bills.', 's'], ['Xero', 'xero', 'Finance', 'See invoices and bank lines.', 's'], ['Shopify', 'shopify', 'Finance', 'See orders and products.', 's'],
+    ['GitHub', 'github', 'Developer tools', 'Read code, issues and pull requests.'], ['GitLab', 'gitlab', 'Developer tools', 'Read code and merge requests.', 's'], ['Hugging Face', 'huggingface', 'Developer tools', 'Search models, datasets and spaces.'], ['Sentry', 'sentry', 'Developer tools', 'Read errors and issues.'], ['Vercel', 'vercel', 'Developer tools', 'See deployments.', 's'], ['Postman', 'postman', 'Developer tools', 'Read collections.', 's'], ['Zapier', 'zapier', 'Developer tools', 'Run your Zaps.', 's'],
+    ['Figma', 'figma', 'Design', 'Read files and comments.', 'p'], ['Miro', 'miro', 'Design', 'Read and add to boards.'], ['Canva', '', 'Design', 'Find designs.', 's'], ['BambooHR', '', 'People and HR', 'See people and time off.', 's']
+  ];
+  const CATI = { 'Communication': 'chat', 'Projects and tasks': 'task', 'Calendar and meetings': 'cal', 'Files and documents': 'doc', 'Sales and customers': 'people', 'Data and analytics': 'chart', 'Finance': 'card', 'Developer tools': 'code', 'Design': 'pen', 'People and HR': 'profile' };
+  const CATS = Object.keys(CATI);
+  const appsDefault = () => APPLIST.map(([n, s, c, d, f = '']) => ({ n, s, c, d, on: f.includes('o'), pick: f.includes('p'), soon: f.includes('s') }));
+  const DEF = () => ({
+    motion: 'Medium', tz: 'Asia/Baghdad', last: '', pw: '3 Dec 2026, by an administrator',
+    month: 'December 2026', memOn: true, memAsk: true, memPast: true,
+    spaces: { Swibit: { rem: true, share: false }, Budoor: { rem: true, share: false }, 'My Space': { rem: false, share: false } },
+    facts: sampleFacts(), sugg: [{ id: 's1', f: 'You prefer meetings after 10:00.', src: 'Design review', d: 'today', t: 'Schedule' }, { id: 's2', f: 'Lina owns the Payroll app.', src: 'Payroll', d: 'yesterday', t: 'People' }],
+    apps: appsDefault(), appTab: 'All apps', notify: [], appReq: [],
+    asks: { w: [{ id: 'a1', t: 'Add a task in Todoist', d: '“Send the weekly report”, due Thursday · asked in Design review' }, { id: 'a2', t: 'Book a meeting in Google Calendar', d: 'With Alhassan Ghazwan, Mon 8 Dec, 10:00 · asked in Swibit' }], done: [] },
+    access: { spaces: true, ai: true, chat: true }, limits: { spend: 3, msgs: 'No limit' },
+    people: [{ id: 'p0', n: 'Mustafa Ahmed', e: 'mustafa.ahmed@mail.com', ai: true, used: .07, msgs: 48, last: 'Now', own: 0 }, { id: 'p1', n: 'Alhassan Ghazwan', e: 'alhassan@swibit.com', ai: true, used: .07, msgs: 121, last: '14 hr ago', own: 0 }, { id: 'p2', n: 'Sara Kareem', e: 'sara@swibit.com', ai: false, used: 0, msgs: 0, last: '3 days ago', own: 0 }],
+    keys: { Anthropic: true, OpenAI: true }, defModel: 'Claude Haiku 5.5',
+    skills: [{ id: 'k1', n: 'Space summary', d: 'Summarise a space for its members.', pub: true, v: 3 }, { id: 'k2', n: 'My work', d: 'Your open and overdue work.', pub: true, v: 2 }, { id: 'k3', n: 'Record brief', d: 'A few lines on one record you name.', pub: true, v: 1 }],
+    toolsOff: [], con: { auto: true, lim: {}, expiry: '15 minutes' }, rules: [], orgLimit: 0,
+    memDef: { keep: '1 year', company: false }, erased: [], audit: { from: '2026-12-01', to: '2026-12-05' }
+  });
+  let S;
+  try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (err) { S = DEF(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) { /* private window */ } };
+  const U = { open: '', fresh: '', det: new Set(['Records']), filt: 'Everyone', cat: 'All categories' };
+
+  /* ---------- small builders (design-system markup) ---------- */
+  const fr = id => U.fresh === id ? ' st-in' : '';
+  const row = (t, sub, end, cls = '') => `<div class="st-row${cls ? ' ' + cls : ''}"><div class="t"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</div>${end ? `<div class="end">${end}</div>` : ''}</div>`;
+  const sw = (k, on, label) => `<button type="button" class="ms-switch" role="switch" data-manual data-sw="${e(k)}" aria-checked="${!!on}" aria-label="${e(label || k)}"><i></i></button>`;
+  const seg = (k, opts, cur, labels, raw) => `<div class="ms-seg" role="group" data-seg="${e(k)}">${opts.map((o, i) => `<button type="button" aria-pressed="${o === cur}" data-v="${e(o)}">${labels ? (raw ? labels[i] : e(labels[i])) : e(o)}</button>`).join('')}</div>`;
+  const btn = (label, act, o = {}) => `<button type="button" class="ms-btn${o.kind ? ' ' + o.kind : ''}${o.sm === false ? '' : ' sm'}" data-act="${act}"${o.attrs || ''}${o.disabled ? ' aria-disabled="true"' : ''}>${label}</button>`;
+  const tag = (label, tone = '') => `<span class="ms-tag${tone ? ' ' + tone : ''}">${label}</span>`;
+  const sel = (attrs, L, cur, label) => `<select class="ms-select sm" ${attrs} aria-label="${e(label)}">${L.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${e(v)}"${v === cur ? ' selected' : ''}>${e(l)}</option>`; }).join('')}</select>`;
+  const srch = (label, attrs = '', val = '') => `<label class="ms-search sm st-srch">${ic('search')}<input ${attrs} value="${e(val)}" placeholder="${e(label)}" aria-label="${e(label)}"></label>`;
+  const field = (id, label, input, help = '') => `<label class="ms-field" for="${id}"><span class="lbl">${label}</span>${input}${help ? `<span class="ms-help">${help}</span>` : ''}<span class="ms-help err" id="${id}Err" hidden></span></label>`;
+  const inp = (id, o = {}) => `<input class="ms-input sm" id="${id}" type="${o.type || 'text'}"${o.val != null ? ` value="${e(o.val)}"` : ''}${o.ph ? ` placeholder="${e(o.ph)}"` : ''}${o.auto ? ' data-autofocus' : ''}${o.attrs || ''} autocomplete="off">`;
+  const cnt = n => ` <em class="st-cnt">${n}</em>`;
+  const empty = (b, s) => `<div class="st-empty"><b>${b}</b><span>${s}</span></div>`;
+  const btns = (...b) => `<div class="st-btns">${b.join('')}</div>`;
+  const ph = (t, p, acts = '') => `<div class="st-ph"><div><h1 id="stTitle">${t}</h1>${p ? `<p>${p}</p>` : ''}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+  const sec = (title, sub, body, acts = '', cls = '') => `<section class="st-sec${cls ? ' ' + cls : ''}">${title ? `<div class="st-sh"><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>` : ''}${body}</section>`;
+  const card = (html, cls = '') => `<div class="st-card${cls ? ' ' + cls : ''}">${html}</div>`;
+  const note = (t, warn) => `<div class="st-note${warn ? ' warn' : ''}">${ic('info')}<span>${t}</span></div>`;
+  const val = id => ($1('#' + id) || {}).value || '';
+  const num = id => { const v = parseFloat(String(val(id)).replace(/,/g, '')); return isFinite(v) && v > 0 ? v : 0; };
+  const showErr = (id, m) => { const er = $1('#' + id + 'Err'), i = $1('#' + id); if (er) { er.textContent = m; er.hidden = false; } if (i) { i.classList.add('err'); i.focus(); } };
+  const meN = () => (typeof meName === 'function' ? meName() : 'Mustafa Ahmed');
+  const fold = (el, then) => { if (!el || isCalm()) { then(); return; }
+    el.style.overflow = 'hidden'; el.style.maxHeight = el.offsetHeight + 'px'; el.style.transition = 'opacity .18s ease, max-height .3s var(--ms-e), padding .3s var(--ms-e)';
+    requestAnimationFrame(() => { el.style.opacity = 0; el.style.maxHeight = 0; el.style.paddingBlock = 0; }); setTimeout(then, 300); };
+  const download = (name, rows) => { const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); say(`${name} downloaded`); };
+  const set0 = () => (typeof SET === 'object' && SET) || {};
+  const saveSet = () => { try { localStorage.setItem('mindspace-settings', JSON.stringify(SET)); } catch (err) { /* private window */ } if (typeof applySettings === 'function') applySettings(); };
+
+  /* ---------- pages ---------- */
+  const P = {};
+  const PAGES = [
+    ['You', '', [['general', 'General', 'sun', 'theme dark light system motion language arabic time zone sounds widgets background'], ['profile', 'Profile', 'profile', 'name photo email account emails'], ['security', 'Security', 'lock', 'password reset sign in out']]],
+    ['Auto', 'ai', [['usage', 'Your usage', 'chart', 'spending messages tokens chats model'], ['memory', 'Memory', 'memory', 'facts remember forget'], ['connected', 'Connected apps', 'apps', 'connect gmail slack drive todoist notion'], ['asks', 'Auto’s requests', 'ask', 'approve waiting actions']]],
+    ['Organization', 'admin', [['overview', 'Overview', 'chart', 'status keys spend'], ['accessctl', 'Access', 'toggles', 'space switching ai chat everyone'], ['people', 'People & limits', 'people', 'limits budget roles'], ['models', 'Models & keys', 'key', 'anthropic openai provider default'], ['skills', 'Skills & tools', 'pen', 'skills tools asks first'], ['connectors', 'Apps & connectors', 'plug', 'autoconnect rules limits'], ['memadmin', 'Memory & data', 'memory', 'company memory erase'], ['audit', 'Audit', 'doc', 'export compliance']]],
+    ['This space', 'space', [['members', 'Members & invite', 'people', 'space members invite link people'], ['notify', 'Notifications', 'bell', 'space mute sounds pop-ups']]]
+  ];
+  const title = {}, group = {}, icon = {};
+  PAGES.forEach(([g, , items]) => items.forEach(([k, t, i]) => { title[k] = t; group[k] = g; icon[k] = i; }));
+
+  /* You */
+  P.general = () => { const T = set0();
+    return ph('General', 'How Mindspace looks and sounds for you. Changes save as you make them.')
+    + sec('Appearance', '', card(row('Theme', 'System follows your device.', seg('theme', ['dark', 'light', 'system'], T.theme || 'system', ['Dark', 'Light', 'System']))
+      + row('Motion', 'How fast panels move. Your device’s Reduce motion always wins.', seg('motion', ['Calm', 'Medium', 'Fast'], T.calm ? 'Calm' : (S.motion === 'Calm' ? 'Medium' : S.motion)))
+      + (typeof MVP !== 'undefined' && !MVP ? row('Date and widgets on the landing', 'Shows the date and your widgets above the planets.', sw('showW', T.showW !== false, 'Date and widgets')) : '')
+      + ($1('#setp [data-lxbg]') ? row('Landing background', 'The picture behind your spaces.', btn('Change', 'bg')) : '')))
+    + sec('Language and region', '', card(row('Language', 'Arabic shows right to left.', sel('data-sel="lang"', [['en', 'English'], ['ar', 'العربية']], T.lang || 'en', 'Language'))
+      + row('Time zone', 'Used for dates, reminders and working hours.', sel('data-sel="tz"', ['Asia/Baghdad', 'Asia/Dubai', 'Asia/Riyadh', 'Europe/London'], S.tz, 'Time zone'))))
+    + sec('Sounds', '', card(row('Message sounds', 'A soft sound when a new message arrives.', `${btn('Play', 'play', { kind: 'ghost' })}${sw('sound', T.sound !== false, 'Message sounds')}`))); };
+
+  /* your profile: each space shows its own name, photo and role for you (PROF, keyed by space id) */
+  const SPS = () => (typeof SPACES !== 'undefined' ? SPACES : []);
+  const spOf = id => SPS().find(o => o.id === id) || { id, name: 'this space', role: '' };
+  const profOf = id => { const p = (typeof PROF === 'object' && PROF[id]) || {}, s = spOf(id); return { name: p.name || 'Mustafa Ahmed', role: p.role || s.role || '', img: p.img || null }; };
+  const iniOf = n => (n.trim() || 'Mustafa Ahmed').split(/\s+/).filter(w => /^\p{L}/u.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const pDraft = () => { const id = U.pSp || (typeof current !== 'undefined' && current) || (SPS()[0] || {}).id;
+    if (!U.pd || U.pd.id !== id) U.pd = { id, ...profOf(id) }; U.pSp = id; return U.pd; };
+  const pDirty = () => { const d = U.pd, o = profOf(d.id); return d.name.trim() !== o.name || d.role.trim() !== o.role || d.img !== o.img; };
+  const pAvHTML = d => d.img ? `<img src="${d.img}" alt="">` : `<b>${e(iniOf(d.name))}</b>`;
+  P.profile = () => { const d = pDraft(), s = spOf(d.id);
+    return ph('Profile', 'How people see you. Each space can show its own name, photo and role.')
+    + (SPS().length > 1 ? `<div class="st-tools">${sel('data-sel="pSp"', SPS().map(o => [o.id, o.name]), d.id, 'Space')}</div>` : '')
+    + sec('', '', card(`<div class="st-inline st-plain" style="border-top:0">
+        <p class="st-mute" style="margin:0">People in ${e(s.name)} see this name and photo. Your other spaces keep their own.</p>
+        <div class="st-pphoto"><span class="st-pav" id="stPav" style="--h:${e(s.hue || '#86B8A9')}">${pAvHTML(d)}</span><div class="st-btns">${btn(`${xi('import', 15, 1.4)}Upload photo`, 'pUp')}${d.img ? btn('Remove', 'pRm', { kind: 'ghost' }) : ''}</div><input type="file" accept="image/*" id="stPfile" hidden></div>
+        <div class="st-form">${field('pn', 'Display name', inp('pn', { val: d.name, attrs: ' maxlength="40" data-track="prof"' }))}${field('prl', 'Role in this space', inp('prl', { val: d.role, attrs: ' maxlength="40" data-track="prof"' }))}</div>
+        ${btns(btn('Cancel', 'pCancel', { attrs: ' id="stPC"', disabled: !pDirty() }), btn('Save', 'pSave', { kind: 'primary', attrs: ' id="stPS"', disabled: !pDirty() }))}</div>`)
+      + card(row('Email', 'mustafa.ahmed@mail.com', ''), 'st-top2'))
+    + (typeof MVP !== 'undefined' && !MVP && $1('#setp [data-sa-acc]') ? sec('', '', card(row('Emails and accounts', 'The emails you sign in with, and which spaces use each.', btn('Manage', 'account')))) : ''); };
+  const pTrack = () => { const ch = pDirty(); ['#stPC', '#stPS'].forEach(s => { const b = $1(s); if (b) b.toggleAttribute('aria-disabled', !ch); }); };
+
+  P.security = () => ph('Security', 'Your password and how you sign in.')
+    + sec('', '', card(row('Password', `Last changed ${e(S.pw)}.`, U.open === 'pw' ? '' : btn('Change password', 'open', { attrs: ' data-k="pw"' }))
+      + (U.open === 'pw' ? `<div class="st-inline st-in"><div class="st-form">${field('pw0', 'Current password', inp('pw0', { type: 'password', auto: 1 }))}${field('pw1', 'New password', inp('pw1', { type: 'password' }), 'At least 8 characters.')}${field('pw2', 'Repeat new password', inp('pw2', { type: 'password' }))}</div>${btns(btn('Cancel', 'close'), btn('Change password', 'pwSave', { kind: 'primary' }))}</div>` : '')
+      + row('Forgot it?', 'We’ll email a reset link to mustafa.ahmed@mail.com.', btn(U.cool > 0 ? `Sent · again in ${U.cool}s` : 'Send reset email', 'resetMail', { attrs: ' id="stReset"', disabled: U.cool > 0 }))
+      + row('Sign out', 'Back to the sign-in screen on this device.', `<button type="button" class="ms-btn sm danger" data-li-out>Sign out</button>`)));
+
+  /* This space (the space you're in): members, the invite link, notifications */
+  P.members = () => { const sp = spOf(current), d = WS[current], ppl = [ME, ...humans(d).map(p => p[0])], link = 'mindspace.app/join/' + current;
+    return ph('Members & invite', `Who's in ${e(sp.name)}. You are ${e(sp.role || 'a member')} here.`)
+    + sec('Invite people', '', card(row(`<span class="st-link">${e(link)}</span>`, 'Anyone with the link can ask to join.', btn(U.copied ? `${ic('check')}Copied` : 'Copy link', 'copyLink'))))
+    + sec(`Members${cnt(ppl.length)}`, '', card(ppl.map(n => `<div class="st-row">${pAv(n, keyOf(n), 32)}<div class="t"><b>${e(n === ME ? meName() + ' (you)' : n)}</b><small>${e(n === ME ? X.stat : statOf(n))}</small></div><div class="end">${n === ME ? tag('Owner') : btn('Message', 'msg', { kind: 'ghost', attrs: ` data-n="${e(n)}"` })}</div></div>`).join(''))); };
+  P.notify = () => { const sp = spOf(current), on = !(X.mute && X.mute[current]);
+    return ph('Notifications', `How ${e(sp.name)} reaches you.`)
+    + card(row('Sounds and pop-ups', 'Muting keeps this space quiet. Calls still ring.', sw('mute', on, 'Notifications from ' + sp.name))); };
+
+  /* Auto */
+  const MONTHS = { 'December 2026': [.07, 48, 39, 433714, 54], 'November 2026': [1.12, 312, 57, 2104330, 61] };
+  const CHATS = [['Design review', 4, 38124], ['Swibit', 2, 35536], ['Payroll', 3, 26473], ['Weekly note', 3, 22342], ['Budoor', 2, 18468]];
+  P.usage = () => { const m = MONTHS[S.month], lim = S.people[0].own || S.limits.spend, w = S.asks.w.length;
+    return ph('Your usage', 'What you asked Auto to do, and what it cost.', sel('data-sel="month"', Object.keys(MONTHS), S.month, 'Month'))
+    + `<div class="st-stats"><div class="st-stat"><small>Spending</small><b>${m[0]} <span>of ${lim} USD</span></b><i class="st-bar"><i style="width:${Math.min(100, m[0] / lim * 100)}%"></i></i></div><div class="st-stat"><small>Messages</small><b>${m[1]}</b><span>No limit</span></div><div class="st-stat"><small>Chats</small><b>${m[2]}</b><span>${m[3].toLocaleString()} tokens</span></div><div class="st-stat"><small>Saved by reusing context</small><b>${m[4]}%</b><span>of tokens</span></div></div>`
+    + sec('', '', card(row('Waiting for you', 'Actions Auto asked you to approve, from every chat.', `${w ? tag(`${w} waiting`, 'warn') : tag('All caught up', 'ok')}${btn('Open', 'go', { attrs: ' data-go="asks"' })}`)))
+    + sec('Your busiest chats', '', card(`<table class="st-tbl"><thead><tr><th>Chat</th><th>Messages</th><th>Tokens</th><th></th></tr></thead><tbody>${CHATS.map(([n, c, t], i) => `<tr><td>${e(n)}<small>last used ${i < 3 ? '2 days' : 'a week'} ago</small></td><td>${c}</td><td>${t.toLocaleString()}</td><td class="r">${btn('Export', 'exportChat', { kind: 'ghost', attrs: ` data-i="${i}"` })}</td></tr>`).join('')}</tbody></table>`)); };
+
+  const TOPICS = ['About you', 'How you like answers', 'Work', 'People', 'Schedule', 'Money'];
+  const scopeOpts = () => [['me', 'Only you'], ...Object.keys(S.spaces).filter(k => k !== 'My Space').map(k => [k, `Everyone in ${k}`])];
+  const scopeTag = sc => sc === 'me' ? tag('Only you') : tag(`Everyone in ${e(sc)}`, 'info');
+  const ibtn = (icon, label, act, attrs = '') => `<button type="button" class="ms-ib sm" data-act="${act}" aria-label="${e(label)}" data-tip="${e(label)}"${attrs}>${ic(icon)}</button>`;
+  function factList(){ const q = (U.memQ || '').trim().toLowerCase(), tp = U.memTopic || 'All';
+    const L = S.facts.filter(f => (tp === 'All' || f.t === tp) && (!q || (f.f + ' ' + f.src).toLowerCase().includes(q)));
+    if (!S.facts.length) return card(empty('Auto doesn’t know anything about you yet', 'It learns as you chat. You can also add a fact.'));
+    if (!L.length) return card(empty('No facts match', 'Try another word or topic.'));
+    const shown = L.slice(0, U.memMore || q ? 1e4 : 8), selS = U.memSel || new Set();
+    const meta = x => [x.sc !== 'me' ? `<span class="st-shared">${ic('people')}${e(x.sc)}</span>` : '', tp === 'All' ? e(x.t) : '', x.src ? e(x.src) : 'Added by you', x.d].filter(Boolean).join('<i class="st-dot"></i>');
+    const one = x => U.open === 'edit:' + x.id
+      ? `<div class="st-inline" style="border-top:0"><div class="st-form">${field('ef', 'Fact', inp('ef', { val: x.f, auto: 1 }))}<div class="st-two">${field('et', 'Topic', sel('id="et"', TOPICS, x.t, 'Topic'))}${field('es', 'Who it’s for', sel('id="es"', scopeOpts(), x.sc, 'Who it’s for'))}</div></div>${btns(btn('Cancel', 'close'), btn('Save', 'factSave', { kind: 'primary', attrs: ` data-id="${x.id}"` }))}</div>`
+      : `<div class="st-row st-fact${fr(x.id)}">${U.memSel0 ? `<label class="st-chk"><input type="checkbox" data-fid="${x.id}"${selS.has(x.id) ? ' checked' : ''} aria-label="Select: ${e(x.f)}"></label>` : ''}<div class="t"><b>${e(x.f)}</b><small>${meta(x)}</small></div>${U.memSel0 ? '' : `<div class="end st-hov">${ibtn('pen', 'Edit', 'open', ` data-k="edit:${x.id}"`)}${ibtn('trash', 'Forget', 'factDel', ` data-id="${x.id}"`)}</div>`}</div>`;
+    return card(shown.map(one).join(''))
+      + (L.length > shown.length ? `<div class="st-more">${btn(`Show all ${L.length}`, 'memMore', { kind: 'ghost' })}</div>` : '')
+      + (U.memSel0 ? `<div class="st-savebar on"><span>${selS.size ? `${selS.size} selected` : 'Tick the facts to forget'}</span>${btn(shown.every(x => selS.has(x.id)) ? 'Clear' : 'Select all', 'memSelAll')}${btn(`Forget${selS.size ? ' ' + selS.size : ''}`, 'memForgetSel', { kind: 'danger', disabled: !selS.size })}</div>` : ''); }
+  const redrawFacts = () => { const b = $1('#stFacts'); if (b) b.innerHTML = factList(); };
+  P.memory = () => { const n = S.facts.length, w = S.sugg.length, sp = Object.entries(S.spaces), on = sp.filter(([, v]) => v.rem).length;
+    return ph('Memory', 'What Auto remembers about you. You can change or forget any of it.')
+    + card(row('Let Auto remember', 'It keeps short facts from your chats.', sw('memOn', S.memOn, 'Let Auto remember')))
+    + `<div class="st-fold${S.memOn ? ' gone' : ''}" id="stMemNote"><div>${note('Memory is off. Nothing is deleted.', 1)}</div></div>`
+    + `<div class="st-dim${S.memOn ? '' : ' off'}" id="stMemWrap">`
+    + (w ? sec(`To review${cnt(w)}`, '', card(S.sugg.map(x => row(e(x.f), e(x.src || 'A chat'), `${btn('Not right', 'suggNo', { kind: 'ghost', attrs: ` data-id="${x.id}"` })}${btn('Keep', 'suggYes', { kind: 'primary', attrs: ` data-id="${x.id}"` })}`)).join('')), w > 1 ? btn('Keep all', 'suggAll', { kind: 'ghost' }) : '') : '')
+    + sec(`What Auto knows${cnt(n)}`, '',
+      `<div class="st-tools">${srch('Search', 'data-memq', U.memQ || '')}</div>
+      <div class="ms-chips st-chips" role="group" aria-label="Topic">${['All', ...TOPICS].map(t => `<button type="button" class="ms-chip" data-topic="${t}" aria-pressed="${t === (U.memTopic || 'All')}">${t}</button>`).join('')}</div>
+      ${U.open === 'fact' ? card(`<div class="st-inline st-in" style="border-top:0"><div class="st-form">${field('nf', 'What should Auto remember?', inp('nf', { ph: 'For example: I’m off on Fridays', auto: 1 }))}<div class="st-two">${field('nt', 'Topic', sel('id="nt"', TOPICS, U.memTopic && U.memTopic !== 'All' ? U.memTopic : 'About you', 'Topic'))}${field('ns', 'Who it’s for', sel('id="ns"', scopeOpts(), 'me', 'Who it’s for'))}</div></div>${btns(btn('Cancel', 'close'), btn('Remember this', 'factAdd', { kind: 'primary' }))}</div>`, 'st-gap') : ''}
+      <div id="stFacts">${factList()}</div>`, `${n ? btn(U.memSel0 ? 'Done' : 'Select', 'memSelect', { kind: 'ghost' }) : ''}${U.open === 'fact' ? '' : btn('Add a fact', 'open', { attrs: ' data-k="fact"' })}`)
+    + sec('Options', '', card(`<div id="stMemSet">${row('Ask me first', 'New facts wait for your OK.', sw('memAsk', S.memAsk, 'Ask me first'))}${row('Search past chats', 'Only when you ask.', sw('memPast', S.memPast, 'Search past chats'))}</div>`
+      + `<details class="st-det" data-g="memSpaces"${U.det.has('memSpaces') ? ' open' : ''}><summary>${row('Spaces', `On in ${on} of ${sp.length}`, `<span class="st-chev">${ic('right')}</span>`)}</summary>${sp.map(([k, v]) => row(e(k), k === 'My Space' ? 'Only for you' : (v.share ? 'Shared with members' : 'Only for you'), `${k === 'My Space' ? '' : seg('msh:' + k, ['Only you', 'Everyone here'], v.share ? 'Everyone here' : 'Only you')}${sw('mrem:' + k, v.rem, 'Remember in ' + k)}`)).join('')}</details>`
+      + row('Forget everything', n ? `All ${n} facts. Your chats stay.` : 'Nothing to forget.', U.open === 'forgetAll' || !n ? '' : btn('Forget everything', 'open', { kind: 'ghost', attrs: ' data-k="forgetAll"' }))
+      + (U.open === 'forgetAll' ? `<div class="st-inline st-in">${note(`Forget all ${n} facts? This can’t be undone.`, 1)}${btns(btn('Cancel', 'close'), btn(`Forget all ${n}`, 'forgetAll', { kind: 'danger' }))}</div>` : '')))
+    + '</div>'; };
+
+  const lum = h => { const v = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+  const logo = (a, lg) => { const L = a.s && typeof ST_LOGO === 'object' && ST_LOGO[a.s]; const col = L && lum(L[0]) > .18 && lum(L[0]) < .85 ? '#' + L[0] : 'currentColor';
+    return `<span class="st-logo${lg ? ' lg' : ''}" aria-hidden="true">${L ? `<svg viewBox="0 0 24 24" fill="${col}"><path d="${L[1]}"/></svg>` : ic(CATI[a.c])}</span>`; };
+  const findApp = n => S.apps.find(a => a.n === n);
+  const APTABS = [['All apps', 'All apps'], ['Connected', 'Connected'], ['Picks', 'Your company’s picks']];
+  const appOk = a => { const q = (U.appQ || '').trim().toLowerCase(), t = S.appTab;
+    return (t === 'All apps' || (t === 'Connected' ? a.on : a.pick)) && (U.cat === 'All categories' || a.c === U.cat) && (!q || (a.n + ' ' + a.d + ' ' + a.c).toLowerCase().includes(q)); };
+  const tile = a => `<article class="st-tile${fr('app:' + a.n)}">${logo(a)}<div class="tt"><div class="tnr"><button type="button" class="tn" data-act="appView" data-n="${e(a.n)}">${e(a.n)}</button>${a.on ? tag('Connected', 'ok') : a.pick ? tag('Company pick', 'info') : ''}</div><small>${e(a.d)}</small></div>
+    <div class="ta">${a.on ? '' : a.soon ? btn(S.notify.includes(a.n) ? 'We’ll tell you' : 'Notify me', 'appNotify', { kind: 'ghost', attrs: ` data-n="${e(a.n)}" aria-pressed="${S.notify.includes(a.n)}"` }) : btn('Connect', 'appOn', { attrs: ` data-n="${e(a.n)}"` })}</div></article>`;
+  function appGrid(){ const L = S.apps.filter(appOk).sort((x, y) => (x.soon - y.soon) || (y.on - x.on) || x.n.localeCompare(y.n)), t = S.appTab;
+    if (!L.length) return card(t === 'Connected' && !U.appQ && U.cat === 'All categories' ? empty('No apps connected yet', 'Connect one from All apps, and Auto can start using it.') : empty('No apps match', 'Try another word or category, or ask for the app below.'));
+    const ready = L.filter(a => !a.soon), soon = L.filter(a => a.soon), lim = U.appMore || U.appQ ? 1e3 : 12;
+    return (ready.length ? `<div class="st-tiles">${ready.slice(0, lim).map(tile).join('')}</div>` : '')
+      + (ready.length > lim ? `<div class="st-more">${btn(`Show all ${ready.length} apps`, 'appMore', { sm: false })}</div>` : '')
+      + (soon.length && t === 'All apps' ? sec(`Coming soon${cnt(soon.length)}`, 'Ask to be told when one is ready. The most-asked come first.', `<div class="st-tiles">${soon.slice(0, U.appMore || U.appQ ? 1e3 : 6).map(tile).join('')}</div>${soon.length > 6 && !U.appMore && !U.appQ ? `<div class="st-more">${btn(`Show all ${soon.length}`, 'appMore', { sm: false })}</div>` : ''}`, '', 'st-top') : ''); }
+  const appPage = a => `<button type="button" class="ms-btn ghost sm st-backl" data-act="appBack">${ic('back')}${e(APTABS.find(x => x[0] === S.appTab)[1])}</button>
+    <div class="st-ahead st-in">${logo(a, 1)}<div class="t"><h2>${e(a.n)}</h2><small>${e(a.c)}${a.pick ? ' · Your company’s pick' : ''}</small></div><div class="end">${a.on ? btn('Reconnect', 'appRe', { attrs: ` data-n="${e(a.n)}"`, sm: false }) + btn('Disconnect', 'appOff', { kind: 'ghost', attrs: ` data-n="${e(a.n)}" data-danger`, sm: false }) : a.soon ? btn(S.notify.includes(a.n) ? 'We’ll tell you' : 'Notify me when it’s ready', 'appNotify', { attrs: ` data-n="${e(a.n)}"`, sm: false }) : btn(`Connect ${e(a.n)}`, 'appOn', { kind: 'primary', attrs: ` data-n="${e(a.n)}"`, sm: false })}</div></div>
+    ${a.soon ? note(`${e(a.n)} isn’t ready yet. ${S.notify.includes(a.n) ? 'We’ll tell you when it is.' : 'Ask to be told, and it moves up the list.'}`) : ''}
+    ${sec('What Auto can do', '', card(row(e(a.d), 'When you ask it to, in any chat.', tag('Reads')) + row('Change things for you', 'It always asks you first, and shows what it will do.', tag('Asks first', 'warn')) + row('Only what you can see', `It uses your own ${e(a.n)} account, so it sees only what you can.`, '')))}
+    ${a.on ? sec('Your connection', '', card(row('Connected as', 'mustafa.ahmed@mail.com', tag('Working', 'ok')) + row('Used by Auto', a.n === 'Todoist' ? '12 times in the last 30 days' : 'Not used yet', btn('See requests', 'go', { kind: 'ghost', attrs: ' data-go="asks"' })))) : ''}`;
+  P.connected = () => { if (U.appView) { const a = findApp(U.appView); if (a) return appPage(a); U.appView = ''; }
+    const on = S.apps.filter(a => a.on).length, pk = S.apps.filter(a => a.pick).length;
+    return ph('Connected apps', 'Connect your accounts so Auto can work in the apps you already use.')
+    + `<div class="st-tools st-apptools">${seg('appTab', APTABS.map(x => x[0]), S.appTab, APTABS.map(([k, l]) => `${k === 'Picks' ? '<span class="st-wide">Your company’s picks</span><span class="st-narrow">Picks</span>' : e(l)}<em class="st-cnt">${k === 'All apps' ? S.apps.length : k === 'Connected' ? on : pk}</em>`), 1)}<span class="sp"></span>${srch('Search apps', 'data-appq', U.appQ || '')}</div>`
+    + (S.appTab === 'Picks' ? note('Your administrator suggests these for work here. Connecting one is still up to you.') : '')
+    + `
+      <div class="ms-chips st-chips" role="group" aria-label="Category">${['All categories', ...CATS].map(c => `<button type="button" class="ms-chip" data-cat="${c}" aria-pressed="${c === U.cat}">${c === 'All categories' ? 'All' : c}</button>`).join('')}</div>
+      <div id="stApps">${appGrid()}</div>`
+    + sec('', '', card(row('Can’t find your app?', S.appReq.length ? `You asked for ${S.appReq.map(e).join(', ')}. We’ll tell you when it’s ready.` : 'Tell us which one you need, and we’ll tell you when it’s ready.', U.open === 'appReq' ? '' : btn('Ask for an app', 'open', { attrs: ' data-k="appReq"' }))
+      + (U.open === 'appReq' ? `<div class="st-inline st-in">${field('ar', 'Which app do you need?', inp('ar', { ph: 'For example: Jira', auto: 1 }))}${btns(btn('Cancel', 'close'), btn('Send', 'appReq', { kind: 'primary' }))}</div>` : '')), '', 'st-top'); };
+
+  P.asks = () => { const L = S.asks.w;
+    return ph('Auto’s requests', 'Before Auto changes anything in your apps, it asks you here and in the chat.')
+    + sec(`Waiting for you${cnt(L.length)}`, '', card(L.length ? L.map(x => row(e(x.t), e(x.d), `${btn('Decline', 'askDo', { kind: 'ghost', attrs: ` data-id="${x.id}" data-do="Declined"` })}${btn('Approve', 'askDo', { kind: 'primary', attrs: ` data-id="${x.id}" data-do="Approved"` })}`, fr(x.id).trim())).join('') : empty('You’re all caught up', 'When Auto needs your OK before it acts, it shows up here.')))
+    + (S.asks.done.length ? sec('Decided', '', card(S.asks.done.slice(0, 8).map(x => row(e(x.t), `${x.what} · ${x.when}`, tag(x.what, x.what === 'Approved' ? 'ok' : ''))).join(''))) : ''); };
+
+  /* Organization */
+  P.overview = () => { const keysOk = Object.values(S.keys).every(Boolean);
+    return ph('Overview', 'Auto for your organisation at a glance.')
+    + `<div class="st-stats"><div class="st-stat"><small>Auto</small><b class="sm">${tag('Reachable', 'ok')}</b><span>0 errors in 24 hours</span></div><div class="st-stat"><small>Provider keys</small><b class="sm">${keysOk ? tag('Ready', 'ok') : tag('Missing', 'bad')}</b><span>${keysOk ? 'Every provider has a key' : 'Add the missing key'}</span></div><div class="st-stat"><small>People with Auto</small><b>${S.people.filter(p => p.ai).length}</b><span>of ${S.people.length}</span></div><div class="st-stat"><small>Spend</small><b>0.14 <span>USD</span></b><span>425 model calls</span></div></div>`
+    + sec('', '', card(row('Auto for everyone', S.access.ai ? 'Auto answers people who have an Auto role.' : 'Auto is off for everyone.', `${tag(S.access.ai ? 'On' : 'Off', S.access.ai ? 'ok' : 'bad')}${btn('Change', 'go', { attrs: ' data-go="accessctl"' })}`) + row('Provider keys', 'The AI providers you pay for.', btn('Open', 'go', { attrs: ' data-go="models"' })))); };
+
+  const dirty = () => U.draft && Object.keys(S.access).some(k => S.access[k] !== U.draft[k]);
+  P.accessctl = () => { const d = U.draft;
+    return ph('Access', 'Turn whole parts of Mindspace on or off for everyone.')
+    + note('These switches change Mindspace for every person in the organisation. Nothing is deleted: turning a part back on brings everything back.', 1)
+    + sec('', '', card(row('Space switching', 'Shows the space switcher and Add a space.', sw('acc:spaces', d.spaces, 'Space switching')) + row('Auto', 'Shows Auto in chats, its settings and its tools.', sw('acc:ai', d.ai, 'Auto')) + row('Chat', 'Shows every conversation. Saved chats are kept when it’s off.', sw('acc:chat', d.chat, 'Chat'))))
+    + `<div class="st-savebar${dirty() ? ' on' : ''}" id="stSavebar"><span>You have unsaved changes</span>${btn('Cancel', 'accCancel')}${btn('Save for everyone', 'accSave', { kind: 'primary' })}</div>`; };
+
+  const ROLES = { p0: ['Administrator', 'Auto Chat User', 'Auto Access Admin', 'AutoConnect Admin', 'HR Manager', 'Leave Approver', 'Expense Approver', 'Accounts Manager', 'Projects Manager', 'Contract Manager', 'Knowledge Base Editor', 'Employee'], p1: ['Auto Chat User', 'Employee', 'Projects User'], p2: ['HR Manager', 'Employee'] };
+  const limOf = p => p.own || S.limits.spend;
+  P.people = () => { const F = U.filt, L = S.people.filter(p => F === 'Everyone' || (F === 'Auto on' ? p.ai : p.used >= limOf(p)));
+    return ph('People & limits', 'Who can use Auto, how much, and what they used.', btn('Export', 'exportPeople', { sm: false }))
+    + sec('Default monthly limits', 'Everyone gets these unless you set their own.', card(`<div class="st-inline" style="border-top:0"><div class="st-two">${field('l1', 'Spending (USD)', inp('l1', { val: S.limits.spend, attrs: ' inputmode="decimal" data-track="limits"' }))}${field('l2', 'Messages', sel('id="l2" data-track="limits"', ['No limit', '500', '1,000'], S.limits.msgs, 'Messages'))}</div>${btns(btn('Cancel', 'limCancel', { attrs: ' id="stLimC"', disabled: 1 }), btn('Save limits', 'limSave', { kind: 'primary', attrs: ' id="stLimS"', disabled: 1 }))}</div>`))
+    + sec('', '', `<div class="st-tools">${srch('Find a person', 'data-filter=".st-ptbl .fi"')}<div class="ms-chips">${['Everyone', 'Auto on', 'Over budget'].map(c => `<button type="button" class="ms-chip" data-pf="${c}" aria-pressed="${c === F}">${c}</button>`).join('')}</div></div>`
+      + card(`<table class="st-tbl st-ptbl"><thead><tr><th>Person</th><th>Auto</th><th>This month</th><th></th></tr></thead><tbody>${L.length ? L.map(p => `<tr class="fi"><td>${e(p.n)}<small>${e(p.e)} · ${p.last}</small></td><td>${sw('pai:' + p.id, p.ai, 'Auto for ' + p.n)}</td><td>${p.used} of ${limOf(p)} USD${p.own ? ' ' + tag('Own limit') : ''}<i class="st-bar sm"><i style="width:${Math.min(100, p.used / limOf(p) * 100)}%"></i></i></td><td class="r">${btn('Roles', 'roles', { kind: 'ghost', attrs: ` data-id="${p.id}" aria-expanded="${U.roles === p.id}"` })}${U.open === 'pl:' + p.id ? '' : btn('Limit', 'open', { attrs: ` data-k="pl:${p.id}"` })}</td></tr>`
+        + (U.roles === p.id ? `<tr class="st-in"><td colspan="4" class="st-sub"><p class="st-mute">${e(p.n)} has ${ROLES[p.id].length} roles. They decide what each app lets them do.</p><div class="st-tags">${ROLES[p.id].map(r => tag(e(r))).join('')}</div></td></tr>` : '')
+        + (U.open === 'pl:' + p.id ? `<tr class="st-in"><td colspan="4" class="st-sub"><div class="st-pedit">${field('ol', `${e(p.n)}’s monthly spending (USD)`, inp('ol', { val: limOf(p), auto: 1, attrs: ' inputmode="decimal"' }))}${btns(p.own ? btn('Use the default', 'ownReset', { kind: 'ghost', attrs: ` data-id="${p.id}"` }) : '', btn('Cancel', 'close'), btn('Save', 'ownSave', { kind: 'primary', attrs: ` data-id="${p.id}"` }))}</div></td></tr>` : '')).join('')
+        : `<tr><td colspan="4">${empty('Nobody here', F === 'Over budget' ? 'Nobody is over their budget this month.' : 'Nobody has Auto turned on.')}</td></tr>`}</tbody></table>`)); };
+
+  const PROV = [['Anthropic', 'Chat and answers'], ['OpenAI', 'Search and memory']];
+  const MODELS = [['Claude Haiku 5.5', 'Fast and cheap. Good for most chats.', '0.1 / 0.5'], ['Claude Sonnet 5.5', 'Balanced.', '2 / 10'], ['Claude Opus 5.5', 'Most capable, slower.', '4 / 20']];
+  P.models = () => ph('Models & keys', 'The AI providers you pay for, and the models people can pick.')
+    + sec('Provider keys', 'Keys are stored encrypted. Once saved, only whether a key is set is shown.', card(PROV.map(([p, d]) => row(p, d, U.open === 'key:' + p || U.open === 'rm:' + p ? '' : S.keys[p] ? `${tag('Key set', 'ok')}${btn('Replace', 'open', { attrs: ` data-k="key:${p}"` })}${btn('Remove', 'open', { kind: 'ghost', attrs: ` data-k="rm:${p}" data-danger` })}` : `${tag('No key', 'bad')}${btn('Add key', 'open', { kind: 'primary', attrs: ` data-k="key:${p}"` })}`)
+      + (U.open === 'key:' + p ? `<div class="st-inline st-in">${field('kin', `${p} key`, inp('kin', { type: 'password', ph: `Paste the key from your ${p} account`, auto: 1 }))}${btns(btn('Cancel', 'close'), btn('Save key', 'keySave', { kind: 'primary', attrs: ` data-p="${p}"` }))}</div>` : '')
+      + (U.open === 'rm:' + p ? `<div class="st-inline st-in">${note(`Remove the ${p} key? ${d} stop working for everyone until you add a new one.`, 1)}${btns(btn('Cancel', 'close'), btn(`Remove ${p} key`, 'keyRm', { kind: 'danger', attrs: ` data-p="${p}"` }))}</div>` : '')).join('')))
+    + sec('Models', 'Prices are USD per million tokens (in / out).', card(MODELS.map(([n, d, p]) => row(n, `${d} · ${p}`, n === S.defModel ? tag('Default', 'info') : btn('Make default', 'defModel', { kind: 'ghost', attrs: ` data-n="${n}"` }))).join('')));
+
+  const TOOLS = {
+    Records: ['Read and update records you may open', [['Create a record', 1], ['Update a record', 1], ['Add a comment', 1], ['Find records'], ['Read a record'], ['Summarise a record'], ['Show a record’s history']]],
+    Approvals: ['Draft and route approval requests', [['Draft an approval request', 1], ['Send a request', 1], ['List waiting requests'], ['Explain a policy']]],
+    People: ['Explain people’s access', [['Draft an access grant', 1], ['Explain someone’s access'], ['Explain my access']]],
+    Utilities: ['Everyday helpers', [['Convert currency'], ['Translate text'], ['Make a chart'], ['Set a reminder', 1]]]
+  };
+  const gOn = g => TOOLS[g][1].filter(([n]) => !S.toolsOff.includes(n)).length;
+  P.skills = () => ph('Skills & tools', 'What Auto knows how to do, and what it may do in your apps.')
+    + sec(`Skills${cnt(S.skills.length)}`, '', (U.open === 'skill' ? card(`<div class="st-inline st-in" style="border-top:0"><div class="st-two">${field('sn', 'Name', inp('sn', { ph: 'For example: Meeting notes', auto: 1 }))}${field('sd', 'What it does', inp('sd', { ph: 'One line people will see' }))}</div><p class="st-mute">New skills start as drafts. Publish one when it’s ready for everyone.</p>${btns(btn('Cancel', 'close'), btn('Add draft', 'skillAdd', { kind: 'primary' }))}</div>`, 'st-gap') : '')
+      + card(S.skills.map(s => row(e(s.n), e(s.d), `${s.pub ? tag('Published', 'ok') : `${tag('Draft')}${btn('Publish', 'skillPub', { kind: 'primary', attrs: ` data-id="${s.id}"` })}`}`, fr(s.id).trim())).join('')), U.open === 'skill' ? '' : btn('Add skill', 'open', { attrs: ' data-k="skill"' }))
+    + sec('Tools', 'What Auto may do in your apps. Off here means off for everyone. Tools that change data always ask first.', card(Object.entries(TOOLS).map(([g, [d, L]]) => `<details class="st-det" data-g="${g}"${U.det.has(g) ? ' open' : ''}><summary>${row(`${g} <em class="st-cnt" data-gc="${g}">${gOn(g)} of ${L.length} on</em>`, d, `<span class="st-chev">${ic('right')}</span>`)}</summary>${L.map(([n, w]) => row(n, w ? 'Changes data' : 'Reads only', `${w ? tag('Asks first', 'warn') : tag('Reads only')}${sw('tool:' + n, !S.toolsOff.includes(n), n)}`)).join('')}</details>`).join('')));
+
+  const LIMS = ['Reads per minute', 'Writes per minute', 'All calls per day'];
+  P.connectors = () => ph('Apps & connectors', 'How connected apps may be used across the organisation.')
+    + sec('', '', card(row('AutoConnect', 'Lets Auto use connected apps. Off stops every app call at once; connections and requests are kept.', sw('auto', S.con.auto, 'AutoConnect'))))
+    + sec('Limits', 'Per person, per app. Writes are actions that change something.', card(LIMS.map(n => row(n, n.startsWith('All') ? 'Everyone together' : 'One person, one app', sel(`data-sel="lim:${n}"`, ['Unlimited', '10', '60', '600', 'Blocked'], S.con.lim[n] || 'Unlimited', n))).join('') + row('Request expires after', 'How long someone has to approve an action.', sel('data-sel="expiry"', ['15 minutes', '1 hour', '1 day'], S.con.expiry, 'Request expires after'))))
+    + sec(`Rules${S.rules.length ? cnt(S.rules.length) : ''}`, 'Allow or block an app for one person or everyone.', (U.open === 'rule' ? card(`<div class="st-inline st-in" style="border-top:0"><div class="st-two">${field('rp', 'Who', sel('id="rp"', ['Everyone', ...S.people.map(p => p.n)], 'Everyone', 'Who'))}${field('ra', 'App', sel('id="ra"', S.apps.filter(a => !a.soon).map(a => a.n), 'Todoist', 'App'))}</div>${field('rm', 'Rule', seg('ruleMode', ['Allow', 'Block'], U.ruleMode || 'Allow'))}${btns(btn('Cancel', 'close'), btn('Add rule', 'ruleAdd', { kind: 'primary' }))}</div>`, 'st-gap') : '')
+      + card(S.rules.length ? S.rules.map(r => row(`${e(r.a)} · ${e(r.p)}`, r.m === 'Allow' ? 'Can use this app even if it’s off for others.' : 'Can’t use this app.', `${tag(r.m, r.m === 'Allow' ? 'ok' : 'bad')}${btn('Delete', 'ruleDel', { kind: 'ghost', attrs: ` data-id="${r.id}" data-danger` })}`, fr(r.id).trim())).join('') : empty('No rules yet', 'Everyone can use every connected app.')), U.open === 'rule' ? '' : btn('New rule', 'open', { attrs: ' data-k="rule"' }));
+
+  P.memadmin = () => { const x = U.erase;
+    return ph('Memory & data', 'Company-wide memory and people’s data requests.')
+    + sec('', '', card(row('Company memory', 'Auto may keep facts everyone in the company can use.', sw('memco', S.memDef.company, 'Company memory')) + row('Keep facts for', 'Older facts are forgotten automatically.', sel('data-sel="keep"', ['30 days', '90 days', '1 year', 'Forever'], S.memDef.keep, 'Keep facts for'))))
+    + sec('Erase a person’s data', 'For a data-deletion request. You’ll review everything before anything is erased.', card(x
+      ? `<div class="st-inline st-in" style="border-top:0"><b class="st-b">This erases for ${e(x.n)}:</b><ul class="st-list"><li>${x.p === 'p0' ? S.facts.length : 12} kept facts</li><li>${x.p === 'p0' ? 39 : 24} chats and their messages</li><li>Their app connections</li></ul><label class="ms-opt st-ok"><input type="checkbox" id="eok"><span class="ms-cb"></span>I understand this can’t be undone.</label><span class="ms-help err" id="eokErr" hidden></span>${btns(btn('Cancel', 'eraseCancel'), btn('Erase data', 'eraseGo', { kind: 'danger' }))}</div>`
+      : `<div class="st-inline" style="border-top:0">${field('er', 'Person', `<input class="ms-input sm" id="er" list="stPpl" placeholder="Name or email" autocomplete="off"><datalist id="stPpl">${S.people.map(p => `<option value="${e(p.n)}">`).join('')}</datalist>`)}${btns(btn('Review erasure', 'eraseReview'))}</div>`))
+    + (S.erased.length ? sec('Erasures', '', card(S.erased.map(r => row(e(r.n), `Erased ${r.when} by ${e(meN())}`, tag('Done'))).join(''))) : ''); };
+
+  const auditCount = () => { const d = (new Date(S.audit.to) - new Date(S.audit.from)) / 864e5 + 1; return d > 0 ? `About ${Math.round(d * 85)} Auto turns in these ${d} days: who asked, the model, the tools it used, tokens and cost.` : 'Pick a “To” date after the “From” date.'; };
+  P.audit = () => ph('Audit', 'A record of every Auto turn, for review and compliance.')
+    + sec('', '', card(`<div class="st-inline" style="border-top:0"><div class="st-two">${field('a1', 'From', inp('a1', { type: 'date', val: S.audit.from, attrs: ' data-sel="auditFrom"' }))}${field('a2', 'To', inp('a2', { type: 'date', val: S.audit.to, attrs: ' data-sel="auditTo"' }))}</div><p class="st-mute" id="stAuN">${auditCount()}</p>${btns(btn('Export audit', 'exportAudit', { kind: 'primary' }))}</div>`));
+
+  /* ---------- the dialog ---------- */
+  let D = null, cur = 'general';
+  const inSpace = () => typeof current !== 'undefined' && !!current && typeof WS === 'object' && !!WS[current];
+  const navHTML = () => PAGES.filter(([, a]) => (a !== 'admin' || ADMIN) && (a !== 'ai' || S.access.ai) && (a !== 'space' || inSpace())).map(([g, a, items]) => `<div class="st-grp">${a === 'space' ? `<i class="st-sdot" style="--h:${e(spOf(current).hue || '#86B8A9')}"></i>${e(spOf(current).name)}` : g}${a === 'admin' ? ' ' + tag('Admins only', 'info') : ''}</div>${items.map(([k, t, i, kw]) => `<button type="button" class="st-ni" data-go="${k}" data-kw="${e((t + ' ' + kw + ' ' + g).toLowerCase())}" aria-current="${k === cur ? 'page' : 'false'}">${ic(i)}<span>${t}</span>${k === 'connected' && S.apps.some(x => x.on) ? `<em>${S.apps.filter(x => x.on).length}</em>` : ''}${k === 'asks' && S.asks.w.length ? `<em class="warn">${S.asks.w.length}</em>` : ''}</button>`).join('')}`).join('')
+    + '<p class="st-nomatch" hidden>No settings match.</p>';
+  function drawNav(){ if (!D) return; $1('.st-nav-l', D.el).innerHTML = navHTML(); const q = $1('#stQ', D.el); if (q && q.value) filterNav(q.value); }
+  function filterNav(v){ const q = v.trim().toLowerCase(); let n = 0;
+    $$1('.st-ni[data-kw]', D.el).forEach(b => { const hit = !q || b.dataset.kw.includes(q); b.hidden = !hit; n += hit; });
+    $$1('.st-grp', D.el).forEach(g => { let s = g.nextElementSibling, any = false; while (s && s.classList.contains('st-ni')) { if (!s.hidden) any = true; s = s.nextElementSibling; } g.hidden = !any; });
+    $1('.st-nomatch', D.el).hidden = n > 0; }
+  function go(k, dir){
+    if ((group[k] === 'Auto' && !S.access.ai) || (group[k] === 'This space' && !inSpace())) k = 'general';
+    if (k === 'accessctl') U.draft = { ...S.access };
+    Object.assign(U, { pd: k === 'profile' ? U.pd : null, open: '', erase: null, appView: '', appMore: false, appQ: '', roles: '', memQ: '', memTopic: 'All', memScope: '', memMore: false, memSel0: false, memSel: new Set() });
+    cur = k; S.last = k; save();
+    $$1('.st-ni', D.el).forEach(b => b.setAttribute('aria-current', b.dataset.go === k ? 'page' : 'false'));
+    $1('.st-crumb', D.el).innerHTML = `<span class="g">${group[k] === 'This space' ? e(spOf(current).name) : group[k]} › </span>${title[k]}`;
+    const c = $1('.st-content', D.el); c.innerHTML = P[k](); c.scrollTop = 0;
+    if (!isCalm()) UI.anim(c, [{ opacity: 0, transform: `translate${MOBQ.matches ? 'X(24px)' : 'Y(4px)'}` }, { opacity: 1, transform: 'none' }], { duration: MOBQ.matches ? 320 : 220, easing: 'cubic-bezier(.2,0,0,1)' });
+    D.el.dataset.view = 'page';
+    if (dir !== 'keep' && !MOBQ.matches) { const b = $1(`.st-ni[data-go="${k}"]`, D.el); if (b) b.scrollIntoView({ block: 'nearest' }); }
+  }
+  function re(){ const c = $1('.st-content', D.el), y = c.scrollTop; c.innerHTML = P[cur](); c.scrollTop = y; U.fresh = ''; const f = $1('[data-autofocus]', c); if (f) f.focus({ preventScroll: true }); }
+  function openSettings(k){
+    if (D) { if (k) go(k); return; }
+    if (typeof toggleSettings === 'function') toggleSettings(false);
+    if (typeof mobMe === 'function' && MOBQ.matches) mobMe(false);
+    D = UI.dialog('Settings', { cls: 'st-dlg', scrimCls: 'st-scrim', width: 1040, accent: false });
+    D.set(`<nav class="st-nav" aria-label="Settings"><div class="st-navtop"><button type="button" class="ms-ib st-x" data-x="close" aria-label="Close settings">${ic('back')}</button><b>Settings</b><label class="ms-search sm">${ic('search')}<input id="stQ" placeholder="Search settings" aria-label="Search settings" autocomplete="off"></label></div><div class="st-nav-l"></div></nav>
+      <section class="st-body"><header class="st-bhead"><button type="button" class="ms-ib st-back" data-act="back" aria-label="All settings">${ic('back')}</button><span class="st-crumb"></span><button type="button" class="ms-ib" data-x="close" aria-label="Close settings">${ic('close')}</button></header><div class="st-content"></div></section>`);
+    const close0 = D.close; D.close = () => { close0(); D = null; };
+    drawNav(); go(k || (MOBQ.matches ? 'general' : (S.last && P[S.last] ? S.last : 'general')), 'keep');
+    if (MOBQ.matches && !k) D.el.dataset.view = 'list';
+    wire(D.el);
+  }
+  const commit = () => { save(); drawNav(); };
+
+  /* ---------- actions ---------- */
+  let coolT;
+  const A = {
+    open: b => { U.open = b.dataset.k; re(); }, close: () => { U.open = ''; re(); },
+    back: () => { D.el.dataset.view = 'list'; },
+    go: b => go(b.dataset.go),
+    copyLink: () => { try { navigator.clipboard && navigator.clipboard.writeText('https://mindspace.app/join/' + current).catch(() => {}); } catch (er) { /* no clipboard */ } U.copied = true; re(); setTimeout(() => { U.copied = false; if (D && cur === 'members') re(); }, 2000); say(`Invite link to ${spOf(current).name} copied`); },
+    msg: b => { const n = b.dataset.n; D.close(); setTimeout(() => { openWin(n); renderSpace(spOf(current)); focusComposer('w:' + n); }, 200); },
+    play: () => { if (typeof chime === 'function') chime(); say('That’s the message sound'); },
+    bg: () => { D.close(); setTimeout(() => { const b = $1('#setp [data-lxbg]'); if (b) b.click(); }, 200); },
+    pUp: () => $1('#stPfile').click(),
+    pRm: () => { U.pd.img = null; re(); },
+    pCancel: () => { U.pd = null; re(); say('Changes discarded'); },
+    pSave: () => { const d = U.pd; if (!d.name.trim()) return showErr('pn', 'Enter the name people see.');
+      if (typeof PROF === 'object') PROF[d.id] = { name: d.name.trim(), role: d.role.trim() || spOf(d.id).role, img: d.img };
+      U.pd = null; re(); if (typeof current !== 'undefined' && current === d.id && typeof renderSpace === 'function') renderSpace(spOf(d.id)); say(`Profile updated for ${spOf(d.id).name}`); },
+    account: () => { D.close(); setTimeout(() => { const b = $1('#setp [data-sa-acc]'); if (b) b.click(); }, 200); },
+    pwSave: () => { const a = val('pw0'), b = val('pw1'), c = val('pw2');
+      if (!a) return showErr('pw0', 'Enter your current password.'); if (b.length < 8) return showErr('pw1', 'Use at least 8 characters.'); if (b !== c) return showErr('pw2', 'The two new passwords don’t match.');
+      S.pw = `${TODAY}, by you`; U.open = ''; save(); re(); say('Password changed'); },
+    resetMail: () => { U.cool = 30; re(); say('Reset link sent'); clearInterval(coolT);
+      coolT = setInterval(() => { U.cool--; const b = $1('#stReset'); if (b) { b.textContent = U.cool > 0 ? `Sent · again in ${U.cool}s` : 'Send reset email'; b.toggleAttribute('aria-disabled', U.cool > 0); } if (U.cool <= 0) clearInterval(coolT); }, 1000); },
+    exportChat: b => { const c = CHATS[+b.dataset.i]; download(`chat-${c[0].replace(/\s+/g, '-').toLowerCase()}.csv`, [['Chat', 'Messages', 'Tokens'], c]); },
+    factAdd: () => { const f = val('nf').trim(); if (!f) return showErr('nf', 'Write the fact first.'); const id = nid('f'); S.facts.unshift({ id, f, t: val('nt') || 'About you', src: '', d: TODAY.slice(0, 5), sc: val('ns') || 'me' }); U.open = ''; U.fresh = id; save(); re(); say('Auto will remember this'); },
+    factSave: b => { const f = val('ef').trim(); if (!f) return showErr('ef', 'A fact can’t be empty. Use Forget to remove it.'); const x = S.facts.find(y => y.id === b.dataset.id); Object.assign(x, { f, t: val('et') || x.t, sc: val('es') || x.sc }); U.open = ''; save(); re(); say('Fact updated'); },
+    factDel: b => { const id = b.dataset.id; fold(b.closest('.st-row'), () => { S.facts = S.facts.filter(x => x.id !== id); save(); re(); say('Forgotten'); }); },
+    suggYes: b => { const x = S.sugg.find(y => y.id === b.dataset.id); fold(b.closest('.st-row'), () => { S.sugg = S.sugg.filter(y => y !== x); S.facts.unshift({ ...x, sc: 'me' }); U.fresh = x.id; save(); re(); say('Kept'); }); },
+    suggNo: b => { fold(b.closest('.st-row'), () => { S.sugg = S.sugg.filter(y => y.id !== b.dataset.id); save(); re(); say('Auto won’t remember that'); }); },
+    suggAll: b => { const L = S.sugg.splice(0); fold(b.closest('.st-sec'), () => { L.reverse().forEach(x => S.facts.unshift({ ...x, sc: 'me' })); save(); re(); say(`Kept ${L.length} facts`); }); },
+    forgetAll: () => { const n = S.facts.length; S.facts = []; U.open = ''; save(); re(); say(`Forgot ${n} facts`); },
+    memSelect: () => { U.memSel0 = !U.memSel0; U.memSel = new Set(); U.open = ''; re(); },
+    memSelAll: () => { const s = U.memSel, ids = $$1('#stFacts [data-fid]').map(c => c.dataset.fid), all = ids.every(id => s.has(id)); ids.forEach(id => all ? s.delete(id) : s.add(id)); redrawFacts(); },
+    memForgetSel: () => { const n = U.memSel.size; S.facts = S.facts.filter(f => !U.memSel.has(f.id)); U.memSel = new Set(); U.memSel0 = false; save(); re(); say(`Forgot ${n} facts`); },
+    memMore: () => { U.memMore = true; redrawFacts(); },
+    appView: b => { U.appView = b.dataset.n; re(); $1('.st-content', D.el).scrollTop = 0; },
+    appBack: () => { U.appView = ''; re(); },
+    appMore: () => { U.appMore = true; $1('#stApps').innerHTML = appGrid(); },
+    appOn: b => { b.setAttribute('aria-busy', 'true'); b.textContent = 'Connecting…'; setTimeout(() => { findApp(b.dataset.n).on = true; U.fresh = 'app:' + b.dataset.n; commit(); re(); say(`${b.dataset.n} connected`); }, 900); },
+    appRe: b => { b.setAttribute('aria-busy', 'true'); b.textContent = 'Reconnecting…'; setTimeout(() => { b.removeAttribute('aria-busy'); b.textContent = 'Reconnect'; say(`${b.dataset.n} reconnected`); }, 900); },
+    appOff: b => { findApp(b.dataset.n).on = false; commit(); re(); say(`${b.dataset.n} disconnected`); },
+    appNotify: b => { const n = b.dataset.n, on = !S.notify.includes(n); S.notify = S.notify.filter(x => x !== n); if (on) S.notify.push(n); save(); U.appView ? re() : ($1('#stApps').innerHTML = appGrid()); say(on ? `We’ll tell you when ${n} is ready` : `No reminder for ${n}`); },
+    appReq: () => { const n = val('ar').trim(); if (!n) return showErr('ar', 'Write the app’s name.'); S.appReq.push(n); U.open = ''; save(); re(); say(`Thanks. We’ll tell you when ${n} is ready.`); },
+    askDo: b => { const x = S.asks.w.find(y => y.id === b.dataset.id), what = b.dataset.do; fold(b.closest('.st-row'), () => { S.asks.w = S.asks.w.filter(y => y !== x); S.asks.done.unshift({ ...x, what, when: 'just now' }); commit(); re(); say(`${what}: ${x.t}`); }); },
+    accCancel: () => { U.draft = { ...S.access }; re(); say('Changes discarded'); },
+    accSave: () => { S.access = { ...U.draft }; commit(); re(); say('Saved for everyone'); },
+    limCancel: () => { re(); }, limSave: () => { const v = num('l1'); if (!v) return showErr('l1', 'Enter an amount above 0.'); S.limits = { spend: v, msgs: val('l2') }; save(); re(); say('Default limits saved'); },
+    ownSave: b => { const v = num('ol'); if (!v) return showErr('ol', 'Enter an amount above 0.'); const p = S.people.find(x => x.id === b.dataset.id); p.own = v === S.limits.spend ? 0 : v; U.open = ''; save(); re(); say(`${p.n}: ${v} USD a month`); },
+    ownReset: b => { const p = S.people.find(x => x.id === b.dataset.id); p.own = 0; U.open = ''; save(); re(); say(`${p.n} uses the default limit`); },
+    roles: b => { U.roles = U.roles === b.dataset.id ? '' : b.dataset.id; re(); },
+    exportPeople: () => download('people.csv', [['Name', 'Email', 'Auto', 'Used (USD)', 'Limit (USD)', 'Messages'], ...S.people.map(p => [p.n, p.e, p.ai ? 'On' : 'Off', p.used, limOf(p), p.msgs])]),
+    keySave: b => { if (val('kin').trim().length < 8) return showErr('kin', 'That doesn’t look like a whole key. Paste it again.'); S.keys[b.dataset.p] = true; U.open = ''; save(); re(); say(`${b.dataset.p} key saved`); },
+    keyRm: b => { S.keys[b.dataset.p] = false; U.open = ''; save(); re(); say(`${b.dataset.p} key removed`); },
+    defModel: b => { S.defModel = b.dataset.n; save(); re(); say(`${b.dataset.n} is now the default`); },
+    skillAdd: () => { const n = val('sn').trim(); if (!n) return showErr('sn', 'Give the skill a name.'); const id = nid('k'); S.skills.push({ id, n, d: val('sd').trim() || 'No description yet.', pub: false, v: 1 }); U.open = ''; U.fresh = id; save(); re(); say(`${n} added as a draft`); },
+    skillPub: b => { const s = S.skills.find(x => x.id === b.dataset.id); s.pub = true; save(); re(); say(`${s.n} published for everyone`); },
+    ruleAdd: () => { const id = nid('r'); S.rules.push({ id, p: val('rp'), a: val('ra'), m: U.ruleMode || 'Allow' }); U.open = ''; U.fresh = id; save(); re(); say('Rule added'); },
+    ruleDel: b => { fold(b.closest('.st-row'), () => { S.rules = S.rules.filter(x => x.id !== b.dataset.id); save(); re(); say('Rule deleted'); }); },
+    eraseReview: () => { const q = val('er').trim().toLowerCase(), p = S.people.find(x => x.n.toLowerCase() === q || x.e.toLowerCase() === q); if (!p) return showErr('er', q ? 'Nobody with that name or email. Pick someone from the list.' : 'Enter a name or email.'); U.erase = { p: p.id, n: p.n }; re(); },
+    eraseCancel: () => { U.erase = null; re(); },
+    eraseGo: () => { if (!$1('#eok').checked) return showErr('eok', 'Tick the box to confirm.'); S.erased.unshift({ n: U.erase.n, when: TODAY }); say(`${U.erase.n}’s data erased`); U.erase = null; save(); re(); },
+    exportAudit: () => { if (S.audit.to < S.audit.from) return showErr('a2', 'The “To” date must be after the “From” date.'); download(`audit-${S.audit.from}_${S.audit.to}.csv`, [['When', 'Who', 'Model', 'Tools', 'Tokens'], ['3 Dec 2026 19:05', 'Alhassan Ghazwan', 'Claude Haiku 5.5', 'Todoist · Find tasks', 5120]]); }
+  };
+  function onSwitch(b, on){ const k = b.dataset.sw, T = set0();
+    if (k === 'sound') { T.sound = on; saveSet(); say(on ? 'Message sounds on' : 'Message sounds off'); }
+    else if (k === 'showW') { T.showW = on; saveSet(); say(on ? 'Date and widgets on' : 'Date and widgets off'); }
+    else if (k === 'memOn') { S.memOn = on; $1('#stMemWrap').classList.toggle('off', !on); $1('#stMemNote').classList.toggle('gone', on); say(on ? 'Auto can remember again' : 'Memory off. Nothing was deleted.'); }
+    else if (k === 'mute') { X.mute = X.mute || {}; X.mute[current] = !on; return say(on ? `Notifications on for ${spOf(current).name}` : `${spOf(current).name} is muted`); }
+    else if (k === 'memAsk') { S.memAsk = on; say(on ? 'Auto asks before it remembers' : 'Auto remembers and tells you in the chat'); }
+    else if (k === 'memPast') { S.memPast = on; say(on ? 'Auto can look back at past chats' : 'Auto won’t look at past chats'); }
+    else if (k.startsWith('mrem:')) { S.spaces[k.slice(5)].rem = on; say(`${k.slice(5)}: ${on ? 'remembering' : 'not remembering'}`); }
+    else if (k.startsWith('acc:')) { U.draft[k.slice(4)] = on; $1('#stSavebar').classList.toggle('on', dirty()); return; }
+    else if (k.startsWith('pai:')) { const p = S.people.find(x => x.id === k.slice(4)); p.ai = on; say(`Auto ${on ? 'on' : 'off'} for ${p.n}`); }
+    else if (k.startsWith('tool:')) { const n = k.slice(5); S.toolsOff = S.toolsOff.filter(x => x !== n); if (!on) S.toolsOff.push(n); const g = b.closest('details').dataset.g; $1(`[data-gc="${g}"]`).textContent = `${gOn(g)} of ${TOOLS[g][1].length} on`; say(`${n}: ${on ? 'on' : 'off'} for everyone`); }
+    else if (k === 'auto') { S.con.auto = on; say(on ? 'AutoConnect on' : 'AutoConnect off: app calls stop for everyone'); }
+    else if (k === 'memco') { S.memDef.company = on; say(on ? 'Company memory on' : 'Company memory off'); }
+    save(); }
+  function onSeg(k, v){ const T = set0();
+    if (k === 'theme') { T.theme = v; saveSet(); return say(`Theme: ${v[0].toUpperCase() + v.slice(1)}`); }
+    if (k === 'motion') { S.motion = v; T.calm = v === 'Calm'; saveSet(); document.documentElement.style.setProperty('--ms-t-panel', v === 'Fast' ? '180ms' : ''); save(); return say(`Motion: ${v}`); }
+    if (k === 'ruleMode') { U.ruleMode = v; return; }
+    if (k === 'appTab') { S.appTab = v; U.appMore = false; save(); return re(); }
+    if (k.startsWith('msh:')) { S.spaces[k.slice(4)].share = v === 'Everyone here'; save(); return say(`${k.slice(4)}: facts used for ${v === 'Everyone here' ? 'everyone in the space' : 'only you'}`); }
+  }
+  function wire(root){
+    root.addEventListener('click', ev => {
+      const b = ev.target.closest('button, [data-go]'); if (!b || b.hasAttribute('aria-disabled') || b.hasAttribute('data-x')) return;
+      if (b.dataset.go) { go(b.dataset.go); return; }
+      if (b.dataset.act && A[b.dataset.act]) { A[b.dataset.act](b); return; }
+      if (b.matches('.ms-switch[data-sw]')) { const on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', on); onSwitch(b, on); return; }
+      const sg = b.closest('.ms-seg[data-seg]'); if (sg && b.parentElement === sg) { setTimeout(() => onSeg(sg.dataset.seg, b.dataset.v), 0); return; }
+      if (b.dataset.topic) { U.memTopic = b.dataset.topic; U.memMore = false; b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: isCalm() ? 'auto' : 'smooth' }); $$1('[data-topic]', root).forEach(x => x.setAttribute('aria-pressed', x === b)); redrawFacts(); return; }
+      if (b.dataset.cat) { U.cat = b.dataset.cat; U.appMore = false; b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: isCalm() ? 'auto' : 'smooth' }); $$1('[data-cat]', root).forEach(x => x.setAttribute('aria-pressed', x === b)); $1('#stApps').innerHTML = appGrid(); return; }
+      if (b.dataset.pf) { U.filt = b.dataset.pf; re(); return; }
+    });
+    root.addEventListener('input', ev => { const t = ev.target; t.classList.remove('err'); const f = t.closest('.ms-field'), er = f && f.querySelector('.ms-help.err'); if (er) er.hidden = true;
+      if (t.id === 'stQ') return filterNav(t.value);
+      if (t.hasAttribute('data-memq')) { U.memQ = t.value; return redrawFacts(); }
+      if (t.hasAttribute('data-appq')) { U.appQ = t.value; return ($1('#stApps').innerHTML = appGrid()); }
+      if (t.dataset.track === 'prof') { U.pd[t.id === 'pn' ? 'name' : 'role'] = t.value; if (t.id === 'pn' && !U.pd.img) $1('#stPav').innerHTML = pAvHTML(U.pd); return pTrack(); }
+      if (t.dataset.track === 'limits') { const ch = val('l1') !== String(S.limits.spend) || val('l2') !== S.limits.msgs; ['#stLimC', '#stLimS'].forEach(s => $1(s).toggleAttribute('aria-disabled', !ch)); return; }
+      if (t.dataset.filter) { const q = t.value.trim().toLowerCase(); $$1(t.dataset.filter, root).forEach(x => { x.hidden = !!q && !x.textContent.toLowerCase().includes(q); }); }
+    });
+    root.addEventListener('change', ev => { const t = ev.target;
+      if (t.id === 'stPfile') { const fl = t.files[0]; t.value = ''; if (!fl || !/^image\//.test(fl.type)) return say('Pick a photo'); const rd = new FileReader();
+        rd.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), z = 160, m = Math.min(im.width, im.height); c.width = c.height = z; c.getContext('2d').drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, z, z); U.pd.img = c.toDataURL('image/jpeg', .88); re(); }; im.src = rd.result; }; rd.readAsDataURL(fl); return; }
+      if (t.dataset && t.dataset.fid) { t.checked ? U.memSel.add(t.dataset.fid) : U.memSel.delete(t.dataset.fid); return redrawFacts(); }
+      if (t.dataset && t.dataset.track === 'limits') return t.dispatchEvent(new Event('input', { bubbles: true }));
+      const s = t.dataset && t.dataset.sel; if (!s) return; const T = set0();
+      if (s === 'lang') { T.lang = t.value; saveSet(); if (typeof mobDir === 'function') mobDir(); say(t.value === 'ar' ? 'Language: العربية' : 'Language: English'); }
+      else if (s === 'tz') { S.tz = t.value; say(`Time zone: ${t.value}`); }
+      else if (s === 'month') { S.month = t.value; re(); }
+      else if (s === 'pSp') { U.pSp = t.value; U.pd = null; return re(); }
+      else if (s === 'memScope') { U.memScope = t.value; U.memMore = false; return redrawFacts(); }
+      else if (s.startsWith('lim:')) { S.con.lim[s.slice(4)] = t.value; say(`${s.slice(4)}: ${t.value}`); }
+      else if (s === 'expiry') { S.con.expiry = t.value; say(`Requests expire after ${t.value}`); }
+      else if (s === 'keep') { S.memDef.keep = t.value; say(`Facts kept for ${t.value}`); }
+      else if (s === 'auditFrom' || s === 'auditTo') { S.audit[s === 'auditFrom' ? 'from' : 'to'] = t.value; $1('#stAuN').textContent = auditCount(); }
+      save(); });
+    root.addEventListener('keydown', ev => { if (ev.key !== 'Enter' || !ev.target.matches('.st-inline input:not([type=checkbox]):not([type=date])')) return; const p = ev.target.closest('.st-inline'), g = p && [...p.querySelectorAll('.ms-btn.primary')].pop(); if (g) { ev.preventDefault(); g.click(); } });
+    root.addEventListener('toggle', ev => { const d = ev.target; if (d.dataset && d.dataset.g) d.open ? U.det.add(d.dataset.g) : U.det.delete(d.dataset.g); }, true);
+  }
+
+  /* ---------- the ways in ---------- */
+  /* the landing's gear: the new dialog instead of the old popover */
+  const gear = $1('#setBtn'); if (gear) gear.addEventListener('click', ev => { ev.stopImmediatePropagation(); ev.preventDefault(); openSettings(); }, true);
+  /* your profile (the profile menu's header, the phone's You sheet): Settings › Profile, not a dialog of its own */
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-a="me-profile"]'); if (!b) return; ev.stopImmediatePropagation(); ev.preventDefault();
+    const m = $1('#meMenu'); if (m) { m.hidden = true; const pb = $1('#ws .x-pme'); if (pb) pb.setAttribute('aria-expanded', 'false'); } if (typeof mobMe === 'function' && MOBQ.matches) mobMe(false); U.pSp = ''; U.pd = null; setTimeout(() => openSettings('profile'), MOBQ.matches ? 120 : 0); }, true);
+  /* the profile menu's Settings */
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-a="me-go"]'); if (!b) return; ev.stopImmediatePropagation(); ev.preventDefault();
+    const m = $1('#meMenu'); if (m) { m.hidden = true; const pb = $1('#ws .x-pme'); if (pb) pb.setAttribute('aria-expanded', 'false'); } openSettings(); }, true);
+  /* the phone's You sheet: Settings */
+  if (typeof MOB_BAR_ACT === 'object') MOB_BAR_ACT.settings = () => { if (typeof mobMe === 'function') mobMe(false); setTimeout(() => openSettings(), 120); };
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-m="settings"]'); if (!b) return; ev.stopImmediatePropagation(); ev.preventDefault(); if (typeof mobMe === 'function') mobMe(false); setTimeout(() => openSettings(), 120); }, true);
+  /* ⌘ , anywhere */
+  addEventListener('keydown', ev => { if ((ev.metaKey || ev.ctrlKey) && ev.key === ',') { ev.preventDefault(); D ? D.close() : openSettings(); } });
+  window.openSettingsDlg = openSettings;
 })();
 </script>
 </body>
