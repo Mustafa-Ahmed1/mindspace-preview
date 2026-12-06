@@ -56,7 +56,7 @@ body.theme-light .tn-rose{--tb:#fde4e4;--tf:#a33a3a} /* lint-allow: an app tone 
 body.theme-light .tn-slate{--tb:#e3e9fb;--tf:#3a4f94} /* lint-allow: an app tone */
 
 /* Buttons and icon buttons: tactile. A lit top edge, a hairline ring and a soft drop; hover changes the fill in 150ms; pressing sinks 1px.
-   Sizes: 32px / radius 8 / 12.5px medium; .lg 38 / 10; .sm 28 / 7. Phones (.ms-phone): 48 for every kind (so buttons side by side line up), radius 12, 15px semibold.
+   Sizes: 32px / radius 8 / 12.5px medium; .lg 38 / 10; .sm 32 / 7 with tighter padding and 12px text (the height of a small field or drop-down, so a button beside one lines up). Phones (.ms-phone): 48 for every kind (so buttons side by side line up), radius 12, 15px semibold.
    Kinds: neutral (the default), ghost, danger, primary. One primary per view, at the right end. Disabled at 45%. */
 .ms-btn{--_bg:var(--ms-btn);--_fg:var(--ms-text);--_ring:var(--ms-line);
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--ms-s-3);flex:none;height:var(--ms-h-control);padding:0 var(--ms-s-7);border:0;border-radius:var(--ms-r);
@@ -78,7 +78,7 @@ body.theme-light .tn-slate{--tb:#e3e9fb;--tf:#3a4f94} /* lint-allow: an app tone
 .ms-btn.danger{--_bg:color-mix(in srgb,var(--ms-red) 12%,transparent);--_fg:var(--ms-bad-text);--_ring:color-mix(in srgb,var(--ms-red) 32%,transparent);box-shadow:0 0 0 1px var(--_ring)}
 .ms-btn.danger:hover{--_bg:color-mix(in srgb,var(--ms-red) 18%,transparent)}
 .ms-btn.lg{height:var(--ms-h-big);padding:0 var(--ms-s-8);border-radius:var(--ms-r-md);font-size:var(--ms-fs-body)}
-.ms-btn.sm{height:var(--ms-h-compact);padding:0 var(--ms-s-5);border-radius:var(--ms-r-sm);font-size:var(--ms-fs-sm)}
+.ms-btn.sm{height:var(--ms-h-control);padding:0 var(--ms-s-5);border-radius:var(--ms-r-sm);font-size:var(--ms-fs-sm)}
 .ms-btn.wide{width:100%}
 /* loading (aria-busy): a spinner replaces the label in place, so the width never jumps; the button can't be pressed again */
 .ms-btn[aria-busy=true]{color:transparent;pointer-events:none}
@@ -4225,8 +4225,8 @@ const UI = (() => {
     const rows = q => { const cur = btn.value, L = o.filter(x => !q || String(x[1]).toLowerCase().includes(q.toLowerCase()));
       return L.length ? L.map(x => `<button type="button" class="ms-mi" role="option" aria-selected="${String(x[0]) === cur}" data-v="${e(x[0])}">${x[2] ? I(x[2], 15) : ''}${e(x[1])}${String(x[0]) === cur ? I('check', 14).replace('<svg', '<svg class="chk"') : x[3] ? `<small>${e(x[3])}</small>` : ''}</button>`).join('') : '<div class="ms-mlab">Nothing matches</div>'; };
     togglePop(btn, (many ? `<label class="ms-control sm ms-ddq">${I('search', 14)}<input type="text" placeholder="Find" aria-label="Find an option" autocomplete="off"></label>` : '') + `<div class="ms-ddl" role="listbox">${rows('')}</div>`, {
-      cls: 'ms-menu ms-ddp', onMount(node) {
-        node.style.minWidth = btn.offsetWidth + 'px';
+      cls: 'ms-menu ms-ddp', onMount(node, p) {
+        node.style.minWidth = btn.offsetWidth + 'px'; place(p);   /* placed again now it has its own width, so it lines up under the button */
         const list = node.querySelector('.ms-ddl'), q = node.querySelector('input'), items = () => [...node.querySelectorAll('.ms-mi')];
         const pick = it => { const v = it.dataset.v, x = o.find(y => String(y[0]) === v); closePop(); if (String(btn.value) === v) { btn.focus(); return; }
           btn.value = v; const sp = btn.querySelector('span'); sp.textContent = x[1]; sp.classList.remove('ph'); btn.focus();

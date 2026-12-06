@@ -38,7 +38,7 @@ body.theme-light .tn-grey{--tb:#eceef2;--tf:#4a505c} /* lint-allow: an app tone 
 body.theme-light .tn-rose{--tb:#fde4e4;--tf:#a33a3a} /* lint-allow: an app tone */
 body.theme-light .tn-slate{--tb:#e3e9fb;--tf:#3a4f94} /* lint-allow: an app tone */
 /* Buttons and icon buttons: tactile. A lit top edge, a hairline ring and a soft drop; hover changes the fill in 150ms; pressing sinks 1px.
-   Sizes: 32px / radius 8 / 12.5px medium; .lg 38 / 10; .sm 28 / 7. Phones (.ms-phone): 48 for every kind (so buttons side by side line up), radius 12, 15px semibold.
+   Sizes: 32px / radius 8 / 12.5px medium; .lg 38 / 10; .sm 32 / 7 with tighter padding and 12px text (the height of a small field or drop-down, so a button beside one lines up). Phones (.ms-phone): 48 for every kind (so buttons side by side line up), radius 12, 15px semibold.
    Kinds: neutral (the default), ghost, danger, primary. One primary per view, at the right end. Disabled at 45%. */
 .ms-btn{--_bg:var(--ms-btn);--_fg:var(--ms-text);--_ring:var(--ms-line);
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--ms-s-3);flex:none;height:var(--ms-h-control);padding:0 var(--ms-s-7);border:0;border-radius:var(--ms-r);
@@ -60,7 +60,7 @@ body.theme-light .tn-slate{--tb:#e3e9fb;--tf:#3a4f94} /* lint-allow: an app tone
 .ms-btn.danger{--_bg:color-mix(in srgb,var(--ms-red) 12%,transparent);--_fg:var(--ms-bad-text);--_ring:color-mix(in srgb,var(--ms-red) 32%,transparent);box-shadow:0 0 0 1px var(--_ring)}
 .ms-btn.danger:hover{--_bg:color-mix(in srgb,var(--ms-red) 18%,transparent)}
 .ms-btn.lg{height:var(--ms-h-big);padding:0 var(--ms-s-8);border-radius:var(--ms-r-md);font-size:var(--ms-fs-body)}
-.ms-btn.sm{height:var(--ms-h-compact);padding:0 var(--ms-s-5);border-radius:var(--ms-r-sm);font-size:var(--ms-fs-sm)}
+.ms-btn.sm{height:var(--ms-h-control);padding:0 var(--ms-s-5);border-radius:var(--ms-r-sm);font-size:var(--ms-fs-sm)}
 .ms-btn.wide{width:100%}
 /* loading (aria-busy): a spinner replaces the label in place, so the width never jumps; the button can't be pressed again */
 .ms-btn[aria-busy=true]{color:transparent;pointer-events:none}
@@ -9401,7 +9401,7 @@ body.m-boot>#login{visibility:visible}   /* phones hide everything but the space
 
 .st-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ms-s-4);margin-bottom:var(--ms-s-5)}
 .st-tools .sp{flex:1}
-.st-tools .ms-select{width:auto}
+.st-tools .ms-dd,.st-row .end .ms-dd{width:auto}
 .st-apptools{margin-bottom:var(--ms-s-6)}
 .st-apptools .st-srch{flex:0 1 260px} /* lint-allow: search width beside the tabs */
 .st-apptools .ms-seg .st-cnt{margin-inline-start:var(--ms-s-3)}
@@ -9525,6 +9525,7 @@ body.m-boot>#login{visibility:visible}   /* phones hide everything but the space
   .st-row .t b{font-size:var(--ms-fs-phone)}
   .st-row .end{flex-wrap:wrap}
   .st-row .end:has(.ms-seg){width:100%}
+  .st-vrow .end{flex-wrap:nowrap}
   .st-row .end .ms-seg{flex:1}
   .st-row .end .ms-seg>button{flex:1;justify-content:center}
   .st-two,.st-tiles{grid-template-columns:minmax(0,1fr)}
@@ -10804,7 +10805,7 @@ body.theme-light .fz-hero{background:var(--ms-panel)}
 <div class="grain" aria-hidden="true"></div>
 
 <script>
-const MS_BUILT = '26.12.05';
+const MS_BUILT = '26.12.06';
 /* The Mindspace app library in code: builders that return the HTML of each component, and the behaviours that make them move.
    Every screen is built from the same pieces: change a component here (or its CSS) and every app that uses it changes with it.
    Text you pass is escaped. Anything named `html` (and table cells, card bodies) is inserted as it is, so build it from other UI calls.
@@ -11281,8 +11282,8 @@ const UI = (() => {
     const rows = q => { const cur = btn.value, L = o.filter(x => !q || String(x[1]).toLowerCase().includes(q.toLowerCase()));
       return L.length ? L.map(x => `<button type="button" class="ms-mi" role="option" aria-selected="${String(x[0]) === cur}" data-v="${e(x[0])}">${x[2] ? I(x[2], 15) : ''}${e(x[1])}${String(x[0]) === cur ? I('check', 14).replace('<svg', '<svg class="chk"') : x[3] ? `<small>${e(x[3])}</small>` : ''}</button>`).join('') : '<div class="ms-mlab">Nothing matches</div>'; };
     togglePop(btn, (many ? `<label class="ms-control sm ms-ddq">${I('search', 14)}<input type="text" placeholder="Find" aria-label="Find an option" autocomplete="off"></label>` : '') + `<div class="ms-ddl" role="listbox">${rows('')}</div>`, {
-      cls: 'ms-menu ms-ddp', onMount(node) {
-        node.style.minWidth = btn.offsetWidth + 'px';
+      cls: 'ms-menu ms-ddp', onMount(node, p) {
+        node.style.minWidth = btn.offsetWidth + 'px'; place(p);   /* placed again now it has its own width, so it lines up under the button */
         const list = node.querySelector('.ms-ddl'), q = node.querySelector('input'), items = () => [...node.querySelectorAll('.ms-mi')];
         const pick = it => { const v = it.dataset.v, x = o.find(y => String(y[0]) === v); closePop(); if (String(btn.value) === v) { btn.focus(); return; }
           btn.value = v; const sp = btn.querySelector('span'); sp.textContent = x[1]; sp.classList.remove('ph'); btn.focus();
@@ -18286,6 +18287,17 @@ $('#send').addEventListener('click', e => {      /* waves start a spoken convers
   if (qEl.value.trim()) return ask(qEl.value);
   startVoice();
 });
+/* Auto's voice, from Settings › General › Voice (SET.voice): which voice, how fast, which language, and whether replies are read aloud */
+const VOICES = {Warm:{pitch:.95, m:/Samantha|Aria|Jenny|Natural/i}, Bright:{pitch:1.15, m:/Karen|Moira|Google UK English Female|Sonia/i}, Calm:{pitch:.88, m:/Daniel|Google UK English Male|Ryan/i}, Deep:{pitch:.72, m:/Alex|Fred|Guy|Google US English/i}};
+const VRATE = {Slower:.85, Normal:1.02, Faster:1.2};
+function voicePrefs(){ const v = (typeof SET === 'object' && SET && SET.voice) || {}; return {name:VOICES[v.name] ? v.name : 'Warm', rate:VRATE[v.rate] ? v.rate : 'Normal', lang:v.lang || 'app', aloud:v.aloud !== false}; }
+function voiceLang(){ const p = voicePrefs(), l = p.lang === 'app' ? ((typeof SET === 'object' && SET && SET.lang) || 'en') : p.lang; return l === 'ar' ? 'ar-SA' : 'en-US'; }
+function sayAloud(text, onend, onerr){        /* speaks with the chosen voice; false where the browser can't speak */
+  if (!('speechSynthesis' in window)) return false;
+  try { speechSynthesis.cancel(); const p = voicePrefs(), lang = voiceLang(), u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = VRATE[p.rate]; u.pitch = VOICES[p.name].pitch;
+    const vs = speechSynthesis.getVoices(), mine = vs.filter(x => x.lang.replace('_', '-').toLowerCase().startsWith(lang.slice(0, 2)));
+    const v = mine.find(x => VOICES[p.name].m.test(x.name)) || mine.find(x => /en(-|_)(US|GB)/i.test(x.lang) && /Samantha|Google US English|Natural|Aria|Jenny/i.test(x.name)) || mine[0]; if (v) u.voice = v;
+    if (onend) u.onend = onend; if (onerr) u.onerror = onerr; speechSynthesis.speak(u); return true; } catch (e) { return false; } }
 /* ----- talking to Mindspace: a full-screen voice mode. Real speech in and out where the browser allows it,
    with the light at the bottom following your voice; a short example plays where there is no microphone. ----- */
 let VO = null, voiceI = 0;
@@ -18334,7 +18346,7 @@ function listen(){
   };
   if (!SR || VO.noSR) return demo();
   try {
-    const r = new SR(); VO.r = r; r.interimResults = true; r.continuous = false; r.lang = 'en-US'; let heard = false, got = false;
+    const r = new SR(); VO.r = r; r.interimResults = true; r.continuous = false; r.lang = voiceLang(); let heard = false, got = false;
     r.onaudiostart = () => { if (VO) VO.live = true; };
     r.onresult = ev => { got = true; const txt = [...ev.results].map(x => x[0].transcript).join(''); VO.said = txt; vSet(txt.charAt(0).toUpperCase() + txt.slice(1), 'Hearing you…', ''); if (ev.results[ev.results.length - 1].isFinal) heard = true; };
     r.onend = () => { if (!VO || VO.r !== r) return; VO.r = null; if (heard || VO.said) reply(VO.said); else if (VO.live) { VO.state = 'idle'; vSet('I did not catch that.', 'Tap anywhere to try again'); } };
@@ -18351,7 +18363,7 @@ function reply(q){
   clearTimeout(VO.t); VO.t = setTimeout(() => {
     if (!VO) return; VO.state = 'speak'; vSet(a.text, 'Mindspace', '');
     const done = () => { if (!VO || VO.state !== 'speak') return; if (VO.noSR) { VO.state = 'idle'; vSet(null, 'Tap anywhere to ask something else'); } else listen(); };
-    if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(a.text); u.rate = 1.02; u.pitch = 1; const vs = speechSynthesis.getVoices(), v = vs.find(x => /en(-|_)(US|GB)/i.test(x.lang) && /Samantha|Google US English|Natural|Aria|Jenny/i.test(x.name)) || vs.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.onend = done; u.onerror = () => setTimeout(done, 400); speechSynthesis.speak(u); VO.t = setTimeout(done, 1200 + a.text.length * 75); return; } catch (e) {} }
+    if (voicePrefs().aloud && sayAloud(a.text, done, () => setTimeout(done, 400))) { VO.t = setTimeout(done, (1200 + a.text.length * 75) / VRATE[voicePrefs().rate]); return; }
     VO.t = setTimeout(done, 1500 + a.text.length * 45);
   }, 650);
 }
@@ -29870,7 +29882,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>', space: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/>',
     chat: '<path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9z"/>', task: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
     cal: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>', card: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>', code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-    search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>', trash: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', back: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>', down: '<path d="m6 9 6 6 6-6"/>'
+    play: '<path d="M8.5 6v12l9.5-6z"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>', trash: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', back: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>', down: '<path d="m6 9 6 6 6-6"/>'
   };
   const ic = n => own(OWN[n] || OWN.info);
 
@@ -29924,7 +29936,8 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
   const seg = (k, opts, cur, labels, raw) => `<div class="ms-seg" role="group" data-seg="${e(k)}">${opts.map((o, i) => `<button type="button" aria-pressed="${o === cur}" data-v="${e(o)}">${labels ? (raw ? labels[i] : e(labels[i])) : e(o)}</button>`).join('')}</div>`;
   const btn = (label, act, o = {}) => `<button type="button" class="ms-btn${o.kind ? ' ' + o.kind : ''}${o.sm === false ? '' : ' sm'}" data-act="${act}"${o.attrs || ''}${o.disabled ? ' aria-disabled="true"' : ''}>${label}</button>`;
   const tag = (label, tone = '') => `<span class="ms-tag${tone ? ' ' + tone : ''}">${label}</span>`;
-  const sel = (attrs, L, cur, label) => `<select class="ms-select sm" ${attrs} aria-label="${e(label)}">${L.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${e(v)}"${v === cur ? ' selected' : ''}>${e(l)}</option>`; }).join('')}</select>`;
+  /* the design system's drop-down (UI.dropdown), not a native select: it fires 'change' with its value like a select did */
+  const sel = (attrs, L, cur, label) => UI.dropdown({ options: L, value: cur, label, size: 'sm', attrs: { 'data-sel': (attrs.match(/data-sel="([^"]*)"/) || [])[1] } });
   const srch = (label, attrs = '', val = '') => `<label class="ms-search sm st-srch">${ic('search')}<input ${attrs} value="${e(val)}" placeholder="${e(label)}" aria-label="${e(label)}"></label>`;
   const field = (id, label, input, help = '') => `<label class="ms-field" for="${id}"><span class="lbl">${label}</span>${input}${help ? `<span class="ms-help">${help}</span>` : ''}<span class="ms-help err" id="${id}Err" hidden></span></label>`;
   const inp = (id, o = {}) => `<input class="ms-input sm" id="${id}" type="${o.type || 'text'}"${o.val != null ? ` value="${e(o.val)}"` : ''}${o.ph ? ` placeholder="${e(o.ph)}"` : ''}${o.auto ? ' data-autofocus' : ''}${o.attrs || ''} autocomplete="off">`;
@@ -29951,7 +29964,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
   const P = {};
   const PAGES = [
     ['You', '', [['general', 'General', 'sun', 'theme dark light system motion language arabic time zone sounds widgets background'], ['profile', 'Profile', 'profile', 'name photo email account emails'], ['security', 'Security', 'lock', 'password reset sign in out']]],
-    ['Auto', 'ai', [['usage', 'Your usage', 'chart', 'spending messages tokens chats model'], ['memory', 'Memory', 'memory', 'facts remember forget'], ['connected', 'Connected apps', 'apps', 'connect gmail slack drive todoist notion'], ['asks', 'Auto’s requests', 'ask', 'approve waiting actions']]],
+    ['Auto', 'ai', [['usage', 'Your usage', 'chart', 'spending messages tokens chats model'], ['memory', 'Memory', 'memory', 'facts remember forget'], ['voice', 'Voice', 'mic', 'voice speak speed language read aloud listen'], ['connected', 'Connected apps', 'apps', 'connect gmail slack drive todoist notion'], ['asks', 'Auto’s requests', 'ask', 'approve waiting actions']]],
     ['Organization', 'admin', [['overview', 'Overview', 'chart', 'status keys spend'], ['accessctl', 'Access', 'toggles', 'space switching ai chat everyone'], ['people', 'People & limits', 'people', 'limits budget roles'], ['models', 'Models & keys', 'key', 'anthropic openai provider default'], ['skills', 'Skills & tools', 'pen', 'skills tools asks first'], ['connectors', 'Apps & connectors', 'plug', 'autoconnect rules limits'], ['memadmin', 'Memory & data', 'memory', 'company memory erase'], ['audit', 'Audit', 'doc', 'export compliance']]],
     ['This space', 'space', [['members', 'Members & invite', 'people', 'space members invite link people'], ['notify', 'Notifications', 'bell', 'space mute sounds pop-ups']]]
   ];
@@ -29967,7 +29980,15 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
       + ($1('#setp [data-lxbg]') ? row('Landing background', 'The picture behind your spaces.', btn('Change', 'bg')) : '')))
     + sec('Language and region', '', card(row('Language', 'Arabic shows right to left.', sel('data-sel="lang"', [['en', 'English'], ['ar', 'العربية']], T.lang || 'en', 'Language'))
       + row('Time zone', 'Used for dates, reminders and working hours.', sel('data-sel="tz"', ['Asia/Baghdad', 'Asia/Dubai', 'Asia/Riyadh', 'Europe/London'], S.tz, 'Time zone'))))
-    + sec('Sounds', '', card(row('Message sounds', 'A soft sound when a new message arrives.', `${btn('Play', 'play', { kind: 'ghost' })}${sw('sound', T.sound !== false, 'Message sounds')}`))); };
+    + sec('Sounds', '', card(row('Message sounds', 'A soft sound when a new message arrives.', `${btn(`${ic('play')}Play`, 'play')}${sw('sound', T.sound !== false, 'Message sounds')}`))); };
+  const VNAMES = [['Warm', 'Warm'], ['Bright', 'Bright'], ['Calm', 'Calm'], ['Deep', 'Deep']];
+  const VP = () => (typeof voicePrefs === 'function' ? voicePrefs() : { name: 'Warm', rate: 'Normal', lang: 'app', aloud: true });
+  const setV = (k, v) => { const T = set0(); T.voice = Object.assign({}, T.voice, { [k]: v }); saveSet(); };
+  P.voice = () => ph('Voice', 'How Auto sounds when you talk to it. Changes save as you make them.')
+    + sec('', '', card(row('Auto’s voice', 'Pick one, then play it to hear it.', `${sel('data-sel="vName"', VNAMES, VP().name, 'Auto’s voice')}${btn(`${ic('play')}Play`, 'playVoice')}`, 'st-vrow')
+      + row('Speaking speed', '', seg('vRate', ['Slower', 'Normal', 'Faster'], VP().rate))
+      + row('Voice language', 'The language Auto listens for and speaks.', sel('data-sel="vLang"', [['app', 'Same as Mindspace'], ['en', 'English'], ['ar', 'العربية']], VP().lang, 'Voice language'))
+      + row('Read replies aloud', 'Off shows Auto’s answers as text only.', sw('vAloud', VP().aloud, 'Read replies aloud'))));
 
   /* your profile: each space shows its own name, photo and role for you (PROF, keyed by space id) */
   const SPS = () => (typeof SPACES !== 'undefined' ? SPACES : []);
@@ -29983,7 +30004,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     + (SPS().length > 1 ? `<div class="st-tools">${sel('data-sel="pSp"', SPS().map(o => [o.id, o.name]), d.id, 'Space')}</div>` : '')
     + sec('', '', card(`<div class="st-inline st-plain" style="border-top:0">
         <p class="st-mute" style="margin:0">People in ${e(s.name)} see this name and photo. Your other spaces keep their own.</p>
-        <div class="st-pphoto"><span class="st-pav" id="stPav" style="--h:${e(s.hue || '#86B8A9')}">${pAvHTML(d)}</span><div class="st-btns">${btn(`${xi('import', 15, 1.4)}Upload photo`, 'pUp')}${d.img ? btn('Remove', 'pRm', { kind: 'ghost' }) : ''}</div><input type="file" accept="image/*" id="stPfile" hidden></div>
+        <div class="st-pphoto"><span class="st-pav" id="stPav" style="--h:${e(s.hue || '#86B8A9')}">${pAvHTML(d)}</span><div class="st-btns">${btn(`${xi('import', 15, 1.4)}Upload photo`, 'pUp')}${d.img ? btn('Remove', 'pRm', {}) : ''}</div><input type="file" accept="image/*" id="stPfile" hidden></div>
         <div class="st-form">${field('pn', 'Display name', inp('pn', { val: d.name, attrs: ' maxlength="40" data-track="prof"' }))}${field('prl', 'Role in this space', inp('prl', { val: d.role, attrs: ' maxlength="40" data-track="prof"' }))}</div>
         ${btns(btn('Cancel', 'pCancel', { attrs: ' id="stPC"', disabled: !pDirty() }), btn('Save', 'pSave', { kind: 'primary', attrs: ' id="stPS"', disabled: !pDirty() }))}</div>`)
       + card(row('Email', 'mustafa.ahmed@mail.com', ''), 'st-top2'))
@@ -30000,7 +30021,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
   P.members = () => { const sp = spOf(current), d = WS[current], ppl = [ME, ...humans(d).map(p => p[0])], link = 'mindspace.app/join/' + current;
     return ph('Members & invite', `Who's in ${e(sp.name)}. You are ${e(sp.role || 'a member')} here.`)
     + sec('Invite people', '', card(row(`<span class="st-link">${e(link)}</span>`, 'Anyone with the link can ask to join.', btn(U.copied ? `${ic('check')}Copied` : 'Copy link', 'copyLink'))))
-    + sec(`Members${cnt(ppl.length)}`, '', card(ppl.map(n => `<div class="st-row">${pAv(n, keyOf(n), 32)}<div class="t"><b>${e(n === ME ? meName() + ' (you)' : n)}</b><small>${e(n === ME ? X.stat : statOf(n))}</small></div><div class="end">${n === ME ? tag('Owner') : btn('Message', 'msg', { kind: 'ghost', attrs: ` data-n="${e(n)}"` })}</div></div>`).join(''))); };
+    + sec(`Members${cnt(ppl.length)}`, '', card(ppl.map(n => `<div class="st-row">${pAv(n, keyOf(n), 32)}<div class="t"><b>${e(n === ME ? meName() + ' (you)' : n)}</b><small>${e(n === ME ? X.stat : statOf(n))}</small></div><div class="end">${n === ME ? tag('Owner') : btn('Message', 'msg', { attrs: ` data-n="${e(n)}"` })}</div></div>`).join(''))); };
   P.notify = () => { const sp = spOf(current), on = !(X.mute && X.mute[current]);
     return ph('Notifications', `How ${e(sp.name)} reaches you.`)
     + card(row('Sounds and pop-ups', 'Muting keeps this space quiet. Calls still ring.', sw('mute', on, 'Notifications from ' + sp.name))); };
@@ -30012,7 +30033,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     return ph('Your usage', 'What you asked Auto to do, and what it cost.', sel('data-sel="month"', Object.keys(MONTHS), S.month, 'Month'))
     + `<div class="st-stats"><div class="st-stat"><small>Spending</small><b>${m[0]} <span>of ${lim} USD</span></b><i class="st-bar"><i style="width:${Math.min(100, m[0] / lim * 100)}%"></i></i></div><div class="st-stat"><small>Messages</small><b>${m[1]}</b><span>No limit</span></div><div class="st-stat"><small>Chats</small><b>${m[2]}</b><span>${m[3].toLocaleString()} tokens</span></div><div class="st-stat"><small>Saved by reusing context</small><b>${m[4]}%</b><span>of tokens</span></div></div>`
     + sec('', '', card(row('Waiting for you', 'Actions Auto asked you to approve, from every chat.', `${w ? tag(`${w} waiting`, 'warn') : tag('All caught up', 'ok')}${btn('Open', 'go', { attrs: ' data-go="asks"' })}`)))
-    + sec('Your busiest chats', '', card(`<table class="st-tbl"><thead><tr><th>Chat</th><th>Messages</th><th>Tokens</th><th></th></tr></thead><tbody>${CHATS.map(([n, c, t], i) => `<tr><td>${e(n)}<small>last used ${i < 3 ? '2 days' : 'a week'} ago</small></td><td>${c}</td><td>${t.toLocaleString()}</td><td class="r">${btn('Export', 'exportChat', { kind: 'ghost', attrs: ` data-i="${i}"` })}</td></tr>`).join('')}</tbody></table>`)); };
+    + sec('Your busiest chats', '', card(`<table class="st-tbl"><thead><tr><th>Chat</th><th>Messages</th><th>Tokens</th><th></th></tr></thead><tbody>${CHATS.map(([n, c, t], i) => `<tr><td>${e(n)}<small>last used ${i < 3 ? '2 days' : 'a week'} ago</small></td><td>${c}</td><td>${t.toLocaleString()}</td><td class="r">${btn('Export', 'exportChat', { attrs: ` data-i="${i}"` })}</td></tr>`).join('')}</tbody></table>`)); };
 
   const TOPICS = ['About you', 'How you like answers', 'Work', 'People', 'Schedule', 'Money'];
   const scopeOpts = () => [['me', 'Only you'], ...Object.keys(S.spaces).filter(k => k !== 'My Space').map(k => [k, `Everyone in ${k}`])];
@@ -30028,7 +30049,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
       ? `<div class="st-inline" style="border-top:0"><div class="st-form">${field('ef', 'Fact', inp('ef', { val: x.f, auto: 1 }))}<div class="st-two">${field('et', 'Topic', sel('id="et"', TOPICS, x.t, 'Topic'))}${field('es', 'Who it’s for', sel('id="es"', scopeOpts(), x.sc, 'Who it’s for'))}</div></div>${btns(btn('Cancel', 'close'), btn('Save', 'factSave', { kind: 'primary', attrs: ` data-id="${x.id}"` }))}</div>`
       : `<div class="st-row st-fact${fr(x.id)}">${U.memSel0 ? `<label class="st-chk"><input type="checkbox" data-fid="${x.id}"${selS.has(x.id) ? ' checked' : ''} aria-label="Select: ${e(x.f)}"></label>` : ''}<div class="t"><b>${e(x.f)}</b><small>${meta(x)}</small></div>${U.memSel0 ? '' : `<div class="end st-hov">${ibtn('pen', 'Edit', 'open', ` data-k="edit:${x.id}"`)}${ibtn('trash', 'Forget', 'factDel', ` data-id="${x.id}"`)}</div>`}</div>`;
     return card(shown.map(one).join(''))
-      + (L.length > shown.length ? `<div class="st-more">${btn(`Show all ${L.length}`, 'memMore', { kind: 'ghost' })}</div>` : '')
+      + (L.length > shown.length ? `<div class="st-more">${btn(`Show all ${L.length}`, 'memMore', {})}</div>` : '')
       + (U.memSel0 ? `<div class="st-savebar on"><span>${selS.size ? `${selS.size} selected` : 'Tick the facts to forget'}</span>${btn(shown.every(x => selS.has(x.id)) ? 'Clear' : 'Select all', 'memSelAll')}${btn(`Forget${selS.size ? ' ' + selS.size : ''}`, 'memForgetSel', { kind: 'danger', disabled: !selS.size })}</div>` : ''); }
   const redrawFacts = () => { const b = $1('#stFacts'); if (b) b.innerHTML = factList(); };
   P.memory = () => { const n = S.facts.length, w = S.sugg.length, sp = Object.entries(S.spaces), on = sp.filter(([, v]) => v.rem).length;
@@ -30036,15 +30057,15 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     + card(row('Let Auto remember', 'It keeps short facts from your chats.', sw('memOn', S.memOn, 'Let Auto remember')))
     + `<div class="st-fold${S.memOn ? ' gone' : ''}" id="stMemNote"><div>${note('Memory is off. Nothing is deleted.', 1)}</div></div>`
     + `<div class="st-dim${S.memOn ? '' : ' off'}" id="stMemWrap">`
-    + (w ? sec(`To review${cnt(w)}`, '', card(S.sugg.map(x => row(e(x.f), e(x.src || 'A chat'), `${btn('Not right', 'suggNo', { kind: 'ghost', attrs: ` data-id="${x.id}"` })}${btn('Keep', 'suggYes', { kind: 'primary', attrs: ` data-id="${x.id}"` })}`)).join('')), w > 1 ? btn('Keep all', 'suggAll', { kind: 'ghost' }) : '') : '')
+    + (w ? sec(`To review${cnt(w)}`, '', card(S.sugg.map(x => row(e(x.f), e(x.src || 'A chat'), `${btn('Not right', 'suggNo', { attrs: ` data-id="${x.id}"` })}${btn('Keep', 'suggYes', { kind: 'primary', attrs: ` data-id="${x.id}"` })}`)).join('')), w > 1 ? btn('Keep all', 'suggAll', {}) : '') : '')
     + sec(`What Auto knows${cnt(n)}`, '',
       `<div class="st-tools">${srch('Search', 'data-memq', U.memQ || '')}</div>
       <div class="ms-chips st-chips" role="group" aria-label="Topic">${['All', ...TOPICS].map(t => `<button type="button" class="ms-chip" data-topic="${t}" aria-pressed="${t === (U.memTopic || 'All')}">${t}</button>`).join('')}</div>
       ${U.open === 'fact' ? card(`<div class="st-inline st-in" style="border-top:0"><div class="st-form">${field('nf', 'What should Auto remember?', inp('nf', { ph: 'For example: I’m off on Fridays', auto: 1 }))}<div class="st-two">${field('nt', 'Topic', sel('id="nt"', TOPICS, U.memTopic && U.memTopic !== 'All' ? U.memTopic : 'About you', 'Topic'))}${field('ns', 'Who it’s for', sel('id="ns"', scopeOpts(), 'me', 'Who it’s for'))}</div></div>${btns(btn('Cancel', 'close'), btn('Remember this', 'factAdd', { kind: 'primary' }))}</div>`, 'st-gap') : ''}
-      <div id="stFacts">${factList()}</div>`, `${n ? btn(U.memSel0 ? 'Done' : 'Select', 'memSelect', { kind: 'ghost' }) : ''}${U.open === 'fact' ? '' : btn('Add a fact', 'open', { attrs: ' data-k="fact"' })}`)
+      <div id="stFacts">${factList()}</div>`, `${n ? btn(U.memSel0 ? 'Done' : 'Select', 'memSelect', {}) : ''}${U.open === 'fact' ? '' : btn('Add a fact', 'open', { attrs: ' data-k="fact"' })}`)
     + sec('Options', '', card(`<div id="stMemSet">${row('Ask me first', 'New facts wait for your OK.', sw('memAsk', S.memAsk, 'Ask me first'))}${row('Search past chats', 'Only when you ask.', sw('memPast', S.memPast, 'Search past chats'))}</div>`
       + `<details class="st-det" data-g="memSpaces"${U.det.has('memSpaces') ? ' open' : ''}><summary>${row('Spaces', `On in ${on} of ${sp.length}`, `<span class="st-chev">${ic('right')}</span>`)}</summary>${sp.map(([k, v]) => row(e(k), k === 'My Space' ? 'Only for you' : (v.share ? 'Shared with members' : 'Only for you'), `${k === 'My Space' ? '' : seg('msh:' + k, ['Only you', 'Everyone here'], v.share ? 'Everyone here' : 'Only you')}${sw('mrem:' + k, v.rem, 'Remember in ' + k)}`)).join('')}</details>`
-      + row('Forget everything', n ? `All ${n} facts. Your chats stay.` : 'Nothing to forget.', U.open === 'forgetAll' || !n ? '' : btn('Forget everything', 'open', { kind: 'ghost', attrs: ' data-k="forgetAll"' }))
+      + row('Forget everything', n ? `All ${n} facts. Your chats stay.` : 'Nothing to forget.', U.open === 'forgetAll' || !n ? '' : btn('Forget everything', 'open', { attrs: ' data-k="forgetAll"' }))
       + (U.open === 'forgetAll' ? `<div class="st-inline st-in">${note(`Forget all ${n} facts? This can’t be undone.`, 1)}${btns(btn('Cancel', 'close'), btn(`Forget all ${n}`, 'forgetAll', { kind: 'danger' }))}</div>` : '')))
     + '</div>'; };
 
@@ -30056,7 +30077,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
   const appOk = a => { const q = (U.appQ || '').trim().toLowerCase(), t = S.appTab;
     return (t === 'All apps' || (t === 'Connected' ? a.on : a.pick)) && (U.cat === 'All categories' || a.c === U.cat) && (!q || (a.n + ' ' + a.d + ' ' + a.c).toLowerCase().includes(q)); };
   const tile = a => `<article class="st-tile${fr('app:' + a.n)}">${logo(a)}<div class="tt"><div class="tnr"><button type="button" class="tn" data-act="appView" data-n="${e(a.n)}">${e(a.n)}</button>${a.on ? tag('Connected', 'ok') : a.pick ? tag('Company pick', 'info') : ''}</div><small>${e(a.d)}</small></div>
-    <div class="ta">${a.on ? '' : a.soon ? btn(S.notify.includes(a.n) ? 'We’ll tell you' : 'Notify me', 'appNotify', { kind: 'ghost', attrs: ` data-n="${e(a.n)}" aria-pressed="${S.notify.includes(a.n)}"` }) : btn('Connect', 'appOn', { attrs: ` data-n="${e(a.n)}"` })}</div></article>`;
+    <div class="ta">${a.on ? '' : a.soon ? btn(S.notify.includes(a.n) ? 'We’ll tell you' : 'Notify me', 'appNotify', { attrs: ` data-n="${e(a.n)}" aria-pressed="${S.notify.includes(a.n)}"` }) : btn('Connect', 'appOn', { attrs: ` data-n="${e(a.n)}"` })}</div></article>`;
   function appGrid(){ const L = S.apps.filter(appOk).sort((x, y) => (x.soon - y.soon) || (y.on - x.on) || x.n.localeCompare(y.n)), t = S.appTab;
     if (!L.length) return card(t === 'Connected' && !U.appQ && U.cat === 'All categories' ? empty('No apps connected yet', 'Connect one from All apps, and Auto can start using it.') : empty('No apps match', 'Try another word or category, or ask for the app below.'));
     const ready = L.filter(a => !a.soon), soon = L.filter(a => a.soon), lim = U.appMore || U.appQ ? 1e3 : 12;
@@ -30064,10 +30085,10 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
       + (ready.length > lim ? `<div class="st-more">${btn(`Show all ${ready.length} apps`, 'appMore', { sm: false })}</div>` : '')
       + (soon.length && t === 'All apps' ? sec(`Coming soon${cnt(soon.length)}`, 'Ask to be told when one is ready. The most-asked come first.', `<div class="st-tiles">${soon.slice(0, U.appMore || U.appQ ? 1e3 : 6).map(tile).join('')}</div>${soon.length > 6 && !U.appMore && !U.appQ ? `<div class="st-more">${btn(`Show all ${soon.length}`, 'appMore', { sm: false })}</div>` : ''}`, '', 'st-top') : ''); }
   const appPage = a => `<button type="button" class="ms-btn ghost sm st-backl" data-act="appBack">${ic('back')}${e(APTABS.find(x => x[0] === S.appTab)[1])}</button>
-    <div class="st-ahead st-in">${logo(a, 1)}<div class="t"><h2>${e(a.n)}</h2><small>${e(a.c)}${a.pick ? ' · Your company’s pick' : ''}</small></div><div class="end">${a.on ? btn('Reconnect', 'appRe', { attrs: ` data-n="${e(a.n)}"`, sm: false }) + btn('Disconnect', 'appOff', { kind: 'ghost', attrs: ` data-n="${e(a.n)}" data-danger`, sm: false }) : a.soon ? btn(S.notify.includes(a.n) ? 'We’ll tell you' : 'Notify me when it’s ready', 'appNotify', { attrs: ` data-n="${e(a.n)}"`, sm: false }) : btn(`Connect ${e(a.n)}`, 'appOn', { kind: 'primary', attrs: ` data-n="${e(a.n)}"`, sm: false })}</div></div>
+    <div class="st-ahead st-in">${logo(a, 1)}<div class="t"><h2>${e(a.n)}</h2><small>${e(a.c)}${a.pick ? ' · Your company’s pick' : ''}</small></div><div class="end">${a.on ? btn('Reconnect', 'appRe', { attrs: ` data-n="${e(a.n)}"`, sm: false }) + btn('Disconnect', 'appOff', { attrs: ` data-n="${e(a.n)}" data-danger`, sm: false }) : a.soon ? btn(S.notify.includes(a.n) ? 'We’ll tell you' : 'Notify me when it’s ready', 'appNotify', { attrs: ` data-n="${e(a.n)}"`, sm: false }) : btn(`Connect ${e(a.n)}`, 'appOn', { kind: 'primary', attrs: ` data-n="${e(a.n)}"`, sm: false })}</div></div>
     ${a.soon ? note(`${e(a.n)} isn’t ready yet. ${S.notify.includes(a.n) ? 'We’ll tell you when it is.' : 'Ask to be told, and it moves up the list.'}`) : ''}
     ${sec('What Auto can do', '', card(row(e(a.d), 'When you ask it to, in any chat.', tag('Reads')) + row('Change things for you', 'It always asks you first, and shows what it will do.', tag('Asks first', 'warn')) + row('Only what you can see', `It uses your own ${e(a.n)} account, so it sees only what you can.`, '')))}
-    ${a.on ? sec('Your connection', '', card(row('Connected as', 'mustafa.ahmed@mail.com', tag('Working', 'ok')) + row('Used by Auto', a.n === 'Todoist' ? '12 times in the last 30 days' : 'Not used yet', btn('See requests', 'go', { kind: 'ghost', attrs: ' data-go="asks"' })))) : ''}`;
+    ${a.on ? sec('Your connection', '', card(row('Connected as', 'mustafa.ahmed@mail.com', tag('Working', 'ok')) + row('Used by Auto', a.n === 'Todoist' ? '12 times in the last 30 days' : 'Not used yet', btn('See requests', 'go', { attrs: ' data-go="asks"' })))) : ''}`;
   P.connected = () => { if (U.appView) { const a = findApp(U.appView); if (a) return appPage(a); U.appView = ''; }
     const on = S.apps.filter(a => a.on).length, pk = S.apps.filter(a => a.pick).length;
     return ph('Connected apps', 'Connect your accounts so Auto can work in the apps you already use.')
@@ -30081,7 +30102,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
 
   P.asks = () => { const L = S.asks.w;
     return ph('Auto’s requests', 'Before Auto changes anything in your apps, it asks you here and in the chat.')
-    + sec(`Waiting for you${cnt(L.length)}`, '', card(L.length ? L.map(x => row(e(x.t), e(x.d), `${btn('Decline', 'askDo', { kind: 'ghost', attrs: ` data-id="${x.id}" data-do="Declined"` })}${btn('Approve', 'askDo', { kind: 'primary', attrs: ` data-id="${x.id}" data-do="Approved"` })}`, fr(x.id).trim())).join('') : empty('You’re all caught up', 'When Auto needs your OK before it acts, it shows up here.')))
+    + sec(`Waiting for you${cnt(L.length)}`, '', card(L.length ? L.map(x => row(e(x.t), e(x.d), `${btn('Decline', 'askDo', { attrs: ` data-id="${x.id}" data-do="Declined"` })}${btn('Approve', 'askDo', { kind: 'primary', attrs: ` data-id="${x.id}" data-do="Approved"` })}`, fr(x.id).trim())).join('') : empty('You’re all caught up', 'When Auto needs your OK before it acts, it shows up here.')))
     + (S.asks.done.length ? sec('Decided', '', card(S.asks.done.slice(0, 8).map(x => row(e(x.t), `${x.what} · ${x.when}`, tag(x.what, x.what === 'Approved' ? 'ok' : ''))).join(''))) : ''); };
 
   /* Organization */
@@ -30103,18 +30124,18 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     return ph('People & limits', 'Who can use Auto, how much, and what they used.', btn('Export', 'exportPeople', { sm: false }))
     + sec('Default monthly limits', 'Everyone gets these unless you set their own.', card(`<div class="st-inline" style="border-top:0"><div class="st-two">${field('l1', 'Spending (USD)', inp('l1', { val: S.limits.spend, attrs: ' inputmode="decimal" data-track="limits"' }))}${field('l2', 'Messages', sel('id="l2" data-track="limits"', ['No limit', '500', '1,000'], S.limits.msgs, 'Messages'))}</div>${btns(btn('Cancel', 'limCancel', { attrs: ' id="stLimC"', disabled: 1 }), btn('Save limits', 'limSave', { kind: 'primary', attrs: ' id="stLimS"', disabled: 1 }))}</div>`))
     + sec('', '', `<div class="st-tools">${srch('Find a person', 'data-filter=".st-ptbl .fi"')}<div class="ms-chips">${['Everyone', 'Auto on', 'Over budget'].map(c => `<button type="button" class="ms-chip" data-pf="${c}" aria-pressed="${c === F}">${c}</button>`).join('')}</div></div>`
-      + card(`<table class="st-tbl st-ptbl"><thead><tr><th>Person</th><th>Auto</th><th>This month</th><th></th></tr></thead><tbody>${L.length ? L.map(p => `<tr class="fi"><td>${e(p.n)}<small>${e(p.e)} · ${p.last}</small></td><td>${sw('pai:' + p.id, p.ai, 'Auto for ' + p.n)}</td><td>${p.used} of ${limOf(p)} USD${p.own ? ' ' + tag('Own limit') : ''}<i class="st-bar sm"><i style="width:${Math.min(100, p.used / limOf(p) * 100)}%"></i></i></td><td class="r">${btn('Roles', 'roles', { kind: 'ghost', attrs: ` data-id="${p.id}" aria-expanded="${U.roles === p.id}"` })}${U.open === 'pl:' + p.id ? '' : btn('Limit', 'open', { attrs: ` data-k="pl:${p.id}"` })}</td></tr>`
+      + card(`<table class="st-tbl st-ptbl"><thead><tr><th>Person</th><th>Auto</th><th>This month</th><th></th></tr></thead><tbody>${L.length ? L.map(p => `<tr class="fi"><td>${e(p.n)}<small>${e(p.e)} · ${p.last}</small></td><td>${sw('pai:' + p.id, p.ai, 'Auto for ' + p.n)}</td><td>${p.used} of ${limOf(p)} USD${p.own ? ' ' + tag('Own limit') : ''}<i class="st-bar sm"><i style="width:${Math.min(100, p.used / limOf(p) * 100)}%"></i></i></td><td class="r">${btn('Roles', 'roles', { attrs: ` data-id="${p.id}" aria-expanded="${U.roles === p.id}"` })}${U.open === 'pl:' + p.id ? '' : btn('Limit', 'open', { attrs: ` data-k="pl:${p.id}"` })}</td></tr>`
         + (U.roles === p.id ? `<tr class="st-in"><td colspan="4" class="st-sub"><p class="st-mute">${e(p.n)} has ${ROLES[p.id].length} roles. They decide what each app lets them do.</p><div class="st-tags">${ROLES[p.id].map(r => tag(e(r))).join('')}</div></td></tr>` : '')
-        + (U.open === 'pl:' + p.id ? `<tr class="st-in"><td colspan="4" class="st-sub"><div class="st-pedit">${field('ol', `${e(p.n)}’s monthly spending (USD)`, inp('ol', { val: limOf(p), auto: 1, attrs: ' inputmode="decimal"' }))}${btns(p.own ? btn('Use the default', 'ownReset', { kind: 'ghost', attrs: ` data-id="${p.id}"` }) : '', btn('Cancel', 'close'), btn('Save', 'ownSave', { kind: 'primary', attrs: ` data-id="${p.id}"` }))}</div></td></tr>` : '')).join('')
+        + (U.open === 'pl:' + p.id ? `<tr class="st-in"><td colspan="4" class="st-sub"><div class="st-pedit">${field('ol', `${e(p.n)}’s monthly spending (USD)`, inp('ol', { val: limOf(p), auto: 1, attrs: ' inputmode="decimal"' }))}${btns(p.own ? btn('Use the default', 'ownReset', { attrs: ` data-id="${p.id}"` }) : '', btn('Cancel', 'close'), btn('Save', 'ownSave', { kind: 'primary', attrs: ` data-id="${p.id}"` }))}</div></td></tr>` : '')).join('')
         : `<tr><td colspan="4">${empty('Nobody here', F === 'Over budget' ? 'Nobody is over their budget this month.' : 'Nobody has Auto turned on.')}</td></tr>`}</tbody></table>`)); };
 
   const PROV = [['Anthropic', 'Chat and answers'], ['OpenAI', 'Search and memory']];
   const MODELS = [['Claude Haiku 5.5', 'Fast and cheap. Good for most chats.', '0.1 / 0.5'], ['Claude Sonnet 5.5', 'Balanced.', '2 / 10'], ['Claude Opus 5.5', 'Most capable, slower.', '4 / 20']];
   P.models = () => ph('Models & keys', 'The AI providers you pay for, and the models people can pick.')
-    + sec('Provider keys', 'Keys are stored encrypted. Once saved, only whether a key is set is shown.', card(PROV.map(([p, d]) => row(p, d, U.open === 'key:' + p || U.open === 'rm:' + p ? '' : S.keys[p] ? `${tag('Key set', 'ok')}${btn('Replace', 'open', { attrs: ` data-k="key:${p}"` })}${btn('Remove', 'open', { kind: 'ghost', attrs: ` data-k="rm:${p}" data-danger` })}` : `${tag('No key', 'bad')}${btn('Add key', 'open', { kind: 'primary', attrs: ` data-k="key:${p}"` })}`)
+    + sec('Provider keys', 'Keys are stored encrypted. Once saved, only whether a key is set is shown.', card(PROV.map(([p, d]) => row(p, d, U.open === 'key:' + p || U.open === 'rm:' + p ? '' : S.keys[p] ? `${tag('Key set', 'ok')}${btn('Replace', 'open', { attrs: ` data-k="key:${p}"` })}${btn('Remove', 'open', { attrs: ` data-k="rm:${p}" data-danger` })}` : `${tag('No key', 'bad')}${btn('Add key', 'open', { kind: 'primary', attrs: ` data-k="key:${p}"` })}`)
       + (U.open === 'key:' + p ? `<div class="st-inline st-in">${field('kin', `${p} key`, inp('kin', { type: 'password', ph: `Paste the key from your ${p} account`, auto: 1 }))}${btns(btn('Cancel', 'close'), btn('Save key', 'keySave', { kind: 'primary', attrs: ` data-p="${p}"` }))}</div>` : '')
       + (U.open === 'rm:' + p ? `<div class="st-inline st-in">${note(`Remove the ${p} key? ${d} stop working for everyone until you add a new one.`, 1)}${btns(btn('Cancel', 'close'), btn(`Remove ${p} key`, 'keyRm', { kind: 'danger', attrs: ` data-p="${p}"` }))}</div>` : '')).join('')))
-    + sec('Models', 'Prices are USD per million tokens (in / out).', card(MODELS.map(([n, d, p]) => row(n, `${d} · ${p}`, n === S.defModel ? tag('Default', 'info') : btn('Make default', 'defModel', { kind: 'ghost', attrs: ` data-n="${n}"` }))).join('')));
+    + sec('Models', 'Prices are USD per million tokens (in / out).', card(MODELS.map(([n, d, p]) => row(n, `${d} · ${p}`, n === S.defModel ? tag('Default', 'info') : btn('Make default', 'defModel', { attrs: ` data-n="${n}"` }))).join('')));
 
   const TOOLS = {
     Records: ['Read and update records you may open', [['Create a record', 1], ['Update a record', 1], ['Add a comment', 1], ['Find records'], ['Read a record'], ['Summarise a record'], ['Show a record’s history']]],
@@ -30133,7 +30154,7 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     + sec('', '', card(row('AutoConnect', 'Lets Auto use connected apps. Off stops every app call at once; connections and requests are kept.', sw('auto', S.con.auto, 'AutoConnect'))))
     + sec('Limits', 'Per person, per app. Writes are actions that change something.', card(LIMS.map(n => row(n, n.startsWith('All') ? 'Everyone together' : 'One person, one app', sel(`data-sel="lim:${n}"`, ['Unlimited', '10', '60', '600', 'Blocked'], S.con.lim[n] || 'Unlimited', n))).join('') + row('Request expires after', 'How long someone has to approve an action.', sel('data-sel="expiry"', ['15 minutes', '1 hour', '1 day'], S.con.expiry, 'Request expires after'))))
     + sec(`Rules${S.rules.length ? cnt(S.rules.length) : ''}`, 'Allow or block an app for one person or everyone.', (U.open === 'rule' ? card(`<div class="st-inline st-in" style="border-top:0"><div class="st-two">${field('rp', 'Who', sel('id="rp"', ['Everyone', ...S.people.map(p => p.n)], 'Everyone', 'Who'))}${field('ra', 'App', sel('id="ra"', S.apps.filter(a => !a.soon).map(a => a.n), 'Todoist', 'App'))}</div>${field('rm', 'Rule', seg('ruleMode', ['Allow', 'Block'], U.ruleMode || 'Allow'))}${btns(btn('Cancel', 'close'), btn('Add rule', 'ruleAdd', { kind: 'primary' }))}</div>`, 'st-gap') : '')
-      + card(S.rules.length ? S.rules.map(r => row(`${e(r.a)} · ${e(r.p)}`, r.m === 'Allow' ? 'Can use this app even if it’s off for others.' : 'Can’t use this app.', `${tag(r.m, r.m === 'Allow' ? 'ok' : 'bad')}${btn('Delete', 'ruleDel', { kind: 'ghost', attrs: ` data-id="${r.id}" data-danger` })}`, fr(r.id).trim())).join('') : empty('No rules yet', 'Everyone can use every connected app.')), U.open === 'rule' ? '' : btn('New rule', 'open', { attrs: ' data-k="rule"' }));
+      + card(S.rules.length ? S.rules.map(r => row(`${e(r.a)} · ${e(r.p)}`, r.m === 'Allow' ? 'Can use this app even if it’s off for others.' : 'Can’t use this app.', `${tag(r.m, r.m === 'Allow' ? 'ok' : 'bad')}${btn('Delete', 'ruleDel', { attrs: ` data-id="${r.id}" data-danger` })}`, fr(r.id).trim())).join('') : empty('No rules yet', 'Everyone can use every connected app.')), U.open === 'rule' ? '' : btn('New rule', 'open', { attrs: ' data-k="rule"' }));
 
   P.memadmin = () => { const x = U.erase;
     return ph('Memory & data', 'Company-wide memory and people’s data requests.')
@@ -30193,6 +30214,9 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     copyLink: () => { try { navigator.clipboard && navigator.clipboard.writeText('https://mindspace.app/join/' + current).catch(() => {}); } catch (er) { /* no clipboard */ } U.copied = true; re(); setTimeout(() => { U.copied = false; if (D && cur === 'members') re(); }, 2000); say(`Invite link to ${spOf(current).name} copied`); },
     msg: b => { const n = b.dataset.n; D.close(); setTimeout(() => { openWin(n); renderSpace(spOf(current)); focusComposer('w:' + n); }, 200); },
     play: () => { if (typeof chime === 'function') chime(); say('That’s the message sound'); },
+    playVoice: () => { const v = VP(), ar = (typeof voiceLang === 'function' ? voiceLang() : 'en').startsWith('ar');
+      const ok = typeof sayAloud === 'function' && sayAloud(ar ? 'مرحباً، أنا أوتو. هكذا يبدو صوتي.' : 'Hi, I’m Auto. This is how I sound.');
+      say(ok ? `Playing the ${v.name} voice` : 'This browser can’t play voices'); },
     bg: () => { D.close(); setTimeout(() => { const b = $1('#setp [data-lxbg]'); if (b) b.click(); }, 200); },
     pUp: () => $1('#stPfile').click(),
     pRm: () => { U.pd.img = null; re(); },
@@ -30258,11 +30282,13 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     else if (k.startsWith('pai:')) { const p = S.people.find(x => x.id === k.slice(4)); p.ai = on; say(`Auto ${on ? 'on' : 'off'} for ${p.n}`); }
     else if (k.startsWith('tool:')) { const n = k.slice(5); S.toolsOff = S.toolsOff.filter(x => x !== n); if (!on) S.toolsOff.push(n); const g = b.closest('details').dataset.g; $1(`[data-gc="${g}"]`).textContent = `${gOn(g)} of ${TOOLS[g][1].length} on`; say(`${n}: ${on ? 'on' : 'off'} for everyone`); }
     else if (k === 'auto') { S.con.auto = on; say(on ? 'AutoConnect on' : 'AutoConnect off: app calls stop for everyone'); }
+    else if (k === 'vAloud') { setV('aloud', on); return say(on ? 'Auto reads its replies aloud' : 'Auto’s replies show as text only'); }
     else if (k === 'memco') { S.memDef.company = on; say(on ? 'Company memory on' : 'Company memory off'); }
     save(); }
   function onSeg(k, v){ const T = set0();
     if (k === 'theme') { T.theme = v; saveSet(); return say(`Theme: ${v[0].toUpperCase() + v.slice(1)}`); }
     if (k === 'motion') { S.motion = v; T.calm = v === 'Calm'; saveSet(); document.documentElement.style.setProperty('--ms-t-panel', v === 'Fast' ? '180ms' : ''); save(); return say(`Motion: ${v}`); }
+    if (k === 'vRate') { setV('rate', v); return say(`Speaking speed: ${v}`); }
     if (k === 'ruleMode') { U.ruleMode = v; return; }
     if (k === 'appTab') { S.appTab = v; U.appMore = false; save(); return re(); }
     if (k.startsWith('msh:')) { S.spaces[k.slice(4)].share = v === 'Everyone here'; save(); return say(`${k.slice(4)}: facts used for ${v === 'Everyone here' ? 'everyone in the space' : 'only you'}`); }
@@ -30293,6 +30319,8 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
       if (t.dataset && t.dataset.track === 'limits') return t.dispatchEvent(new Event('input', { bubbles: true }));
       const s = t.dataset && t.dataset.sel; if (!s) return; const T = set0();
       if (s === 'lang') { T.lang = t.value; saveSet(); if (typeof mobDir === 'function') mobDir(); say(t.value === 'ar' ? 'Language: العربية' : 'Language: English'); }
+      else if (s === 'vName') { setV('name', t.value); say(`Auto’s voice: ${t.value}`); }
+      else if (s === 'vLang') { setV('lang', t.value); say(`Voice language: ${t.textContent.trim()}`); }
       else if (s === 'tz') { S.tz = t.value; say(`Time zone: ${t.value}`); }
       else if (s === 'month') { S.month = t.value; re(); }
       else if (s === 'pSp') { U.pSp = t.value; U.pd = null; return re(); }
