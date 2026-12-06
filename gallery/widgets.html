@@ -1596,6 +1596,9 @@ button.ms-rec:active{--ms-surface:color-mix(in srgb,var(--ms-text) 3%,var(--ms-p
 .ms-toast{position:fixed;z-index:95;left:50%;top:16px;transform:translate(-50%,-8px);opacity:0;padding:var(--ms-s-5) var(--ms-s-7);border-radius:var(--ms-r-md);background:var(--ms-raise);
   border:1px solid var(--ms-line);box-shadow:var(--ms-sh-pop);font-size:var(--ms-fs-control);transition:opacity var(--ms-t),transform var(--ms-t) var(--ms-e)}
 .ms-toast.on{opacity:1;transform:translate(-50%,0)}
+.ms-toast:has(.ms-toast-act){display:flex;align-items:center;gap:var(--ms-s-6);padding-block:var(--ms-s-3);padding-inline-end:var(--ms-s-3)}
+.ms-toast-act{height:var(--ms-h-compact);padding:0 var(--ms-s-5);border:0;border-radius:var(--ms-r-sm);background:transparent;color:var(--ms-accent-ink);font:inherit;font-weight:var(--ms-fw-semibold);cursor:pointer;transition:background-color var(--ms-t-fast)}
+.ms-toast-act:hover{background:var(--ms-hover)}
 
 /* ---------- viewer (UI.preview) ----------
    Photos and PDFs full screen, over the scrim: a bar with the name, "2 of 5" and the size, then zoom (out, the % that fits again, in), Download, Print and ×.
@@ -2598,6 +2601,57 @@ body.calm .ms-tab-spin{animation:none}
 .ms-wshelf-it.on .ms-wshelf-tg{background:var(--ms-raise);color:var(--ms-bad-text);box-shadow:0 0 0 1px var(--ms-line-strong),var(--ms-sh-1)}
 @media (prefers-reduced-motion:reduce){.ms-wshelf-tg{transition:none}}
 
+/* ---------- widget library (MSW.library): the edit-layout side panel ----------
+   A desk: a floating panel at the right, under the header, the height of the window. A phone: a bottom sheet. Opens with a 16px slide and a fade (260ms), closes in 180ms. */
+.ms-wlib{position:fixed;z-index:80;top:72px;right:16px;bottom:16px;width:280px;display:flex;flex-direction:column;border-radius:var(--ms-r-lg);background:var(--ms-pop);color:var(--ms-text);
+  box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-pop-line),var(--ms-sh-pop);overflow:hidden}
+.ms-wlib>*{flex:none}
+.ms-wlib>.ms-wlib-list{flex:1;min-height:0}
+.ms-wlib>header{display:flex;align-items:center;gap:var(--ms-s-4);padding:var(--ms-s-5) var(--ms-s-4) var(--ms-s-3) var(--ms-s-7)}
+.ms-wlib>header b{flex:1;font-size:var(--ms-fs-body);font-weight:var(--ms-fw-semibold)}
+.ms-wlib>.ms-search{width:auto;margin:0 var(--ms-s-6)}
+.ms-wlib .hint{margin:var(--ms-s-4) var(--ms-s-7) var(--ms-s-2);font-size:var(--ms-fs-label);color:var(--ms-dim)}
+.ms-wlib-list{flex:1;overflow-y:auto;padding:0 var(--ms-s-6) var(--ms-s-7)}
+.ms-wlib-list section+section{margin-top:var(--ms-s-3)}
+.ms-wlib-list h4{position:sticky;top:0;z-index:3;margin:0 calc(-1 * var(--ms-s-6));padding:var(--ms-s-5) var(--ms-s-7) var(--ms-s-3);background:var(--ms-pop);font-size:var(--ms-fs-label);font-weight:var(--ms-fw-medium);color:var(--ms-dim)}
+.ms-wlib-grid{display:flex;flex-wrap:wrap;gap:var(--ms-s-6);padding:var(--ms-s-5) var(--ms-s-2) var(--ms-s-2)}   /* room above the first row for the + that floats over each corner */
+/* a still preview of the real widget at --k of its grid size (one cell 160 × 132, medium two cells), with the shelf's + at the corner */
+.ms-wlib{--k:.71}
+.ms-wlib-it{position:relative;flex:none;border-radius:var(--ms-r-lg);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}
+.ms-wlib-it .pv{display:block;width:calc(160px * var(--k));height:calc(132px * var(--k));overflow:visible} /* lint-allow: one grid cell, scaled */
+.ms-wlib-it[data-size=m] .pv{width:calc(332px * var(--k))} /* lint-allow: two grid cells and the gap, scaled */
+.ms-wlib-it .pv>.ms-w{width:160px;height:132px;transform:scale(var(--k));transform-origin:0 0;pointer-events:none;transition:box-shadow var(--ms-t-fast)} /* lint-allow: one grid cell */
+.ms-wlib-it[data-size=m] .pv>.ms-w{width:332px} /* lint-allow: two grid cells and the gap */
+.ms-wlib-it:hover .pv>.ms-w,.ms-wlib-it:focus-visible .pv>.ms-w{box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 2px var(--ms-accent-ink)}
+.ms-wlib-it>.ms-wshelf-tg{position:absolute;top:calc(-1 * var(--ms-s-3));inset-inline-end:calc(-1 * var(--ms-s-3));z-index:2;width:24px;height:24px;display:grid;place-items:center;border-radius:var(--ms-r-round);background:var(--ms-panel);color:var(--ms-text);box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line-strong),var(--ms-sh-1);transition:transform var(--ms-t-fast),background-color var(--ms-t-fast)}
+.ms-wlib-it>.ms-wshelf-tg .i{width:14px;height:14px} /* lint-allow: icon in the toggle */
+.ms-wlib-it:hover>.ms-wshelf-tg{transform:scale(1.08);background:var(--ms-hover)}
+.ms-wlib-none{margin:var(--ms-s-8) 0;text-align:center;font-size:var(--ms-fs-control);color:var(--ms-dim)}
+.ms-wlib-ghost{--k:.71;position:fixed;z-index:200;left:0;top:0;pointer-events:none;color:var(--ms-text);cursor:grabbing}
+.ms-wlib-ghost .pv>.ms-w{box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line-strong),var(--ms-sh-float)}
+.ms-wlib-ghost>.ms-wshelf-tg{display:none}
+body.ms-wlib-dragging,body.ms-wlib-dragging *{cursor:grabbing!important}
+/* a docked panel: the dock gives up the panel's width so the grid reflows beside it (the grid's own resize animates its cards) */
+.ms-wlib-dock{padding-inline-end:296px!important;transition:padding var(--ms-t) var(--ms-e)}   /* beats the host's own padding: the panel's width and its two 8px gaps */
+@media (prefers-reduced-motion: reduce){.ms-wlib-dock{transition:none}}
+/* the place a dragged-in widget will land: its size, dashed, in the accent */
+.ms-wgrid .ms-w.ms-wslot,.ms-wgrid.is-editing .ms-w.ms-wslot{border-radius:var(--ms-r-lg);background:color-mix(in srgb,var(--ms-accent) 8%,transparent);box-shadow:none;outline:1.5px dashed color-mix(in srgb,var(--ms-accent-ink) 55%,transparent);outline-offset:-1.5px;cursor:grabbing}
+/* a phone: a bottom sheet with a grabber, up to 72% of the screen */
+.ms-wlib.sheet{top:auto;left:0;right:0;bottom:0;width:auto;max-height:72vh;border-radius:var(--ms-r-xl) var(--ms-r-xl) 0 0;padding-bottom:env(safe-area-inset-bottom)}
+.ms-wlib.sheet::before{content:"";align-self:center;width:36px;height:5px;margin-top:var(--ms-s-3);border-radius:var(--ms-r-round);background:var(--ms-line-strong)}
+.ms-wlib.sheet{--k:1}
+.ms-wlib.sheet .ms-wlib-it{cursor:pointer}
+/* in the sheet the previews fill the width: a medium widget takes the row, small ones share it two by two… */
+.ms-wlib.sheet .ms-wlib-grid{padding-inline:0}
+.ms-wlib.sheet .ms-wlib-it{flex:1 1 100%;min-width:0}
+.ms-wlib.sheet .ms-wlib-it[data-size=s]{flex:0 0 calc((100% - var(--ms-s-6)) / 2)}
+.ms-wlib.sheet .ms-wlib-it .pv,.ms-wlib.sheet .ms-wlib-it[data-size=m] .pv{width:100%}
+.ms-wlib.sheet .ms-wlib-it .pv>.ms-w,.ms-wlib.sheet .ms-wlib-it[data-size=m] .pv>.ms-w{width:100%;height:100%;transform:none}
+/* …and keep the shape they have on a phone's Home: small is a square (2×2 cells), medium the full width and two cells tall */
+.ms-wlib.sheet .ms-wlib-it .pv{height:auto;aspect-ratio:1}
+.ms-wlib.sheet .ms-wlib-it[data-size=m] .pv{aspect-ratio:358 / 172} /* lint-allow: a phone's 4-column row by 2 rows */
+@media (prefers-reduced-motion: reduce){.ms-wlib-it .pv>.ms-w,.ms-wlib-it>.ms-wshelf-tg{transition:none}}
+
 /* App bar: required at the top of every app. Sections as text buttons on the left; on the right, always in this order,
    the colour picker (a 32px icon button with a 16px dot) and the Dark · Light · System switch. Behaviour: app-bar.js. */
 .ms-appbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:var(--ms-s-2);height:var(--ms-h-button);padding:0 var(--ms-s-6) 0 var(--ms-s-8);border-bottom:1px solid var(--ms-line);
@@ -3275,13 +3329,16 @@ const UI = (() => {
 
   /* ---------- toast and tooltips: the page's own when it has them ---------- */
   let toastNow = null, toastT = 0;
-  function toast(msg, scope) {
-    if (!scope && typeof window.toast === 'function' && window.toast !== toast) return window.toast(msg);
-    if (toastNow) { const o = toastNow; o.classList.remove('on'); setTimeout(() => o.remove(), 240); }
-    const t = el('div', 'ms-toast', e(msg)); t.setAttribute('role', 'status');
+  /* o = { action: 'Undo', onAction() }: a toast with one action button, which then stays 5s */
+  function toast(msg, scope, o = {}) {
+    if (!scope && typeof window.toast === 'function' && window.toast !== toast) return window.toast(msg, o);   /* the page's own toast, which shows the action too */
+    if (toastNow) { const old = toastNow; old.classList.remove('on'); setTimeout(() => old.remove(), 240); }
+    const t = el('div', 'ms-toast', `<span>${e(msg)}</span>` + (o.action ? `<button type="button" class="ms-toast-act">${e(o.action)}</button>` : '')); t.setAttribute('role', 'status');
+    const out = () => { t.classList.remove('on'); setTimeout(() => t.remove(), 240); if (toastNow === t) toastNow = null; };
+    if (o.action) t.querySelector('button').addEventListener('click', () => { clearTimeout(toastT); out(); if (o.onAction) o.onAction(); });
     (scope || body()).appendChild(t); t.offsetWidth; t.classList.add('on');
     toastNow = t; clearTimeout(toastT);
-    toastT = setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 240); if (toastNow === t) toastNow = null; }, 2400);
+    toastT = setTimeout(out, o.action ? 5000 : 2400);
   }
   let tipT = 0, tipEl = null, tipFor = null, tipsOn = false;
   function showTip(t, text) {
@@ -5336,7 +5393,7 @@ function grid(root, opt = {}) {
   const find = id => g.list.find(w => w.id === id);
   const changed = () => { if (opt.onChange) opt.onChange(api.layout()); };
   function measure() {
-    const w = root.clientWidth; if (!w) return;
+    const w = root.clientWidth; if (!w) { if (g.editing && !root.getClientRects().length) api.edit(false); return; }   /* a grid that is no longer shown (you left the page) leaves edit mode, and its library closes */
     const phone = opt.layout ? opt.layout === 'phone' : w < 560, cols = phone ? 2 : Math.max(1, Math.floor((w + GAP) / (MIN + GAP)));
     root.dataset.layout = phone ? 'phone' : 'desk';
     if (phone) root.style.setProperty('--wrow', Math.floor((w - 3 * GAP) / 4) + 'px');   /* a phone is four quarter columns: a widget cell is 2 × 2 of them, an app tile one */ else root.style.removeProperty('--wrow');
@@ -5428,9 +5485,12 @@ function grid(root, opt = {}) {
       if (o.animate !== false) anim(w.el, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: E });
       boot(w); changed(); return w;
     },
-    remove(id) {
-      const w = find(id); if (!w || w.out) return; w.out = true;
+    /* o.undo === false: no "Removed · Undo" toast (the host removes it for its own reason) */
+    remove(id, o = {}) {
+      const w = find(id); if (!w || w.out) return; w.out = true; const at = g.list.indexOf(w);
+      const back = { id: w.id, type: w.type, preset: w.preset, size: w.size, load: w.load, title: w.data.title, icon: w.data.icon, data: w.data };
       after(anim(w.el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }], { duration: 180, easing: EI, fill: 'forwards' }), () => { g.list = g.list.filter(x => x !== w); flip(g.list.map(x => x.el), () => w.el.remove()); changed(); });
+      if (o.undo !== false && opt.undo !== false) MS.toast(`${w.dd().title} removed`, null, { action: 'Undo', onAction: () => { if (root.isConnected) api.add(back, { index: Math.min(at, g.list.length) }); } });
     },
     move(id, to) {
       const w = find(id); if (!w) return; to = Math.max(0, Math.min(to, g.list.length - 1)); const from = g.list.indexOf(w); if (from === to) return;
@@ -5451,6 +5511,7 @@ function grid(root, opt = {}) {
     clear() { closePop(); g.list.forEach(w => w.el.remove()); g.list = []; return api; },
     destroy() { api.clear(); ro.disconnect(); removeEventListener('pointermove', onMove, true); removeEventListener('pointerup', endDrag, true); removeEventListener('pointercancel', endDrag, true); removeEventListener('blur', onBlur); root.classList.remove('ms-wgrid', 'is-editing'); },
     get(id) { return find(id); },
+    root,
     widgets() { return g.list.slice(); },
     layout() { return g.list.map(w => ({ id: w.id, type: w.type, size: w.size, preset: w.preset })); },
     get editing() { return g.editing; }, get phone() { return g.phone; }
@@ -5851,8 +5912,78 @@ function shelf(root, g, opt = {}) {
   return { el: box, sync, close() { if (MS.calm()) return box.remove(); after(anim(box, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 180, easing: EI, fill: 'forwards' }), () => box.remove()); } };
 }
 
+/* the widget library: the edit-layout side panel. Every preset the person can add, by area, with a search. On a desk, drag one onto the grid
+   (a dashed slot shows where it lands and the others make room) or click it to add it at the end; on a phone it is a bottom sheet and a tap adds.
+   opt = { cats, allow(preset), title, phone (bottom sheet), dock (an element: the panel sits at its right edge and it makes room, so nothing hides under the panel), onClose() }.
+   Returns { el, close(), open: true }. */
+function library(g, opt = {}) {
+  const ps = Object.values(PRESETS).filter(p => (!opt.cats || opt.cats.includes(p.category)) && (!opt.allow || opt.allow(p)));
+  const cats = (opt.cats || MSW.cats || [...new Set(ps.map(p => p.category))]).filter(c => ps.some(p => p.category === c));
+  const phone = opt.phone != null ? opt.phone : g.phone, calm = MS.calm();
+  const box = el('aside', 'ms-wlib' + (phone ? ' sheet' : '')); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', opt.title || 'Add widgets');
+  /* each widget is drawn as itself (a still preview at medium, or small when that's all it has), scaled down, with the shelf's + at its corner: the same look as the landing's shelf */
+  const pvSize = p => { const def = TYPES[p.type], d = typeof p.data === 'function' ? p.data() : (p.data || {}), ss = sizesOf(def, d); return ss.includes('m') ? 'm' : ss.includes('s') ? 's' : ss[0]; };
+  const row = p => { const def = TYPES[p.type], z = pvSize(p), d = Object.assign({ title: p.title, icon: p.icon }, typeof p.data === 'function' ? p.data() : (p.data || {}));
+    return `<div class="ms-wlib-it" role="button" tabindex="0" data-p="${esc(p.id)}" data-size="${z}" aria-label="Add ${esc(p.title)}" data-q="${esc((p.title + ' ' + p.category + ' ' + (def ? def.name : '')).toLowerCase())}"><span class="pv"><article class="ms-w" data-type="${esc(p.type)}" data-size="${z}" data-fit="${z}" aria-hidden="true">${def ? def.render(d, { size: z, fit: z, phone: false }) : ''}</article></span><span class="ms-wshelf-tg" aria-hidden="true">${I('plus')}</span></div>`; };
+  box.innerHTML = `<header><b>${esc(opt.title || 'Add widgets')}</b><button type="button" class="ms-ib sm" data-lib="close" aria-label="Close" data-tip="Close">${I('close')}</button></header>
+    <label class="ms-search sm">${I('search')}<input type="text" placeholder="Search widgets" aria-label="Search widgets" autocomplete="off"></label>
+    <p class="hint">${phone ? 'Tap a widget to add it.' : 'Drag a widget onto the canvas, or click + to add it at the end.'}</p>
+    <div class="ms-wlib-list">${cats.map(c => `<section data-cat="${esc(c)}"><h4>${esc(c)}</h4><div class="ms-wlib-grid">${ps.filter(p => p.category === c).map(row).join('')}</div></section>`).join('')}<p class="ms-wlib-none" hidden>No widgets match.</p></div>`;
+  document.body.appendChild(box);
+  /* docked: the panel lines up with the dock's scrolling area and the dock gives up its width (padding), so the grid reflows beside it */
+  const dock = !phone && opt.dock, scroller = n => { for (let x = n; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowY; if (o === 'auto' || o === 'scroll') return x; } return n; };
+  const fit = () => { if (!dock || !dock.isConnected) return; const r = scroller(dock).getBoundingClientRect(), m = 8; box.style.top = Math.max(m, r.top + m) + 'px'; box.style.bottom = Math.max(m, innerHeight - r.bottom + m) + 'px'; box.style.right = Math.max(m, innerWidth - r.right + m) + 'px'; };
+  if (dock) { dock.classList.add('ms-wlib-dock'); fit(); addEventListener('resize', fit); }
+  const from = phone ? 'translateY(24px)' : 'translateX(16px)';
+  if (!calm) anim(box, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 260, easing: E });
+  const q = box.querySelector('input');
+  q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); let any = false;
+    box.querySelectorAll('section').forEach(sc => { let n = 0; sc.querySelectorAll('.ms-wlib-it').forEach(it => { const on = !v || it.dataset.q.includes(v); it.hidden = !on; if (on) n++; }); sc.hidden = !n; if (n) any = true; });
+    box.querySelector('.ms-wlib-none').hidden = any; });
+  const addAt = (id, index) => { const w = g.add({ preset: id }, index != null ? { index } : {}); setTimeout(() => w.el.scrollIntoView({ block: 'nearest', behavior: MS.calm() ? 'auto' : 'smooth' }), 60); MS.toast(`${PRESETS[id].title} added`); return w; };
+  let closed = false;
+  const api = { el: box, open: true, close() {
+    if (closed) return; closed = true; api.open = false; const i = layers.indexOf(api.close); if (i >= 0) layers.splice(i, 1);
+    if (dock) { dock.classList.remove('ms-wlib-dock'); removeEventListener('resize', fit); }
+    if (MS.calm()) box.remove(); else after(anim(box, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: from }], { duration: 180, easing: EI, fill: 'forwards' }), () => box.remove());
+    if (opt.onClose) opt.onClose(); } };
+  layers.push(api.close);
+  box.addEventListener('keydown', ev => { const it = ev.target.closest && ev.target.closest('.ms-wlib-it'); if (it && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); addAt(it.dataset.p); } });
+  box.addEventListener('click', ev => { if (ev.target.closest('[data-lib=close]')) return api.close(); const it = ev.target.closest('.ms-wlib-it'); if (!it || it.dataset.dragged) { if (it) delete it.dataset.dragged; return; } addAt(it.dataset.p); });
+
+  /* drag from the panel onto the grid: a ghost follows the pointer, a dashed slot holds the place it would land */
+  if (!phone) {
+    let d = null;
+    box.addEventListener('pointerdown', ev => { const it = ev.target.closest('.ms-wlib-it'); if (!it || ev.button !== 0) return; d = { it, x0: ev.clientX, y0: ev.clientY, id: ev.pointerId, on: false }; });
+    const slotAt = (x, y) => { const root = g.root; for (const n of document.elementsFromPoint(x, y)) { if (n === d.ghost) continue; const c = n.closest && n.closest('.ms-w'); if (c && c.parentElement === root && c.classList.contains('ms-wslot')) return 'stay'; if (c && c.parentElement === root) {
+        /* past the middle of a widget means after it: across for one in a row with others, down for one that fills the row. So the slot stays put while the cards settle around it */
+        const r = c.getBoundingClientRect(), wide = r.width > root.clientWidth * .7, past = wide ? y > r.top + r.height / 2 : x > r.left + r.width / 2;
+        if (!past) return { before: c }; let nx = c.nextElementSibling; if (nx === d.slot) nx = nx.nextElementSibling; return nx ? { before: nx } : { end: true }; } if (n === root) return { end: true }; if (n.closest && n.closest('.ms-wlib')) return null; } return null; };
+    const placeSlot = t => { const root = g.root, others = [...root.children].filter(n => n !== d.slot);
+      if (!t) { if (d.slot.parentElement) flip(others, () => d.slot.remove(), 220); return; }
+      if (t.before && (t.before === d.slot.nextElementSibling)) return; if (t.end && d.slot.parentElement === root && !d.slot.nextElementSibling) return;
+      flip(others, () => { if (t.before) root.insertBefore(d.slot, t.before); else root.appendChild(d.slot); }, 220); };
+    const move = ev => { if (!d || ev.pointerId !== d.id) return;
+      if (!d.on) { if (Math.hypot(ev.clientX - d.x0, ev.clientY - d.y0) < 6) return; d.on = true; d.it.dataset.dragged = '1';
+        const r = d.it.getBoundingClientRect(); d.gx = d.x0 - r.left; d.gy = d.y0 - r.top;
+        d.ghost = d.it.cloneNode(true); d.ghost.classList.add('ms-wlib-ghost'); d.ghost.style.width = r.width + 'px'; document.body.appendChild(d.ghost);
+        const p = PRESETS[d.it.dataset.p]; d.slot = el('div', 'ms-w ms-wslot'); d.slot.dataset.size = d.slot.dataset.fit = p.size === 'xl' && (g.phone) ? 'l' : (p.size || 'm'); d.slot.setAttribute('aria-hidden', 'true');
+        if (!g.editing) g.edit(true); document.body.classList.add('ms-wlib-dragging'); }
+      d.ghost.style.transform = `translate(${ev.clientX - d.gx}px,${ev.clientY - d.gy}px) rotate(-1.5deg)`;
+      const now = performance.now(); if (now - (d.last || 0) < 120) return; d.last = now; const t = slotAt(ev.clientX, ev.clientY); if (t !== 'stay') placeSlot(t); };
+    const end = ev => { if (!d || (ev && ev.pointerId !== d.id)) return; const x = d; d = null; if (!x.on) return; document.body.classList.remove('ms-wlib-dragging');
+      const root = g.root, inGrid = x.slot.parentElement === root;
+      if (inGrid) { const index = [...root.children].filter(n => n.classList.contains('ms-w') && !n.classList.contains('ms-wslot')).indexOf(x.slot.nextElementSibling); x.slot.remove(); x.ghost.remove(); addAt(x.it.dataset.p, index < 0 ? null : index); }
+      else { const r = x.it.getBoundingClientRect(); after(anim(x.ghost, [{ transform: x.ghost.style.transform, opacity: 1 }, { transform: `translate(${r.left}px,${r.top}px)`, opacity: 0 }], { duration: MS.calm() ? 1 : 240, easing: E, fill: 'forwards' }), () => x.ghost.remove()); } };
+    addEventListener('pointermove', move, true); addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true);
+    const close0 = api.close; api.close = () => { removeEventListener('pointermove', move, true); removeEventListener('pointerup', end, true); removeEventListener('pointercancel', end, true); close0(); };
+    layers.splice(layers.indexOf(close0), 1, api.close);
+  }
+  return api;
+}
+
 /* head(data, ctx, right) and body(html, cls) draw a type's header and body, for types a module defines with MSW.define */
-window.MSW = { define, preset, grid, gallery, shelf, head, body, types: TYPES, presets: PRESETS, sizes: SIZES, span: SPAN, sizesOf, tone, esc };
+window.MSW = { define, preset, grid, gallery, library, shelf, head, body, types: TYPES, presets: PRESETS, sizes: SIZES, span: SPAN, sizesOf, tone, esc };
 })();
 
 /* Sample widget presets: the catalogue the "Add widget" gallery lists, by area (Finance, Sales, People, Operations, Work, Support,

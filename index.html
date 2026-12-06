@@ -1629,6 +1629,9 @@ button.ms-rec:active{--ms-surface:color-mix(in srgb,var(--ms-text) 3%,var(--ms-p
 .ms-toast{position:fixed;z-index:95;left:50%;top:16px;transform:translate(-50%,-8px);opacity:0;padding:var(--ms-s-5) var(--ms-s-7);border-radius:var(--ms-r-md);background:var(--ms-raise);
   border:1px solid var(--ms-line);box-shadow:var(--ms-sh-pop);font-size:var(--ms-fs-control);transition:opacity var(--ms-t),transform var(--ms-t) var(--ms-e)}
 .ms-toast.on{opacity:1;transform:translate(-50%,0)}
+.ms-toast:has(.ms-toast-act){display:flex;align-items:center;gap:var(--ms-s-6);padding-block:var(--ms-s-3);padding-inline-end:var(--ms-s-3)}
+.ms-toast-act{height:var(--ms-h-compact);padding:0 var(--ms-s-5);border:0;border-radius:var(--ms-r-sm);background:transparent;color:var(--ms-accent-ink);font:inherit;font-weight:var(--ms-fw-semibold);cursor:pointer;transition:background-color var(--ms-t-fast)}
+.ms-toast-act:hover{background:var(--ms-hover)}
 
 /* ---------- viewer (UI.preview) ----------
    Photos and PDFs full screen, over the scrim: a bar with the name, "2 of 5" and the size, then zoom (out, the % that fits again, in), Download, Print and ×.
@@ -2304,6 +2307,57 @@ button.ms-rec:active{--ms-surface:color-mix(in srgb,var(--ms-text) 3%,var(--ms-p
 .ms-wshelf-tg:focus-visible{outline:2px solid var(--ms-accent-ink);outline-offset:2px}
 .ms-wshelf-it.on .ms-wshelf-tg{background:var(--ms-raise);color:var(--ms-bad-text);box-shadow:0 0 0 1px var(--ms-line-strong),var(--ms-sh-1)}
 @media (prefers-reduced-motion:reduce){.ms-wshelf-tg{transition:none}}
+
+/* ---------- widget library (MSW.library): the edit-layout side panel ----------
+   A desk: a floating panel at the right, under the header, the height of the window. A phone: a bottom sheet. Opens with a 16px slide and a fade (260ms), closes in 180ms. */
+.ms-wlib{position:fixed;z-index:80;top:72px;right:16px;bottom:16px;width:280px;display:flex;flex-direction:column;border-radius:var(--ms-r-lg);background:var(--ms-pop);color:var(--ms-text);
+  box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-pop-line),var(--ms-sh-pop);overflow:hidden}
+.ms-wlib>*{flex:none}
+.ms-wlib>.ms-wlib-list{flex:1;min-height:0}
+.ms-wlib>header{display:flex;align-items:center;gap:var(--ms-s-4);padding:var(--ms-s-5) var(--ms-s-4) var(--ms-s-3) var(--ms-s-7)}
+.ms-wlib>header b{flex:1;font-size:var(--ms-fs-body);font-weight:var(--ms-fw-semibold)}
+.ms-wlib>.ms-search{width:auto;margin:0 var(--ms-s-6)}
+.ms-wlib .hint{margin:var(--ms-s-4) var(--ms-s-7) var(--ms-s-2);font-size:var(--ms-fs-label);color:var(--ms-dim)}
+.ms-wlib-list{flex:1;overflow-y:auto;padding:0 var(--ms-s-6) var(--ms-s-7)}
+.ms-wlib-list section+section{margin-top:var(--ms-s-3)}
+.ms-wlib-list h4{position:sticky;top:0;z-index:3;margin:0 calc(-1 * var(--ms-s-6));padding:var(--ms-s-5) var(--ms-s-7) var(--ms-s-3);background:var(--ms-pop);font-size:var(--ms-fs-label);font-weight:var(--ms-fw-medium);color:var(--ms-dim)}
+.ms-wlib-grid{display:flex;flex-wrap:wrap;gap:var(--ms-s-6);padding:var(--ms-s-5) var(--ms-s-2) var(--ms-s-2)}   /* room above the first row for the + that floats over each corner */
+/* a still preview of the real widget at --k of its grid size (one cell 160 × 132, medium two cells), with the shelf's + at the corner */
+.ms-wlib{--k:.71}
+.ms-wlib-it{position:relative;flex:none;border-radius:var(--ms-r-lg);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}
+.ms-wlib-it .pv{display:block;width:calc(160px * var(--k));height:calc(132px * var(--k));overflow:visible} /* lint-allow: one grid cell, scaled */
+.ms-wlib-it[data-size=m] .pv{width:calc(332px * var(--k))} /* lint-allow: two grid cells and the gap, scaled */
+.ms-wlib-it .pv>.ms-w{width:160px;height:132px;transform:scale(var(--k));transform-origin:0 0;pointer-events:none;transition:box-shadow var(--ms-t-fast)} /* lint-allow: one grid cell */
+.ms-wlib-it[data-size=m] .pv>.ms-w{width:332px} /* lint-allow: two grid cells and the gap */
+.ms-wlib-it:hover .pv>.ms-w,.ms-wlib-it:focus-visible .pv>.ms-w{box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 2px var(--ms-accent-ink)}
+.ms-wlib-it>.ms-wshelf-tg{position:absolute;top:calc(-1 * var(--ms-s-3));inset-inline-end:calc(-1 * var(--ms-s-3));z-index:2;width:24px;height:24px;display:grid;place-items:center;border-radius:var(--ms-r-round);background:var(--ms-panel);color:var(--ms-text);box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line-strong),var(--ms-sh-1);transition:transform var(--ms-t-fast),background-color var(--ms-t-fast)}
+.ms-wlib-it>.ms-wshelf-tg .i{width:14px;height:14px} /* lint-allow: icon in the toggle */
+.ms-wlib-it:hover>.ms-wshelf-tg{transform:scale(1.08);background:var(--ms-hover)}
+.ms-wlib-none{margin:var(--ms-s-8) 0;text-align:center;font-size:var(--ms-fs-control);color:var(--ms-dim)}
+.ms-wlib-ghost{--k:.71;position:fixed;z-index:200;left:0;top:0;pointer-events:none;color:var(--ms-text);cursor:grabbing}
+.ms-wlib-ghost .pv>.ms-w{box-shadow:inset 0 1px 0 var(--ms-edge),0 0 0 1px var(--ms-line-strong),var(--ms-sh-float)}
+.ms-wlib-ghost>.ms-wshelf-tg{display:none}
+body.ms-wlib-dragging,body.ms-wlib-dragging *{cursor:grabbing!important}
+/* a docked panel: the dock gives up the panel's width so the grid reflows beside it (the grid's own resize animates its cards) */
+.ms-wlib-dock{padding-inline-end:296px!important;transition:padding var(--ms-t) var(--ms-e)}   /* beats the host's own padding: the panel's width and its two 8px gaps */
+@media (prefers-reduced-motion: reduce){.ms-wlib-dock{transition:none}}
+/* the place a dragged-in widget will land: its size, dashed, in the accent */
+.ms-wgrid .ms-w.ms-wslot,.ms-wgrid.is-editing .ms-w.ms-wslot{border-radius:var(--ms-r-lg);background:color-mix(in srgb,var(--ms-accent) 8%,transparent);box-shadow:none;outline:1.5px dashed color-mix(in srgb,var(--ms-accent-ink) 55%,transparent);outline-offset:-1.5px;cursor:grabbing}
+/* a phone: a bottom sheet with a grabber, up to 72% of the screen */
+.ms-wlib.sheet{top:auto;left:0;right:0;bottom:0;width:auto;max-height:72vh;border-radius:var(--ms-r-xl) var(--ms-r-xl) 0 0;padding-bottom:env(safe-area-inset-bottom)}
+.ms-wlib.sheet::before{content:"";align-self:center;width:36px;height:5px;margin-top:var(--ms-s-3);border-radius:var(--ms-r-round);background:var(--ms-line-strong)}
+.ms-wlib.sheet{--k:1}
+.ms-wlib.sheet .ms-wlib-it{cursor:pointer}
+/* in the sheet the previews fill the width: a medium widget takes the row, small ones share it two by two… */
+.ms-wlib.sheet .ms-wlib-grid{padding-inline:0}
+.ms-wlib.sheet .ms-wlib-it{flex:1 1 100%;min-width:0}
+.ms-wlib.sheet .ms-wlib-it[data-size=s]{flex:0 0 calc((100% - var(--ms-s-6)) / 2)}
+.ms-wlib.sheet .ms-wlib-it .pv,.ms-wlib.sheet .ms-wlib-it[data-size=m] .pv{width:100%}
+.ms-wlib.sheet .ms-wlib-it .pv>.ms-w,.ms-wlib.sheet .ms-wlib-it[data-size=m] .pv>.ms-w{width:100%;height:100%;transform:none}
+/* …and keep the shape they have on a phone's Home: small is a square (2×2 cells), medium the full width and two cells tall */
+.ms-wlib.sheet .ms-wlib-it .pv{height:auto;aspect-ratio:1}
+.ms-wlib.sheet .ms-wlib-it[data-size=m] .pv{aspect-ratio:358 / 172} /* lint-allow: a phone's 4-column row by 2 rows */
+@media (prefers-reduced-motion: reduce){.ms-wlib-it .pv>.ms-w,.ms-wlib-it>.ms-wshelf-tg{transition:none}}
 /* Record pages and their tools: the record bar, form sections, value rows, the record side panel, the filter builder and the column picker.
    Record bar (.ms-rbar): the breadcrumb (.ms-crumbs: the parent page as a button, a › arrow, then the record's title), its status tag, then previous and next and the
      actions at the right end. A long title is cut with an ellipsis.
@@ -3061,7 +3115,7 @@ body:not(.list) .sky{cursor:grab}body.panning .sky{cursor:grabbing}body.panning 
 /* sidebar */
 .x-side{width:240px;flex:none;display:flex;flex-direction:column;min-height:0;background:var(--ms-panel);border-inline-end:1px solid var(--ms-line);position:relative}
 .x-sh{flex:none;height:76px;display:flex;align-items:flex-start;gap:6px;padding:20px 12px 0 12px}
-.x-logo{position:relative;width:32px;height:32px;flex:none;border-radius:var(--ms-r);color:var(--x-accent)}
+.x-logo{position:relative;width:32px;height:32px;flex:none;border-radius:var(--ms-r);color:var(--ms-text)}   /* the brand mark keeps the brand colour, not the space accent */
 .x-logo span{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .22s,transform .28s var(--ease)}
 .x-logo .hm{opacity:0;transform:scale(.6) rotate(-12deg)}
 .x-logo:hover .lg,.x-logo:focus-visible .lg{opacity:0;transform:scale(.6) rotate(12deg)}
@@ -3503,6 +3557,27 @@ body.theme-light .x-cgrps.org .x-proj .x-row:hover{background:var(--ms-raise)}
 .x-invh em{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:var(--ms-r-pill);display:grid;place-items:center;font-size:var(--ms-fs-eyebrow);font-weight:var(--ms-fw-semibold);color:var(--x-on);background:var(--x-accent)}
 .x-invs .x-proj{margin:0 4px;border-radius:var(--ms-r-sm)}.x-invs .x-proj .x-row{padding-inline:8px 8px;border-radius:var(--ms-r-sm)}.x-invs .x-proj .x-row:hover{background:color-mix(in srgb,var(--x-accent) 8%,transparent)}.x-invh{padding:0 10px 0 12px}.x-invs .x-proj.on{background:color-mix(in srgb,var(--x-accent) 12%,transparent)}.x-invs .x-proj.on::before{display:none}
 
+/* a group's contexts sit inside it: indented under the title, with a thin guide line from the chevron down */
+.x-cgrps:not(.org) .x-gh{margin-bottom:var(--ms-s-1)}
+.x-cgrps:not(.org) .x-gbody{position:relative}
+.x-cgrps:not(.org) .x-gbody::before{content:"";position:absolute;inset-block:0 var(--ms-s-2);inset-inline-start:21px;width:1px;background:var(--ms-line);pointer-events:none} /* lint-allow: lines up with the chevron's centre */
+.x-cgrps:not(.org) .x-gbody .x-row{padding-inline-start:34px} /* lint-allow: past the guide line */
+/* the Contexts header: search and + as icons; search opens a field in the same row (no shift: the row keeps its height) */
+.x-sec.q{height:32px;margin:9px 8px 5px} /* lint-allow: same total height as the title row */
+.x-secq{flex:1;min-width:0;margin:0;padding-inline-end:var(--ms-s-2);animation:xqIn var(--ms-t) var(--ms-e-soft) both}
+.x-secq input{min-width:0}
+.x-sec .x-qx{flex:none;color:var(--ms-dim)}.x-sec .x-qx:hover{color:var(--ms-text)}
+.x-sec.back>*{animation:xqBack var(--ms-t) var(--ms-e-soft) both}
+@keyframes xqIn{from{opacity:0;clip-path:inset(0 0 0 72% round var(--ms-r))}to{opacity:1;clip-path:inset(0 round var(--ms-r))}}
+@keyframes xqBack{from{opacity:0}to{opacity:1}}
+/* a list's ⋯ menu shows on hover; renaming turns the title into a field */
+.x-gmore{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:var(--ms-r-xs);color:var(--ms-dim);opacity:0;transition:opacity var(--ms-t-fast),background var(--ms-t-fast),color var(--ms-t-fast)}
+.x-gh:hover .x-gmore,.x-gh:focus-within .x-gmore,.x-gmore[aria-expanded=true]{opacity:1}
+.x-gmore:hover{background:var(--ms-raise);color:var(--ms-text)}
+@media (hover:none){.x-gmore{opacity:1}}
+.x-gh.ren{cursor:default}
+#ws .x-gh .x-gin{flex:1;text-align:start;min-width:0;height:24px;margin-inline-start:calc(var(--ms-s-3) * -1);padding:0 var(--ms-s-3);border:1px solid color-mix(in srgb,var(--x-accent) 60%,var(--ms-line));border-radius:var(--ms-r-xs);background:var(--ms-bg);color:var(--ms-text);font:inherit;outline:none}
+.x-cgrps .x-row,.x-cgrps .x-gh{-webkit-touch-callout:none}
 /* office rooms: tinted floor, walls, a door */
 .x-o3t.x-wall{background:color-mix(in srgb,var(--rc) 10%,var(--ms-panel));border:3px solid color-mix(in srgb,var(--rc) 30%,var(--ms-line));border-radius:var(--ms-r-md);padding:10px 12px}
 .x-o3t.x-wall:hover{border-color:color-mix(in srgb,var(--rc) 50%,var(--ms-line))}
@@ -4016,17 +4091,21 @@ button.x-tab:not(.on):hover{color:var(--ms-text)}
 /* ---------- work environment: primary rail ---------- */
 .x-prim{position:relative;z-index:25;width:var(--ms-h-tile);flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0 14px;background:#111419;border-inline-end:1px solid var(--ms-line)}
 .x-prim .x-logo{width:40px;height:40px;border-radius:var(--ms-r-lg);margin:-7px 0 11px}   /* lifted 7px so it lines up with the tab strip; the icons under it stay put */
-.x-spc{position:relative;width:40px;height:40px;border-radius:var(--ms-r-lg);display:grid;place-items:center;background:var(--ms-raise);transition:background var(--ms-t-fast)}
+.x-spc{position:relative;width:40px;height:40px;border-radius:var(--ms-r-lg);display:grid;place-items:center;transition:background var(--ms-t-fast)}
 .x-spc canvas{width:28px;height:28px;border-radius:var(--ms-r-round)}
 .x-spc>i{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:var(--ms-r-round);display:grid;place-items:center;background:#2a2f39;color:var(--ms-text);box-shadow:0 0 0 2px #111419;transition:background var(--ms-t-fast)}
 .x-spc>i svg{width:8px;height:5px}
 .x-spc:hover>i,.x-spc[aria-expanded=true]>i{background:#3a404d}
-.x-spc:hover,.x-spc[aria-expanded=true]{background:#2f3440}
 .x-psep{width:28px;height:1px;background:var(--ms-line);margin:8px 0}
 .x-ps{position:relative;width:var(--ms-h-tap);height:var(--ms-h-tap);border-radius:var(--ms-r-lg);display:grid;place-items:center;color:var(--ms-dim);transition:background var(--ms-t-fast),color var(--ms-t-fast)}
-.x-ps:hover{color:var(--ms-text);background:var(--ms-raise)}
-.x-ps.on{color:var(--ms-text);background:color-mix(in srgb,var(--x-accent) 16%,var(--ms-raise))}
-.x-pbadge{position:absolute;top:5px;right:4px;min-width:16px;height:16px;padding-inline:4px;border-radius:var(--ms-r);display:grid;place-items:center;background:var(--ms-red);color:#fff;font-size:var(--ms-fs-tag);font-weight:var(--ms-fw-semibold);line-height:1;}
+.x-ps:hover{color:var(--ms-text)}
+.x-ps.on{color:var(--ms-text)}
+/* the hover and selected fill is a 40px square inside the 44px tap area, so it hugs the 20px icon */
+.x-ps::before{content:"";position:absolute;inset:var(--ms-s-1);border-radius:var(--ms-r-lg);background:transparent;transition:background var(--ms-t-fast)}
+.x-ps>svg{position:relative}
+.x-ps:hover::before{background:var(--ms-raise)}
+.x-ps.on::before{background:color-mix(in srgb,var(--x-accent) 16%,var(--ms-raise))}
+.x-pbadge{position:absolute;top:6px;right:5px;min-width:14px;height:14px;padding-inline:3px;border-radius:var(--ms-r);display:grid;place-items:center;background:var(--ms-red);color:#fff;font-size:var(--ms-fs-eyebrow);font-weight:var(--ms-fw-semibold);line-height:1;}
 .x-prim .sp{flex:1}
 .x-pme{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:var(--ms-r-round)}
 .x-pme .x-me-av{width:36px;height:36px}
@@ -4104,6 +4183,14 @@ button.x-tab:not(.on):hover{color:var(--ms-text)}
 .x-seg2 button{height:26px;padding-inline:11px;border-radius:var(--ms-r-xs);font-size:var(--ms-fs-sm);color:var(--ms-mute)}
 .x-seg2 button[aria-pressed=true]{background:var(--ms-raise);color:var(--ms-text)}
 
+/* the space button shows the space's logo, as on the landing; a space without one shows its octagon on a ring */
+.x-spc .x-spl{width:34px;height:34px;border-radius:var(--ms-r-round);object-fit:cover;box-sizing:border-box;border:1px solid var(--ms-line);background:var(--ms-white)} /* lint-allow: the logo size, same as the planet it replaces */
+.x-spc .x-spl.fb{display:grid;place-items:center;background:var(--ms-panel)}.x-spc .x-spl.fb svg{width:58%;height:58%}
+/* the AutoHuman mark at the top of the rail: 34px wide, so it outweighs the space logo under it */
+.x-prim .x-logo .lg svg{width:34px;height:21px} /* lint-allow: the mark's size in the rail */
+/* the keyboard focus ring follows the smaller fill */
+.ws .x-ps:focus-visible{outline:none}
+.ws .x-ps:focus-visible::before{outline:2px solid var(--ms-accent);outline-offset:2px}
 /* ---------- chats ---------- */
 .x-chatm{flex-direction:row}
 .x-cm{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -4508,6 +4595,10 @@ button.x-tab:not(.on):hover{color:var(--ms-text)}
 
 .toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-12px);z-index:70;padding:10px 16px;border-radius:var(--ms-r-lg);background:#22262F;border:1px solid rgba(255,255,255,.1);color:var(--ink);font-size:var(--ms-fs-chat);opacity:0;pointer-events:none;transition:opacity var(--ms-t),transform .25s var(--ease)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.act{display:flex;align-items:center;gap:var(--ms-s-6);padding-block:var(--ms-s-2);padding-inline-end:var(--ms-s-2);z-index:90}
+.toast.act.on{pointer-events:auto}
+.toast-act{height:var(--ms-h-compact);padding:0 var(--ms-s-5);border:0;border-radius:var(--ms-r-sm);background:transparent;color:var(--ms-accent);font:inherit;font-weight:var(--ms-fw-semibold);cursor:pointer;transition:background-color var(--ms-t-fast)}
+.toast-act:hover{background:color-mix(in srgb,var(--ms-white) 10%,transparent)}
 
 /* ---------- shorter laptops: tighter labels ---------- */
 .compact :where(.sky) .label{width:208px;padding:10px 12px 11px}
@@ -5401,7 +5492,7 @@ body.theme-light .x-dgo.main,body.theme-light .x-pill.main,body.theme-light .x-d
 body.theme-light .x-prim{background:var(--ms-panel);border-inline-end:1px solid var(--ms-line)}
 body.theme-light .x-spc>i{background:#e4e7ec;box-shadow:0 0 0 2px var(--ms-panel);color:var(--ms-mute)}
 body.theme-light .x-spc:hover>i,body.theme-light .x-spc[aria-expanded=true]>i{background:#d7dbe2}
-body.theme-light .x-spc:hover,body.theme-light .x-spc[aria-expanded=true],body.theme-light .x-cw:hover,body.theme-light .x-mt button:hover,body.theme-light .x-menu button:hover,body.theme-light .x-emo button:hover,body.theme-light .x-plist2 button:hover,body.theme-light .x-otools button:hover,body.theme-light .x-ocorner>.x-pill:hover,body.theme-light .x-ocorner>.x-ib:hover,body.theme-light .x-new:hover{background:#e9ecf0}
+body.theme-light .x-cw:hover,body.theme-light .x-mt button:hover,body.theme-light .x-menu button:hover,body.theme-light .x-emo button:hover,body.theme-light .x-plist2 button:hover,body.theme-light .x-otools button:hover,body.theme-light .x-ocorner>.x-pill:hover,body.theme-light .x-ocorner>.x-ib:hover,body.theme-light .x-new:hover{background:#e9ecf0}
 body.theme-light .x-pbadge{box-shadow:none}
 body.theme-light .x-pme>i{box-shadow:0 0 0 2.5px var(--ms-panel)}
 body.theme-light .x-tip{background:#1f232b;border-color:#1f232b;color:var(--ms-white)}
@@ -10851,13 +10942,16 @@ const UI = (() => {
 
   /* ---------- toast and tooltips: the page's own when it has them ---------- */
   let toastNow = null, toastT = 0;
-  function toast(msg, scope) {
-    if (!scope && typeof window.toast === 'function' && window.toast !== toast) return window.toast(msg);
-    if (toastNow) { const o = toastNow; o.classList.remove('on'); setTimeout(() => o.remove(), 240); }
-    const t = el('div', 'ms-toast', e(msg)); t.setAttribute('role', 'status');
+  /* o = { action: 'Undo', onAction() }: a toast with one action button, which then stays 5s */
+  function toast(msg, scope, o = {}) {
+    if (!scope && typeof window.toast === 'function' && window.toast !== toast) return window.toast(msg, o);   /* the page's own toast, which shows the action too */
+    if (toastNow) { const old = toastNow; old.classList.remove('on'); setTimeout(() => old.remove(), 240); }
+    const t = el('div', 'ms-toast', `<span>${e(msg)}</span>` + (o.action ? `<button type="button" class="ms-toast-act">${e(o.action)}</button>` : '')); t.setAttribute('role', 'status');
+    const out = () => { t.classList.remove('on'); setTimeout(() => t.remove(), 240); if (toastNow === t) toastNow = null; };
+    if (o.action) t.querySelector('button').addEventListener('click', () => { clearTimeout(toastT); out(); if (o.onAction) o.onAction(); });
     (scope || body()).appendChild(t); t.offsetWidth; t.classList.add('on');
     toastNow = t; clearTimeout(toastT);
-    toastT = setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 240); if (toastNow === t) toastNow = null; }, 2400);
+    toastT = setTimeout(out, o.action ? 5000 : 2400);
   }
   let tipT = 0, tipEl = null, tipFor = null, tipsOn = false;
   function showTip(t, text) {
@@ -12911,7 +13005,7 @@ function grid(root, opt = {}) {
   const find = id => g.list.find(w => w.id === id);
   const changed = () => { if (opt.onChange) opt.onChange(api.layout()); };
   function measure() {
-    const w = root.clientWidth; if (!w) return;
+    const w = root.clientWidth; if (!w) { if (g.editing && !root.getClientRects().length) api.edit(false); return; }   /* a grid that is no longer shown (you left the page) leaves edit mode, and its library closes */
     const phone = opt.layout ? opt.layout === 'phone' : w < 560, cols = phone ? 2 : Math.max(1, Math.floor((w + GAP) / (MIN + GAP)));
     root.dataset.layout = phone ? 'phone' : 'desk';
     if (phone) root.style.setProperty('--wrow', Math.floor((w - 3 * GAP) / 4) + 'px');   /* a phone is four quarter columns: a widget cell is 2 × 2 of them, an app tile one */ else root.style.removeProperty('--wrow');
@@ -13003,9 +13097,12 @@ function grid(root, opt = {}) {
       if (o.animate !== false) anim(w.el, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: E });
       boot(w); changed(); return w;
     },
-    remove(id) {
-      const w = find(id); if (!w || w.out) return; w.out = true;
+    /* o.undo === false: no "Removed · Undo" toast (the host removes it for its own reason) */
+    remove(id, o = {}) {
+      const w = find(id); if (!w || w.out) return; w.out = true; const at = g.list.indexOf(w);
+      const back = { id: w.id, type: w.type, preset: w.preset, size: w.size, load: w.load, title: w.data.title, icon: w.data.icon, data: w.data };
       after(anim(w.el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }], { duration: 180, easing: EI, fill: 'forwards' }), () => { g.list = g.list.filter(x => x !== w); flip(g.list.map(x => x.el), () => w.el.remove()); changed(); });
+      if (o.undo !== false && opt.undo !== false) MS.toast(`${w.dd().title} removed`, null, { action: 'Undo', onAction: () => { if (root.isConnected) api.add(back, { index: Math.min(at, g.list.length) }); } });
     },
     move(id, to) {
       const w = find(id); if (!w) return; to = Math.max(0, Math.min(to, g.list.length - 1)); const from = g.list.indexOf(w); if (from === to) return;
@@ -13026,6 +13123,7 @@ function grid(root, opt = {}) {
     clear() { closePop(); g.list.forEach(w => w.el.remove()); g.list = []; return api; },
     destroy() { api.clear(); ro.disconnect(); removeEventListener('pointermove', onMove, true); removeEventListener('pointerup', endDrag, true); removeEventListener('pointercancel', endDrag, true); removeEventListener('blur', onBlur); root.classList.remove('ms-wgrid', 'is-editing'); },
     get(id) { return find(id); },
+    root,
     widgets() { return g.list.slice(); },
     layout() { return g.list.map(w => ({ id: w.id, type: w.type, size: w.size, preset: w.preset })); },
     get editing() { return g.editing; }, get phone() { return g.phone; }
@@ -13426,8 +13524,78 @@ function shelf(root, g, opt = {}) {
   return { el: box, sync, close() { if (MS.calm()) return box.remove(); after(anim(box, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 180, easing: EI, fill: 'forwards' }), () => box.remove()); } };
 }
 
+/* the widget library: the edit-layout side panel. Every preset the person can add, by area, with a search. On a desk, drag one onto the grid
+   (a dashed slot shows where it lands and the others make room) or click it to add it at the end; on a phone it is a bottom sheet and a tap adds.
+   opt = { cats, allow(preset), title, phone (bottom sheet), dock (an element: the panel sits at its right edge and it makes room, so nothing hides under the panel), onClose() }.
+   Returns { el, close(), open: true }. */
+function library(g, opt = {}) {
+  const ps = Object.values(PRESETS).filter(p => (!opt.cats || opt.cats.includes(p.category)) && (!opt.allow || opt.allow(p)));
+  const cats = (opt.cats || MSW.cats || [...new Set(ps.map(p => p.category))]).filter(c => ps.some(p => p.category === c));
+  const phone = opt.phone != null ? opt.phone : g.phone, calm = MS.calm();
+  const box = el('aside', 'ms-wlib' + (phone ? ' sheet' : '')); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', opt.title || 'Add widgets');
+  /* each widget is drawn as itself (a still preview at medium, or small when that's all it has), scaled down, with the shelf's + at its corner: the same look as the landing's shelf */
+  const pvSize = p => { const def = TYPES[p.type], d = typeof p.data === 'function' ? p.data() : (p.data || {}), ss = sizesOf(def, d); return ss.includes('m') ? 'm' : ss.includes('s') ? 's' : ss[0]; };
+  const row = p => { const def = TYPES[p.type], z = pvSize(p), d = Object.assign({ title: p.title, icon: p.icon }, typeof p.data === 'function' ? p.data() : (p.data || {}));
+    return `<div class="ms-wlib-it" role="button" tabindex="0" data-p="${esc(p.id)}" data-size="${z}" aria-label="Add ${esc(p.title)}" data-q="${esc((p.title + ' ' + p.category + ' ' + (def ? def.name : '')).toLowerCase())}"><span class="pv"><article class="ms-w" data-type="${esc(p.type)}" data-size="${z}" data-fit="${z}" aria-hidden="true">${def ? def.render(d, { size: z, fit: z, phone: false }) : ''}</article></span><span class="ms-wshelf-tg" aria-hidden="true">${I('plus')}</span></div>`; };
+  box.innerHTML = `<header><b>${esc(opt.title || 'Add widgets')}</b><button type="button" class="ms-ib sm" data-lib="close" aria-label="Close" data-tip="Close">${I('close')}</button></header>
+    <label class="ms-search sm">${I('search')}<input type="text" placeholder="Search widgets" aria-label="Search widgets" autocomplete="off"></label>
+    <p class="hint">${phone ? 'Tap a widget to add it.' : 'Drag a widget onto the canvas, or click + to add it at the end.'}</p>
+    <div class="ms-wlib-list">${cats.map(c => `<section data-cat="${esc(c)}"><h4>${esc(c)}</h4><div class="ms-wlib-grid">${ps.filter(p => p.category === c).map(row).join('')}</div></section>`).join('')}<p class="ms-wlib-none" hidden>No widgets match.</p></div>`;
+  document.body.appendChild(box);
+  /* docked: the panel lines up with the dock's scrolling area and the dock gives up its width (padding), so the grid reflows beside it */
+  const dock = !phone && opt.dock, scroller = n => { for (let x = n; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowY; if (o === 'auto' || o === 'scroll') return x; } return n; };
+  const fit = () => { if (!dock || !dock.isConnected) return; const r = scroller(dock).getBoundingClientRect(), m = 8; box.style.top = Math.max(m, r.top + m) + 'px'; box.style.bottom = Math.max(m, innerHeight - r.bottom + m) + 'px'; box.style.right = Math.max(m, innerWidth - r.right + m) + 'px'; };
+  if (dock) { dock.classList.add('ms-wlib-dock'); fit(); addEventListener('resize', fit); }
+  const from = phone ? 'translateY(24px)' : 'translateX(16px)';
+  if (!calm) anim(box, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 260, easing: E });
+  const q = box.querySelector('input');
+  q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); let any = false;
+    box.querySelectorAll('section').forEach(sc => { let n = 0; sc.querySelectorAll('.ms-wlib-it').forEach(it => { const on = !v || it.dataset.q.includes(v); it.hidden = !on; if (on) n++; }); sc.hidden = !n; if (n) any = true; });
+    box.querySelector('.ms-wlib-none').hidden = any; });
+  const addAt = (id, index) => { const w = g.add({ preset: id }, index != null ? { index } : {}); setTimeout(() => w.el.scrollIntoView({ block: 'nearest', behavior: MS.calm() ? 'auto' : 'smooth' }), 60); MS.toast(`${PRESETS[id].title} added`); return w; };
+  let closed = false;
+  const api = { el: box, open: true, close() {
+    if (closed) return; closed = true; api.open = false; const i = layers.indexOf(api.close); if (i >= 0) layers.splice(i, 1);
+    if (dock) { dock.classList.remove('ms-wlib-dock'); removeEventListener('resize', fit); }
+    if (MS.calm()) box.remove(); else after(anim(box, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: from }], { duration: 180, easing: EI, fill: 'forwards' }), () => box.remove());
+    if (opt.onClose) opt.onClose(); } };
+  layers.push(api.close);
+  box.addEventListener('keydown', ev => { const it = ev.target.closest && ev.target.closest('.ms-wlib-it'); if (it && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); addAt(it.dataset.p); } });
+  box.addEventListener('click', ev => { if (ev.target.closest('[data-lib=close]')) return api.close(); const it = ev.target.closest('.ms-wlib-it'); if (!it || it.dataset.dragged) { if (it) delete it.dataset.dragged; return; } addAt(it.dataset.p); });
+
+  /* drag from the panel onto the grid: a ghost follows the pointer, a dashed slot holds the place it would land */
+  if (!phone) {
+    let d = null;
+    box.addEventListener('pointerdown', ev => { const it = ev.target.closest('.ms-wlib-it'); if (!it || ev.button !== 0) return; d = { it, x0: ev.clientX, y0: ev.clientY, id: ev.pointerId, on: false }; });
+    const slotAt = (x, y) => { const root = g.root; for (const n of document.elementsFromPoint(x, y)) { if (n === d.ghost) continue; const c = n.closest && n.closest('.ms-w'); if (c && c.parentElement === root && c.classList.contains('ms-wslot')) return 'stay'; if (c && c.parentElement === root) {
+        /* past the middle of a widget means after it: across for one in a row with others, down for one that fills the row. So the slot stays put while the cards settle around it */
+        const r = c.getBoundingClientRect(), wide = r.width > root.clientWidth * .7, past = wide ? y > r.top + r.height / 2 : x > r.left + r.width / 2;
+        if (!past) return { before: c }; let nx = c.nextElementSibling; if (nx === d.slot) nx = nx.nextElementSibling; return nx ? { before: nx } : { end: true }; } if (n === root) return { end: true }; if (n.closest && n.closest('.ms-wlib')) return null; } return null; };
+    const placeSlot = t => { const root = g.root, others = [...root.children].filter(n => n !== d.slot);
+      if (!t) { if (d.slot.parentElement) flip(others, () => d.slot.remove(), 220); return; }
+      if (t.before && (t.before === d.slot.nextElementSibling)) return; if (t.end && d.slot.parentElement === root && !d.slot.nextElementSibling) return;
+      flip(others, () => { if (t.before) root.insertBefore(d.slot, t.before); else root.appendChild(d.slot); }, 220); };
+    const move = ev => { if (!d || ev.pointerId !== d.id) return;
+      if (!d.on) { if (Math.hypot(ev.clientX - d.x0, ev.clientY - d.y0) < 6) return; d.on = true; d.it.dataset.dragged = '1';
+        const r = d.it.getBoundingClientRect(); d.gx = d.x0 - r.left; d.gy = d.y0 - r.top;
+        d.ghost = d.it.cloneNode(true); d.ghost.classList.add('ms-wlib-ghost'); d.ghost.style.width = r.width + 'px'; document.body.appendChild(d.ghost);
+        const p = PRESETS[d.it.dataset.p]; d.slot = el('div', 'ms-w ms-wslot'); d.slot.dataset.size = d.slot.dataset.fit = p.size === 'xl' && (g.phone) ? 'l' : (p.size || 'm'); d.slot.setAttribute('aria-hidden', 'true');
+        if (!g.editing) g.edit(true); document.body.classList.add('ms-wlib-dragging'); }
+      d.ghost.style.transform = `translate(${ev.clientX - d.gx}px,${ev.clientY - d.gy}px) rotate(-1.5deg)`;
+      const now = performance.now(); if (now - (d.last || 0) < 120) return; d.last = now; const t = slotAt(ev.clientX, ev.clientY); if (t !== 'stay') placeSlot(t); };
+    const end = ev => { if (!d || (ev && ev.pointerId !== d.id)) return; const x = d; d = null; if (!x.on) return; document.body.classList.remove('ms-wlib-dragging');
+      const root = g.root, inGrid = x.slot.parentElement === root;
+      if (inGrid) { const index = [...root.children].filter(n => n.classList.contains('ms-w') && !n.classList.contains('ms-wslot')).indexOf(x.slot.nextElementSibling); x.slot.remove(); x.ghost.remove(); addAt(x.it.dataset.p, index < 0 ? null : index); }
+      else { const r = x.it.getBoundingClientRect(); after(anim(x.ghost, [{ transform: x.ghost.style.transform, opacity: 1 }, { transform: `translate(${r.left}px,${r.top}px)`, opacity: 0 }], { duration: MS.calm() ? 1 : 240, easing: E, fill: 'forwards' }), () => x.ghost.remove()); } };
+    addEventListener('pointermove', move, true); addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true);
+    const close0 = api.close; api.close = () => { removeEventListener('pointermove', move, true); removeEventListener('pointerup', end, true); removeEventListener('pointercancel', end, true); close0(); };
+    layers.splice(layers.indexOf(close0), 1, api.close);
+  }
+  return api;
+}
+
 /* head(data, ctx, right) and body(html, cls) draw a type's header and body, for types a module defines with MSW.define */
-window.MSW = { define, preset, grid, gallery, shelf, head, body, types: TYPES, presets: PRESETS, sizes: SIZES, span: SPAN, sizesOf, tone, esc };
+window.MSW = { define, preset, grid, gallery, library, shelf, head, body, types: TYPES, presets: PRESETS, sizes: SIZES, span: SPAN, sizesOf, tone, esc };
 })();
 /* Sample widget presets: the catalogue the "Add widget" gallery lists, by area (Finance, Sales, People, Operations, Work, Support,
    Payments, Services, Communication). In a real app each module registers its own with MSW.preset and a load() that calls its API;
@@ -14045,7 +14213,7 @@ function softenSVG(m, r){
 const f2 = v => +(+v).toFixed(2);
 for (const k in IC) IC[k] = softenSVG(IC[k], 3.6);
 const icon = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
-const RINGS = s => `<svg width="${s}" height="${Math.round(s * .73)}" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="11" r="9"/><circle cx="19.5" cy="11" r="9"/></svg>`;
+const RINGS = s => `<svg width="${s}" height="${Math.round(s * .62)}" viewBox="0 0 100 62" fill="none" aria-hidden="true"><path d="M20 47C27 22 47 9 64 11c15 2 17 17 9 30-8 13-24 18-27 9-1-3-1-7 0-10" stroke="currentColor" stroke-width="8"/><path d="M2 44 98 29.5 95 39 0 53z" fill="currentColor"/></svg>`;   // the AutoHuman mark (same as LX_SYMBOL); the name is kept so every caller gets it
 
 /* =====================================================================
    Planets. Each space is a glossy liquid-marble sphere: stripes in the
@@ -16074,7 +16242,7 @@ function primHTML(s, d){
   const badge = {chats:dmUnread, inbox:act};
   return `<nav class="x-prim" aria-label="Sections">
     <button class="x-logo" data-a="leave" aria-label="AutoHuman Mindspace, back to all spaces" data-tip="AutoHuman Mindspace · All spaces"><span class="lg">${RINGS(28)}</span><span class="hm">${xi('homeR', 25, 1.700)}</span></button>
-    <button class="x-spc" data-a="menu" aria-haspopup="menu" aria-expanded="false" data-tip="Switch space"><canvas data-th="${s.id}" width="64" height="64"></canvas><i>${sv(8, 5, 'M1 1l3 3 3-3', 1.6)}</i></button>
+    <button class="x-spc" data-a="menu" aria-haspopup="menu" aria-expanded="false" data-tip="Switch space">${LX_LOGOS[s.id] ? `<img class="x-spl" src="${LX_LOGOS[s.id]}" alt="">` : `<span class="x-spl fb" aria-hidden="true">${LX_SHAPE(s.mark || 'oct', s.hue)}</span>`}<i>${sv(8, 5, 'M1 1l3 3 3-3', 1.6)}</i></button>
     <div class="x-menu" id="wsMenu" role="menu" hidden>
       <button role="menuitem" data-a="leave"><em class="ring">${RINGS(19)}</em><b>All spaces</b><i>Esc</i></button><hr>
       ${SPACES.map(o => `<button role="menuitem" data-a="hop" data-id="${o.id}" aria-current="${o.id === s.id}"><canvas data-th="${o.id}" width="40" height="40"></canvas><b>${esc(o.name)}</b>${o.id === s.id ? xi('check', 18, 1.6) : o.items.length ? `<span class="x-badge">${o.items.length}</span>` : ''}</button>`).join('')}
@@ -16140,20 +16308,18 @@ function ctxSide(s, d, sel){
     return `<div class="x-proj ${on && X.view !== 'projects' ? 'on' : ''}" data-k="${esc(n[1].toLowerCase())}" data-pid="${n[0]}"><div class="x-row" role="button" tabindex="0" data-a="sel" data-id="${n[0]}">${X.org && n[0] !== 'home' ? `<span class="x-grip" aria-hidden="true">${sv(10, 16, 'M3 3h.010M7 3h.010M3 8h.010M7 8h.010M3 13h.010M7 13h.010', 2.200)}</span>` : ''}<span class="pi x-pit"><span class="x-pii">${pico(n)}</span>${X.org || (x && x.state === 'invite') ? '' : `<button class="chv" data-a="tog" data-id="${n[0]}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(n[1])}" aria-expanded="${open}" data-tip="${open ? 'Collapse' : 'Expand'}">${CH.d}</button>`}</span><b>${esc(n[1])}</b>${x && x.state === 'invite' ? '<em class="x-inv">Invited</em>' : ''}</div>${X.org ? '' : subs}</div>`;
   };
   const byId = Object.fromEntries(d.nav.map(n => [n[0], n])), G = grpsOf(d);
-  const invs = d.nav.filter(n => d.p[n[0]] && d.p[n[0]].share && d.p[n[0]].share.state === 'invite');
-  const invBox = !X.org && invs.length ? `<div class="x-invs"><div class="x-invh"><span>Invitations</span><em>${invs.length}</em></div>${invs.map(rowOf).join('')}</div>` : '';
-  const projs = (X.org ? '' : invBox + rowOf(d.nav[0])) + `<div class="x-cgrps ${X.org ? 'org' : ''}">${G.map(g => { const open = g.open || X.org, rows = g.ids.map(i => byId[i]).filter(Boolean);
+  const projs = (X.org ? '' : rowOf(d.nav[0])) + `<div class="x-cgrps ${X.org ? 'org' : ''}">${G.map(g => { const open = g.open || X.org, rows = g.ids.map(i => byId[i]).filter(Boolean);
     return `<div class="x-cgrp" data-g="${g.id}">${X.org ? `<div class="x-gh org"><span class="x-grip g" aria-hidden="true">${sv(10, 16, 'M3 3h.010M7 3h.010M3 8h.010M7 8h.010M3 13h.010M7 13h.010', 2.200)}</span><input type="text" data-gname="${g.id}" value="${esc(g.name)}" aria-label="List name" maxlength="40"><button class="x-gdel" data-a="cg-del" data-g="${g.id}" aria-label="Remove ${esc(g.name)}" data-tip="Remove list">${xi('trash', 14, 1.4)}</button></div>`
-      : `<div class="x-gh" role="button" tabindex="0" data-a="cg-tog" data-g="${g.id}" aria-expanded="${!!g.open}"><i class="gchv ${g.open ? '' : 'shut'}">${CH.d}</i><span>${esc(g.name)}</span><em>${rows.length}</em></div>`}
-      ${open ? `<div class="x-gbody">${rows.map(rowOf).join('') || `<p class="x-gempty">${X.org ? 'Drag contexts here' : 'No contexts yet'}</p>`}</div>` : ''}</div>`; }).join('')}</div>
+      : X.gren === g.id ? `<div class="x-gh ren"><i class="gchv ${g.open ? '' : 'shut'}">${CH.d}</i><input type="text" class="x-gin" data-gname="${g.id}" value="${esc(g.name)}" maxlength="40" aria-label="List name"><em>${rows.length}</em></div>`
+      : `<div class="x-gh" role="button" tabindex="0" data-a="cg-tog" data-g="${g.id}" aria-expanded="${!!g.open}"><i class="gchv ${g.open ? '' : 'shut'}">${CH.d}</i><span>${esc(g.name)}</span><button type="button" class="x-gmore" data-a="cg-more" data-g="${g.id}" aria-label="${esc(g.name)} options" aria-haspopup="menu">${xi('more', 16, 1.5)}</button><em>${rows.length}</em></div>`}
+      ${open ? `<div class="x-gbody">${rows.map(rowOf).join('') || `<p class="x-gempty">${X.org ? 'Drag contexts here' : 'No contexts yet. Drag one here.'}</p>`}</div>` : ''}</div>`; }).join('')}</div>
 `;
   return `<aside class="x-side">
     <header class="x-sh x-sh3"><button class="x-switch" data-a="menu2" title="Switch space"><b>${esc(s.name)}</b>${CH.dd}</button><button class="x-ib" data-a="side" aria-label="Hide the sidebar" data-tip="Hide sidebar">${xi('toggle', 16, 1.3)}</button></header>
     <button class="x-new" data-a="new">${PLUS15}New Chat</button>
     <div class="x-nav">
-      <div class="x-sec"><span>Contexts</span><button data-a="p-new" aria-label="New context" title="New context">${PLUS12}</button></div>
-      <div class="x-srow"><label class="x-search">${SEARCH15}<input type="text" data-f="x-list1" placeholder="Search contexts..." aria-label="Search contexts"></label><button class="x-ib x-orgb ${X.org ? 'on' : ''}" data-a="cg-org" aria-pressed="${!!X.org}" aria-label="${X.org ? 'Done organizing' : 'Organize your lists'}" data-tip="${X.org ? 'Done' : 'Organize lists'}">${xi(X.org ? 'check' : 'sliders', 16, 1.5)}</button></div>
-      ${X.org ? `<p class="x-orgtip">Drag contexts between lists and drag lists to reorder them. Click a name to rename it.</p><button class="x-gnew" data-a="cg-new">${PLUS12}New list</button>` : ''}
+      <div class="x-sec ${X.cq ? 'q' : X.cqb ? (X.cqb = false, 'back') : ''}">${X.cq ? `<label class="x-search x-secq">${SEARCH15}<input type="text" data-f="x-list1" placeholder="Search contexts..." aria-label="Search contexts" value="${esc(X.cqv || '')}"><button type="button" class="x-qx" data-a="cx-qx" aria-label="Close search">${xi('close', 14, 1.5)}</button></label>`
+        : `<span>Contexts</span><button data-a="cx-q" aria-label="Search contexts" data-tip="Search">${xi('search', 14, 1.2)}</button><button data-a="cx-add" aria-haspopup="menu" aria-label="New context or list" data-tip="New">${PLUS12}</button>`}</div>
       <div class="x-list1">${projs}</div>
     </div></aside>`;
 }
@@ -17004,6 +17170,9 @@ function notify(k, who, text){            /* a new message arrives as a collapse
 }
 
 /* ---------- section clicks ---------- */
+/* rename a context list in place: its title becomes a field; Enter or leaving keeps it, Esc puts the old name back */
+function cgRename(g){ X.gren = g.id; X.gren0 = g.name; renderSpace(S(current)); const i = $(`#ws [data-gname="${g.id}"]`); if (i) { i.focus(); i.select(); } }
+function cgRenameEnd(keep){ const g = X.gren && grpsOf(WS[current]).find(x => x.id === X.gren); if (!g) return; if (!keep) g.name = X.gren0; X.gren = null; renderSpace(S(current)); }
 function secClick(a, el, e, wasOpen){
   const s = S(current), d = WS[current], k = el.dataset.k, wr = el.dataset.w, R = () => { renderSpace(s); return true; };
   const findMsg = () => { const c = convOf(convFromWhere(wr, el)); return [c, ...msgById(c, +el.dataset.mid)]; };
@@ -17034,8 +17203,13 @@ function secClick(a, el, e, wasOpen){
     case 'cx-rmno': X.cxrm = null; return R();
     case 'cx-copy': { const id = X.sel, n = d.nav.find(q => q[0] === id), v = d.p[id]; if (!v) return true; const cp = JSON.parse(JSON.stringify(v)); delete cp.share; delete cp.ctl; const nid = 'cp-' + id + '-' + (d.nav.length + 1); d.p[nid] = cp; d.nav.push([nid, n[1] + ' (copy)', n[2]]); const g = grpsOf(d), mine = g.find(x => x.kind !== 'shared') || g[0]; mine.ids = mine.ids.filter(q => q !== nid); mine.ids.push(nid); toast(`Saved a copy of ${n[1]} to Home`); return R(); }
     case 'cg-tog': { const g = grpsOf(d).find(x => x.id === el.dataset.g); if (!g) return true; if (g.open) { const b = $(`#ws .x-cgrp[data-g="${g.id}"] > .x-gbody`); if (b && !SET.calm) return collapseBox(b, () => { g.open = false; R(); }), true; g.open = false; return R(); } g.open = true; X.jo = `.x-cgrp[data-g="${g.id}"] > .x-gbody`; return R(); }
-    case 'cg-org': X.org = !X.org; if (!X.org) toast('Your lists are saved'); return R();
-    case 'cg-new': { const g = grpsOf(d), ng = {id:'cg' + Date.now().toString(36), name:'New list', open:true, ids:[]}; g.unshift(ng); X.org = true; X.gfocus = ng.id; R(); const i = $(`#ws [data-gname="${ng.id}"]`); if (i) { i.focus(); i.select(); } return true; }
+    case 'cx-q': X.cq = true; X.cqf = true; return R();
+    case 'cx-qx': X.cq = false; X.cqv = ''; X.cqb = true; return R();
+    case 'cx-add': UI.openMenu(el, [{ icon: xi('folder', 16, 1.4), label: 'New context', v: 'ctx' }, { icon: xi('list', 16, 1.4), label: 'New list', v: 'list' }], { align: 'end', pick: v => v === 'ctx' ? newContext() : secClick('cg-new', el, e) }); return true;
+    case 'cg-more': { const g = grpsOf(d).find(x => x.id === el.dataset.g); if (!g) return true;
+      UI.openMenu(el, [{ icon: xi('pencil', 16, 1.4), label: 'Rename', v: 'ren' }, { icon: xi('plus', 16, 1.4), label: 'New list', v: 'new' }, '-', { icon: xi('trash', 16, 1.4), label: 'Delete list', v: 'del', danger: true }],
+        { label: g.name, align: 'end', pick: v => { if (v === 'ren') cgRename(g); else if (v === 'new') secClick('cg-new', el, e); else secClick('cg-del', el, e); } }); return true; }
+    case 'cg-new': { const g = grpsOf(d), ng = {id:'cg' + Date.now().toString(36), name:'New list', open:true, ids:[]}; g.unshift(ng); X.jo = `.x-cgrp[data-g="${ng.id}"]`; cgRename(ng); return true; }
     case 'cg-del': { const g = grpsOf(d), i = g.findIndex(x => x.id === el.dataset.g); if (i < 0 || g.length < 2) return toast('Keep at least one list'), true; const [gone] = g.splice(i, 1), to = g[Math.max(0, i - 1)]; to.ids.push(...gone.ids); const box = $(`#ws .x-cgrp[data-g="${gone.id}"]`); toast(gone.ids.length ? `List removed. Its contexts moved to ${to.name}.` : 'List removed'); if (box && !SET.calm) return collapseBox(box, R), true; return R(); }
     case 'cx-peek': { const x = viewNow().share; if (x) toast(`Accept ${x.owner.split(' ')[0]}’s invite to open these chats`); return true; }
     case 'sh-leave': { const L = shOf(s, d), x = L[X.sh]; L.splice(X.sh, 1); X.sh = null; toast(`Removed ${x.title} from your list`); return R(); }
@@ -17982,6 +18156,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && CALL.on && !CALL.mi
 function edgeFade(el){ const t = el.scrollTop > 2, b = el.scrollHeight - el.clientHeight - el.scrollTop > 2; el.classList.toggle('ft', t); el.classList.toggle('fb', b); }
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('x-chat-scroll')) edgeFade(e.target); }, true);
 function wsArrive(w, delay){ if (SET.calm || reduce) return; [...w.children].filter(c => c.offsetWidth && getComputedStyle(c).position !== 'fixed').forEach((c, i) => c.animate([{opacity:0, transform:'translateY(14px) scale(.985)'}, {opacity:1, transform:'none'}], {duration:620, delay:delay + i * 70, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'})); }
+/* how the person last acted: entering a space with the mouse moves focus quietly (no ring); with the keyboard the ring shows */
+let LAST_IN = 'pointer'; addEventListener('pointerdown', () => { LAST_IN = 'pointer'; }, true); addEventListener('keydown', () => { LAST_IN = 'key'; }, true);
 function enterSpace(id){
   if (view !== 'sky') return;
   closePicker();
@@ -17996,7 +18172,7 @@ function enterSpace(id){
   w.getBoundingClientRect(); w.classList.remove('instant');
   if (!calm) w.animate([{opacity:0, transform:'scale(.96)', transformOrigin:`${o.x}px ${o.y}px`}, {opacity:1, transform:'none', transformOrigin:`${o.x}px ${o.y}px`}], {duration:620, delay:120, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   requestAnimationFrame(() => { w.classList.remove('wash'); sky.classList.add('diving'); $('#dock').classList.add('away'); wsArrive(w, 220); });
-  clearTimeout(w._rt); w._rt = setTimeout(() => { view = 'space'; const f = w.querySelector('.x-ps.on') || w.querySelector('.x-btn'); if (f) f.focus({preventScroll:true}); }, calm ? 0 : 760);
+  clearTimeout(w._rt); w._rt = setTimeout(() => { view = 'space'; const f = w.querySelector('.x-ps.on') || w.querySelector('.x-btn'); if (f) f.focus({preventScroll:true, focusVisible:LAST_IN === 'key'}); }, calm ? 0 : 760);
 }
 function leaveSpace(){
   if (view !== 'space') return;
@@ -18475,16 +18651,24 @@ function drawChat(){
 }
 
 /* ----- keys ----- */
-let toastT; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400); }
+/* o = { action: 'Undo', onAction() }: one button in the toast, which then stays 5s (the design system's UI.toast hands its actions here) */
+let toastT; function toast(m, o){ const t = $('#toast'), act = o && o.action; t.textContent = m; t.classList.toggle('act', !!act);
+  if (act) { const b = document.createElement('button'); b.type = 'button'; b.className = 'toast-act'; b.textContent = act; b.onclick = () => { clearTimeout(toastT); t.classList.remove('on'); if (o.onAction) o.onAction(); }; t.appendChild(b); }
+  t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), act ? 5000 : 2400); }
 
-/* organizing lists: drag a context into another list or a new place, drag a list by its grip; everything else slides out of the way */
+/* organizing lists, right in the sidebar: drag a context into another list or a new place, drag a list by its title; everything else slides out of the way.
+   A mouse starts dragging after 5px; a finger holds for 450ms first, so a swipe still scrolls the list. */
 $('#ws').addEventListener('pointerdown', e => {
-  if (!X.org || e.button || e.target.closest('input, button')) return;
-  const row = e.target.closest('.x-cgrps .x-proj'), grip = e.target.closest('.x-gh.org .x-grip'), el = row || (grip && grip.closest('.x-cgrp')); if (!el) return;
-  const kind = row ? 'row' : 'grp', box = el.closest('.x-cgrps'), x0 = e.clientX, y0 = e.clientY, r = el.getBoundingClientRect(); let ghost = null, moved = false;
+  if (e.button || e.target.closest('input, button')) return;
+  const row = e.target.closest('.x-cgrps .x-proj'), head = e.target.closest('.x-cgrps .x-gh:not(.ren)'), el = row || (head && head.closest('.x-cgrp')); if (!el) return;
+  const kind = row ? 'row' : 'grp', box = el.closest('.x-cgrps'), x0 = e.clientX, y0 = e.clientY, r = el.getBoundingClientRect(), touch = e.pointerType === 'touch'; let ghost = null, moved = false, armed = !touch, lp = 0;
+  const noScroll = ev => { if (armed) ev.preventDefault(); }, noMenu = ev => ev.preventDefault();
+  const quit = () => { clearTimeout(lp); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', quit); removeEventListener('touchmove', noScroll); removeEventListener('contextmenu', noMenu); };
+  if (touch) { lp = setTimeout(() => { armed = true; if (navigator.vibrate) navigator.vibrate(8); move({clientX:x0 + 6, clientY:y0}); }, 450); addEventListener('touchmove', noScroll, {passive:false}); addEventListener('contextmenu', noMenu); addEventListener('pointercancel', quit); }
   const items = () => kind === 'row' ? [...box.querySelectorAll('.x-proj, .x-gempty')] : [...box.querySelectorAll('.x-cgrp')];
   const flip = fn => { const its = items(), before = new Map(its.map(n => [n, n.getBoundingClientRect().top])); fn(); if (SET.calm) return; its.forEach(n => { const dy = before.get(n) - n.getBoundingClientRect().top; if (dy && n !== el) n.animate([{transform:`translateY(${dy}px)`}, {transform:'none'}], {duration:220, easing:UI_E}); }); };
   const move = ev => {
+    if (!armed) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) quit(); return; }
     if (!moved) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return; moved = true; ghost = el.cloneNode(true); ghost.classList.add('x-dghost'); Object.assign(ghost.style, {left:r.left + 'px', top:r.top + 'px', width:r.width + 'px'}); document.body.appendChild(ghost); el.classList.add('x-dplace'); document.body.classList.add('x-dragging'); }
     ghost.style.transform = `translate(${ev.clientX - x0}px,${ev.clientY - y0}px) rotate(.6deg)`;
     const y = ev.clientY;
@@ -18499,7 +18683,7 @@ $('#ws').addEventListener('pointerdown', e => {
       if (over) { const b = over.getBoundingClientRect(), after = y > b.top + b.height / 2, ref = after ? over.nextSibling : over; if (ref !== el && ref !== el.nextSibling) flip(() => box.insertBefore(el, ref)); }
     }
   };
-  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); if (!moved) return; X.dragAt = Date.now();
+  const up = () => { quit(); if (!moved) return; X.dragAt = Date.now();
     const d = WS[current], G = grpsOf(d), done = () => { ghost.remove(); el.classList.remove('x-dplace'); document.body.classList.remove('x-dragging');
       const order = [...box.querySelectorAll('.x-cgrp')].map(g => g.dataset.g); const map = Object.fromEntries(G.map(g => [g.id, g]));
       if (kind === 'row') box.querySelectorAll('.x-cgrp').forEach(gEl => { map[gEl.dataset.g].ids = [...gEl.querySelectorAll('.x-proj')].map(n => n.dataset.pid); });
@@ -18508,6 +18692,15 @@ $('#ws').addEventListener('pointerdown', e => {
     ghost.animate([{transform:ghost.style.transform}, {transform:`translate(${t.left - r.left}px,${t.top - r.top}px)`}], {duration:200, easing:UI_E, fill:'forwards'}).onfinish = done; };
   addEventListener('pointermove', move); addEventListener('pointerup', up);
 });
+
+/* the Contexts search lives behind the search icon: it keeps its words while the sidebar redraws, and Esc closes it */
+{ const rs = renderSpace; renderSpace = function(...a){ const r = rs.apply(this, a); if (X.cq) { const i = $('#ws .x-secq input'); if (i) { if (X.cqv) i.dispatchEvent(new Event('input', {bubbles:true})); if (X.cqf) { X.cqf = false; i.focus(); } } } return r; }; }
+$('#ws').addEventListener('input', e => { if (e.target.matches('.x-secq input')) X.cqv = e.target.value; });
+$('#ws').addEventListener('keydown', e => {
+  if (e.key === 'Escape' && e.target.matches('.x-secq input')) { e.stopPropagation(); X.cq = false; X.cqv = ''; X.cqb = true; renderSpace(S(current)); }
+  if (e.target.matches('.x-gin') && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); e.stopPropagation(); cgRenameEnd(e.key === 'Enter'); }
+});
+$('#ws').addEventListener('focusout', e => { if (e.target.matches('.x-gin') && X.gren) setTimeout(() => { if (X.gren && !document.activeElement.matches('.x-gin')) cgRenameEnd(true); }); });
 /* ===== AutoHuman tools: separate products that work in every space and in other AutoHuman apps ===== */
 XP.apps = '<circle cx="6.5" cy="6.5" r="1.4"/><circle cx="12" cy="6.5" r="1.4"/><circle cx="17.5" cy="6.5" r="1.4"/><circle cx="6.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="17.5" cy="12" r="1.4"/><circle cx="6.5" cy="17.5" r="1.4"/><circle cx="12" cy="17.5" r="1.4"/><circle cx="17.5" cy="17.5" r="1.4"/>';
 XP.flag = '<path d="M6.5 20V4.5"/><path d="M6.5 5h10l-2 3.5 2 3.5h-10"/>';
@@ -22971,11 +23164,19 @@ MSW.define('note', { name: 'Note', icon: 'pencil', sizes: ['m', 'l'], size: 'm',
   render(d, ctx) { return MSW.head(d, ctx) + MSW.body(`<textarea class="ms-w-note" placeholder="Write something…" aria-label="${MSW.esc(d.title)}">${MSW.esc(d.text || '')}</textarea>`); },
   events: { input(e, w) { if (e.target.matches('.ms-w-note')) { w.data.text = e.target.value; if (w.data.save) w.data.save(e.target.value); } } } });
 
-/* the header above a grid: the title, then Add widget and Edit (on a phone Add widget shows while editing) */
+/* the edit-layout bar, the same everywhere: Edit; while editing, Add widget and Done (primary, at the right end). No Save or Cancel: changes save as you make them. */
+const wkBtns = (ed, attr = 'data-wk') => ed ? UI.btn({ label: 'Add widget', size: 'sm', icon: xi('plus', 15, 1.4), attrs: { [attr]: 'add', 'aria-haspopup': 'dialog' } }) + UI.btn({ label: 'Done', size: 'sm', kind: 'primary', attrs: { [attr]: 'edit' } }) : UI.btn({ label: 'Edit', size: 'sm', attrs: { [attr]: 'edit' } });
+const wkBar = (head, ed, attr) => { if (!head) return; head.querySelectorAll(`[${attr || 'data-wk'}]`).forEach(b => b.remove()); head.insertAdjacentHTML('beforeend', wkBtns(ed, attr)); };
+/* the widget library opens beside the grid while editing (a bottom sheet on a phone); Add widget opens or closes it */
+function wkLib(g, head, opt = {}, attr = 'data-wk'){
+  if (g._lib) { g._lib.close(); return; }
+  g._lib = MSW.library(g, Object.assign({ dock: g.root && g.root.parentElement }, opt, { onClose(){ g._lib = null; const a = head && head.querySelector(`[${attr}=add]`); if (a) a.setAttribute('aria-expanded', 'false'); } }));
+  const a = head && head.querySelector(`[${attr}=add]`); if (a) a.setAttribute('aria-expanded', 'true');
+}
+/* the header above a grid: the title, then the edit-layout bar */
 const wkHead = (title, key, lay, defs) => {
   WK_DEF[key] = defs; const ed = X.wkEdit === key;
-  const add = UI.btn({ label: 'Add widget', size: 'sm', icon: xi('plus', 15, 1.4), attrs: { 'data-wk': 'add' } });
-  return `<div class="x-whead ${lay === 'phone' ? 'm-wh' : ''}"><h3 class="x-h">${esc(title)}</h3><span class="sp"></span>${lay === 'desk' || ed ? add : ''}${UI.btn({ label: ed ? 'Done' : 'Edit', size: 'sm', kind: ed ? 'primary' : '', attrs: { 'data-wk': 'edit' } })}</div>
+  return `<div class="x-whead ${lay === 'phone' ? 'm-wh' : ''}"><h3 class="x-h">${esc(title)}</h3><span class="sp"></span>${wkBtns(ed)}</div>
     <div class="x-whome" data-whome="${lay}" data-wkey="${esc(key)}"></div>`;
 };
 /* a saved layout keeps the order, sizes and added widgets; the defaults fill in the data */
@@ -23027,16 +23228,16 @@ function wkMount(el){
     onAction(w, act, item) { if (WK_ON[key] && WK_ON[key].action) WK_ON[key].action(w, act, item); toast(`${WK_VERB[act] || act}${item && item.title ? ': ' + item.title : item && item.label ? ': ' + item.label : ''}`); },
     onChange(l) { WK_L[key] = l.map(x => ({ id: x.id, size: x.size, preset: x.preset })); wkSave(); const n = el.nextElementSibling; if (n && n.matches('.x-cnone') && l.length) n.remove(); },
     onEdit(on) {
-      X.wkEdit = on ? key : false;
-      const b = head && head.querySelector('[data-wk=edit]'); if (b) { b.textContent = on ? 'Done' : 'Edit'; b.classList.toggle('primary', on); }
-      if (lay === 'phone' && head) { const a = head.querySelector('[data-wk=add]'); if (on && !a) b.insertAdjacentHTML('beforebegin', UI.btn({ label: 'Add widget', size: 'sm', icon: xi('plus', 15, 1.4), attrs: { 'data-wk': 'add' } })); if (!on && a) a.remove(); }
+      X.wkEdit = on ? key : false; wkBar(head, on);
+      if (on && lay === 'desk' && !g._lib) wkLib(g, head, WK_GAL[key]);   /* on a desk the library opens with edit mode; on a phone, Add widget opens it */
+      if (!on && g._lib) g._lib.close();
     } });
   g.load(wkSpecs(key));
   if (X.wkEdit === key) g.edit(true);
   el._grid = g; wkGrids.add(g); g._el = el;
 }
 new MutationObserver(() => {
-  wkGrids.forEach(g => { if (!g._el.isConnected) { g.destroy(); wkGrids.delete(g); } });
+  wkGrids.forEach(g => { if (!g._el.isConnected) { if (g._lib) g._lib.close(); g.destroy(); wkGrids.delete(g); } });
   document.querySelectorAll('#ws .x-whome:not(.ms-wgrid)').forEach(wkMount);
 }).observe(document.documentElement, { childList: true, subtree: true });
 
@@ -23044,7 +23245,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('#ws [data-wk]'); if (!b) return;
   const el = b.closest('.x-whead').nextElementSibling, g = el && el._grid; if (!g) return;
   if (b.dataset.wk === 'edit') g.edit(!g.editing);
-  if (b.dataset.wk === 'add') MSW.gallery(b, g, WK_GAL[el.dataset.wkey]);
+  if (b.dataset.wk === 'add') wkLib(g, b.closest('.x-whead'), WK_GAL[el.dataset.wkey]);
 });
 
 /* ---------- simple spaces' phone Homes (a driver's day, a freelancer, an agency, an office) as kit widgets ----------
@@ -23146,7 +23347,7 @@ lwRender = function(){
   if (!on) { if (LWK.grid) { LWK.grid.destroy(); LWK.grid = null; } col.hidden = true; col.innerHTML = ''; document.body.classList.remove('has-lw'); if (btn) btn.hidden = false; return lwFit(true); }
   document.body.classList.add('has-lw'); col.hidden = false; col.classList.add('ms-dark', 'lw-kit'); if (btn) btn.hidden = true;
   if (!LWK.grid) {
-    col.innerHTML = `<div class="x-whead"><h3 class="x-h">Widgets</h3><span class="sp"></span>${UI.btn({ label: 'Add widget', size: 'sm', icon: xi('plus', 15, 1.4), attrs: { 'data-lwk': 'add' } })}${UI.btn({ label: 'Edit', size: 'sm', attrs: { 'data-lwk': 'edit' } })}</div><div class="lwk-grid"></div>`;
+    col.innerHTML = `<div class="x-whead"><h3 class="x-h">Widgets</h3><span class="sp"></span>${wkBtns(!!LW.edit, 'data-lwk')}</div><div class="lwk-grid"></div>`;
     LWK.grid = MSW.grid(col.querySelector('.lwk-grid'), { layout: 'desk', sizes: ['s', 'm', 'l'], scrollLists: true,   /* small, medium or large (no extra large in the sidebar); lists scroll */
       onOpen(w, t) {
         if (w.preset === 'day.brief' && t) { const s = SPACES.find(x => x.name === t); if (s) return enterSpace(s.id); }
@@ -23159,7 +23360,7 @@ lwRender = function(){
         w.update(MSW.presets['day.focus'].data());
       },
       onChange(l) { LWK.layout = l.map(x => ({ preset: x.preset, size: x.size, id: x.id })); lwkSave(); if (!l.length && !LW.edit) lwRender(); },
-      onEdit(on) { LW.edit = on; const b = col.querySelector('[data-lwk=edit]'); if (b) { b.textContent = on ? 'Done' : 'Edit'; b.classList.toggle('primary', on); } if (!on && !LWK.layout.length) lwRender(); } });
+      onEdit(on) { LW.edit = on; wkBar(col.querySelector('.x-whead'), on, 'data-lwk'); if (!on && !LWK.layout.length) lwRender(); } });   /* the landing adds from its own shelf of live previews (40-landing-lx) */
     LWK.grid.load(LWK.layout.filter(x => MSW.presets[x.preset]));
     UI.anim(col, [{ opacity: 0, transform: 'translateX(-16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: UI.E });
   }
@@ -23173,9 +23374,11 @@ document.addEventListener('click', e => {
   if (b.dataset.lwk === 'edit') LWK.grid.edit(!LWK.grid.editing);
   if (b.dataset.lwk === 'add') MSW.gallery(b, LWK.grid, { cats: ['Your day'] });
 });
-/* the "Widgets" button under the greeting opens the column with the gallery */
-$('#lwAdd').addEventListener('click', () => setTimeout(() => { const b = $('#lwcol [data-lwk=add]'); if (b && LWK.grid) MSW.gallery(b, LWK.grid, { cats: ['Your day'] }); }, 360));
+/* the "Widgets" button under the greeting opens the column in edit mode (21-landing-widgets), and edit mode opens the widget library beside it */
 lwRender();
+
+/* leaving a space ends edit mode at once, so the widget library closes with the space instead of staying over the landing */
+{ const ls = leaveSpace; leaveSpace = function(...a){ if (view === 'space') wkGrids.forEach(g => { if (g.editing) g.edit(false); }); return ls.apply(this, a); }; }
 /* ---------- every app's desktop pages, in Finance's design, built only from the design system ----------
    The bar (UI.mnav with the app's icon and name), a widget dashboard on Home (the widget kit), lists with a big title (UI.ptitle),
    a search and New, and a flat record table (UI.table flat + UI.tmain); a row opens its record page (UI.rbar, UI.rhead, UI.fsec + UI.vrows, UI.rside).
