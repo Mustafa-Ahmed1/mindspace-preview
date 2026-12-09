@@ -4185,6 +4185,8 @@ button.x-tab:not(.on):hover{color:var(--ms-text)}
 
 /* the space button shows the space's logo, as on the landing; a space without one shows its octagon on a ring */
 .x-spc .x-spl{width:34px;height:34px;border-radius:var(--ms-r-round);object-fit:cover;box-sizing:border-box;border:1px solid var(--ms-line);background:var(--ms-white)} /* lint-allow: the logo size, same as the planet it replaces */
+.x-menu .x-mlg{width:var(--ms-s-10);height:var(--ms-s-10);flex:none;border-radius:var(--ms-r-round);object-fit:cover;box-sizing:border-box;border:1px solid var(--ms-line);background:var(--ms-white)}
+.x-menu .x-mlg.fb{display:grid;place-items:center;background:var(--ms-panel)}.x-menu .x-mlg.fb svg{width:58%;height:58%}
 .x-spc .x-spl.fb{display:grid;place-items:center;background:var(--ms-panel)}.x-spc .x-spl.fb svg{width:58%;height:58%}
 /* the AutoHuman mark at the top of the rail: 34px wide, so it outweighs the space logo under it */
 .x-prim .x-logo .lg svg{width:34px;height:21px} /* lint-allow: the mark's size in the rail */
@@ -7637,7 +7639,7 @@ body:is(.theme-light,:not(.theme-light)) .x-btn.round{color:var(--ms-mute)}
 body:is(.theme-light,:not(.theme-light)) .x-ib{transition:background-color var(--ms-t-fast),color var(--ms-t-fast),transform var(--ms-t-fast) var(--ms-e)}
 body:is(.theme-light,:not(.theme-light)) .x-ib:active{transform:scale(.92)}
 body:is(.theme-light,:not(.theme-light)) .x-ib.on{background:var(--ms-tint);color:var(--ms-tint-text)}
-/* send: an accent rounded square, radius 9 */
+/* send: an accent rounded square, radius 8 */
 body:is(.theme-light,:not(.theme-light)) .x-comp .snd,body:is(.theme-light,:not(.theme-light)) .x-calask>button,body:is(.theme-light,:not(.theme-light)) .xt-in button{border-radius:var(--ms-r);background:var(--x-accent);color:var(--x-on);
   box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ms-white) 24%,transparent),0 0 0 1px color-mix(in srgb,var(--x-accent) 72%,var(--ms-black));transition:transform var(--ms-t-fast) var(--ms-e),opacity var(--ms-t)}
 body:is(.theme-light,:not(.theme-light)) .x-comp .snd:active{transform:scale(.92)}
@@ -9673,6 +9675,205 @@ body.calm .st-in{animation:none}
 .st-sdot{width:8px;height:8px;flex:none;border-radius:var(--ms-r-round);background:var(--h)}
 .st-link{font-family:inherit;font-variant-numeric:tabular-nums;word-break:break-all}
 .st-row>.x-pav{flex:none}
+/* ---------- Timesheet (js/56-timesheet.js): Today, My week, By project, Time entries and Team ----------
+   Built from the design system and Time off's page parts (.to-*). These rules draw what's new: today's progress bar, the day's timeline,
+   the entry rows, the week's day bars and the week grid. Projects take the space colours (--ms-space-*), passed in as --c. */
+.ms-apage[data-apapp=ts]{container-type:inline-size}
+.ts-page{font-variant-numeric:tabular-nums}
+.ts-none{margin:0;padding:var(--ms-s-8) 0;text-align:center;font-size:var(--ms-fs-control);color:var(--ms-mute)}
+
+/* Time tracking: today's hours against 8, overtime in green after it */
+.ts-pl{display:inline-flex;align-items:center;gap:var(--ms-s-3);font-size:var(--ms-fs-control);color:var(--ms-mute)}
+.ts-pl svg{color:var(--ms-ok-text)}
+.ts-pl .ot{font-weight:var(--ms-fw-medium);color:var(--ms-ok-text)}
+.ts-pbar{display:flex;gap:var(--ms-s-1);height:var(--ms-s-4);margin:var(--ms-s-2) 0 var(--ms-s-8);border-radius:var(--ms-r-pill);background:var(--ms-raise);overflow:hidden}
+.ts-pbar i{flex:0 0 calc(var(--w) * 1%);border-radius:var(--ms-r-pill);background:var(--ms-accent);transition:flex-basis var(--ms-t) var(--ms-e-soft)}
+.ts-pbar.over i:first-child{flex:1 1 0}
+.ts-pbar i.o{background:var(--ms-green)}
+.ts-acts{display:flex;flex-wrap:wrap;gap:var(--ms-s-4)}
+.ts-acts .ms-btn{flex:1;min-width:140px;font-variant-numeric:tabular-nums} /* lint-allow: two buttons share the row */
+
+/* the day's timeline: logged blocks in the project's colour, unlogged gaps dashed, now as a red line */
+.ts-tl{margin:var(--ms-s-2) 0 var(--ms-s-6)}
+.ts-tl .tr{position:relative;height:40px;border-radius:var(--ms-r-md);background:var(--ms-bg);box-shadow:inset 0 0 0 1px var(--ms-line)} /* lint-allow: the timeline's height */
+.ts-tl .blk,.ts-tl .gap{position:absolute;top:var(--ms-s-3);bottom:var(--ms-s-3);padding:0;border:0;border-radius:var(--ms-r-sm);cursor:pointer;font:inherit}
+.ts-tl .blk{background:var(--c);transition:filter var(--ms-t-fast)}
+.ts-tl .blk:hover{filter:brightness(1.08)}
+.ts-tl .blk+.blk{box-shadow:-2px 0 0 var(--ms-bg)} /* lint-allow: the 2px gap between touching blocks */
+.ts-tl .gap{display:grid;place-items:center;background:transparent;box-shadow:inset 0 0 0 1px var(--ms-line-strong,var(--ms-line));background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--ms-raise) 5px 10px);color:var(--ms-mute);font-size:var(--ms-fs-caption);transition:background-color var(--ms-t-fast)}
+.ts-tl .gap:hover{background-color:var(--ms-tint);color:var(--ms-tint-text)}
+.ts-tl .gap span{overflow:hidden;white-space:nowrap}
+.ts-tl .now{position:absolute;top:calc(var(--ms-s-2) * -1);bottom:calc(var(--ms-s-2) * -1);width:2px;margin-left:-1px;border-radius:var(--ms-r-pill);background:var(--ms-red)} /* lint-allow: the now line */
+.ts-tl .ax{position:relative;height:var(--ms-s-8);margin-top:var(--ms-s-3);font-size:var(--ms-fs-caption);color:var(--ms-mute)}
+.ts-tl .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ts-tl .ax span:first-child{transform:none}
+.ts-tl .ax span:last-child{transform:translateX(-100%)}
+
+/* entries: the time, the project's colour, what it was, billable, the duration */
+.ts-el{display:flex;flex-direction:column}
+.ts-er{display:grid;grid-template-columns:72px 3px minmax(0,1fr) auto auto;align-items:center;gap:var(--ms-s-6);width:100%;padding:var(--ms-s-5) var(--ms-s-2);border:0;border-top:1px solid var(--ms-line);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color var(--ms-t-fast)} /* lint-allow: the time column */
+.ts-er:first-child{border-top:0}
+.ts-er:hover{background:var(--ms-raise)}
+.ts-er.hl{background:var(--ms-tint)}
+.ts-er[data-ts=none]{cursor:default}
+.ts-er[data-ts=none]:hover{background:none}
+.ts-er .tm{font-size:var(--ms-fs-sm);line-height:1.35;color:var(--ms-mute)}
+.ts-er>i{align-self:stretch;border-radius:var(--ms-r-pill);background:var(--c)}
+.ts-er .t{display:flex;flex-direction:column;gap:var(--ms-s-1);min-width:0}
+.ts-er .t b,.ts-er .t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ts-er .t b{font-weight:var(--ms-fw-medium)}
+.ts-er .t small{font-size:var(--ms-fs-sm);color:var(--ms-mute)}
+.ts-er .h{min-width:56px;text-align:end;font-weight:var(--ms-fw-medium)} /* lint-allow: lines the durations up */
+.ts-er.gap{cursor:default}
+.ts-er.gap:hover{background:none}
+.ts-er.gap>i{background:repeating-linear-gradient(180deg,var(--ms-line) 0 4px,transparent 4px 7px)}
+.ts-er.gap .t b{color:var(--ms-mute);font-weight:var(--ms-fw-regular)}
+.ts-er.gap .h{color:var(--ms-mute)}
+.ts-days .ts-day[hidden]{display:none}
+.ts-days .ts-er{padding-inline:var(--ms-s-7)}
+
+/* the week as day bars: green at 8 hours, red under, amber today, grey still to come */
+.ts-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--ms-s-4);margin:var(--ms-s-4) 0 var(--ms-s-8)}
+.ts-bars button{display:flex;flex-direction:column;align-items:center;gap:var(--ms-s-3);padding:var(--ms-s-2) 0;border:0;border-radius:var(--ms-r-md);background:none;color:inherit;font:inherit;cursor:pointer;transition:background-color var(--ms-t-fast)}
+.ts-bars button:hover:not(:disabled){background:var(--ms-raise)}
+.ts-bars button:disabled{cursor:default}
+.ts-bars small{font-size:var(--ms-fs-caption);color:var(--ms-mute)}
+.ts-bars .b{position:relative;display:block;width:24px;height:96px;border-radius:var(--ms-r-sm);background:var(--ms-raise);overflow:hidden} /* lint-allow: the bar's size */
+.ts-bars .b i{position:absolute;inset:auto 0 0;height:calc(var(--h) * 1%);border-radius:var(--ms-r-sm);background:var(--ms-mute);transition:height var(--ms-t) var(--ms-e-soft)}
+.ts-bars .ok .b i{background:var(--ms-green)}
+.ts-bars .bad .b i{background:var(--ms-red)}
+.ts-bars .now .b i{background:var(--ms-amber)}
+.ts-bars b{font-size:var(--ms-fs-sm);font-weight:var(--ms-fw-medium)}
+.ts-bars .now b{color:var(--ms-warn-text)}
+.ts-kv{display:flex;flex-direction:column;gap:var(--ms-s-4);font-size:var(--ms-fs-control)}
+.ts-kv>div{display:flex;justify-content:space-between;gap:var(--ms-s-6)}
+.ts-kv span{color:var(--ms-mute)}
+.ts-kv b{font-weight:var(--ms-fw-semibold)}
+.ts-kv.row{flex-direction:row;gap:var(--ms-s-12)}
+.ts-kv.row>div{flex-direction:column;gap:var(--ms-s-1)}
+.ts-kv.row span{font-size:var(--ms-fs-sm)}
+.ts-wnav{display:inline-flex;align-items:center;gap:var(--ms-s-2)}
+.ts-wnav b{min-width:112px;text-align:center;font-size:var(--ms-fs-control);font-weight:var(--ms-fw-medium)} /* lint-allow: keeps the arrows still */
+
+/* My week and Team: rows × Saturday to Friday, totals at the end and the bottom; Friday shaded as the weekend */
+.ts-wcard{overflow-x:auto}
+.ts-wk{--tk:minmax(220px,1fr);min-width:760px} /* lint-allow: the grid's narrowest width before it scrolls */
+.ts-wk.team{--tk:minmax(200px,1fr)}
+.ts-wr{display:grid;grid-template-columns:var(--tk) repeat(7,72px) 72px;align-items:stretch;border-top:1px solid var(--ms-line)} /* lint-allow: the day columns */
+.ts-wk.team .ts-wr{grid-template-columns:var(--tk) repeat(7,64px) 64px 104px} /* lint-allow: the day and status columns */
+.ts-wr.hd{border-top:0;font-size:var(--ms-fs-sm);color:var(--ms-mute)}
+.ts-wr>span{display:flex;align-items:center;min-width:0;padding:var(--ms-s-4) var(--ms-s-4)}
+.ts-wr .tk{gap:var(--ms-s-5);padding-inline-start:var(--ms-s-8)}
+.ts-wr .tk>i:not(.ms-av){flex:none;width:var(--ms-s-4);height:var(--ms-s-4);border-radius:var(--ms-r-pill);background:var(--c)}
+.ts-wr .tk>.nm{display:flex;flex-direction:column;gap:var(--ms-s-1);min-width:0}
+.ts-wr .tk b,.ts-wr .tk small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ts-wr .tk b{font-weight:var(--ms-fw-medium)}
+.ts-wr .tk small{font-size:var(--ms-fs-sm);color:var(--ms-mute)}
+.ts-wr .dc,.ts-wr .tot{justify-content:center;text-align:center}
+.ts-wr.hd .dc{flex-direction:column;gap:var(--ms-s-1)}
+.ts-wr.hd .dc b{font-weight:var(--ms-fw-medium);color:var(--ms-text)}
+.ts-wr.hd .dc small{font-size:var(--ms-fs-caption)}
+.ts-wr .dc.we{background:var(--ms-raise)}
+.ts-wr.hd .dc.now b{color:var(--ms-accent-ink,var(--ms-accent))}
+.ts-wr .tot{font-weight:var(--ms-fw-semibold)}
+.ts-wr .st{justify-content:flex-start}
+.ts-wr.sum{background:var(--ms-bg);font-weight:var(--ms-fw-semibold)}
+.ts-wr.sum .dc.under{color:var(--ms-bad-text)}
+.ts-wr.pr{width:100%;padding:0;border-inline:0;border-bottom:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color var(--ms-t-fast)}
+.ts-wr.pr:hover{background:var(--ms-raise)}
+.ts-wr .dc.under{color:var(--ms-bad-text)}
+#ws .ts-cell{width:56px;height:var(--ms-size-control);padding:0 var(--ms-s-2);border:1px solid var(--ms-line);border-radius:var(--ms-r-sm);background:var(--ms-panel);color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:center;transition:border-color var(--ms-t-fast),background-color var(--ms-t-fast)} /* lint-allow: the cell's width */
+#ws .ts-cell:hover:not(:disabled){border-color:var(--ms-mute)}
+#ws .ts-cell:focus{outline:0;border-color:var(--ms-accent);background:var(--ms-panel)}
+#ws .ts-cell::placeholder{color:var(--ms-mute)}
+#ws .ts-cell:disabled{border-color:transparent;background:transparent}
+.ts-cv{color:inherit}
+.ts-wr.add{display:block;padding:var(--ms-s-3) var(--ms-s-6)}
+.ts-addr{display:inline-flex;align-items:center;gap:var(--ms-s-3);padding:var(--ms-s-3) var(--ms-s-4);border:0;border-radius:var(--ms-r-sm);background:none;color:var(--ms-accent-ink,var(--ms-accent));font:inherit;font-size:var(--ms-fs-control);font-weight:var(--ms-fw-medium);cursor:pointer;transition:background-color var(--ms-t-fast)}
+.ts-addr:hover{background:var(--ms-tint)}
+.ts-wk .ts-none{border-top:1px solid var(--ms-line)}
+.ts-wfoot{display:flex;align-items:center;gap:var(--ms-s-8);padding:var(--ms-s-7) var(--ms-s-8);border-top:1px solid var(--ms-line)}
+.ts-wfoot .sp{flex:1}
+.ts-dlgw .ts-wk{min-width:700px} /* lint-allow: a person's week in its dialog */
+.ts-dlgw .to-body{overflow-x:auto}
+
+/* By project: a dot, the name, hours, a bar, the share of the week, then its tasks */
+.ts-proj{display:flex;flex-direction:column}
+.ts-pr{display:flex;flex-direction:column;gap:var(--ms-s-3);padding:var(--ms-s-8) 0;border-top:1px solid var(--ms-line)}
+.ts-pr:first-child{border-top:0;padding-top:0}
+.ts-pr:last-child{padding-bottom:0}
+.ts-pr .hd{display:flex;align-items:center;gap:var(--ms-s-4)}
+.ts-pr .hd i{width:var(--ms-s-5);height:var(--ms-s-5);border-radius:var(--ms-r-pill);background:var(--c)}
+.ts-pr .hd b{font-weight:var(--ms-fw-medium)}
+.ts-pr .hd .sp{flex:1}
+.ts-pr .hd .h{font-weight:var(--ms-fw-semibold)}
+.ts-pr>small{font-size:var(--ms-fs-sm);color:var(--ms-mute)}
+.ts-share{display:block;height:var(--ms-s-4);border-radius:var(--ms-r-pill);background:var(--ms-raise);overflow:hidden}
+.ts-share i{display:block;width:calc(var(--w) * 1%);height:100%;border-radius:var(--ms-r-pill);background:var(--c);transition:width var(--ms-t) var(--ms-e-soft)}
+.ts-pr .tk{display:flex;flex-direction:column;gap:var(--ms-s-2);margin-top:var(--ms-s-2);padding-inline-start:var(--ms-s-9)}
+.ts-pr .tk>div{display:flex;justify-content:space-between;gap:var(--ms-s-6);font-size:var(--ms-fs-sm);color:var(--ms-mute)}
+.ts-pr .tk b{font-weight:var(--ms-fw-medium);color:var(--ms-text)}
+
+/* Log time */
+.ts-form{display:flex;flex-direction:column;gap:var(--ms-s-8)}
+.ts-form .ms-dd{width:100%}
+.ts-period{display:flex;flex-direction:column;gap:var(--ms-s-3)}
+.ts-period>.lbl{display:flex;justify-content:space-between;font-size:var(--ms-fs-sm);font-weight:var(--ms-fw-medium)}
+.ts-period>.lbl .aside{font-weight:var(--ms-fw-medium);color:var(--ms-accent-ink,var(--ms-accent));font-variant-numeric:tabular-nums}
+.ts-clash{display:flex;gap:var(--ms-s-3);align-items:flex-start;margin:0;font-size:var(--ms-fs-sm);color:var(--ms-warn-text)}
+.ts-clash[hidden]{display:none}
+.ts-clash svg{flex:none;margin-top:var(--ms-s-1)}
+
+@container (max-width:880px){.ts-kv.row{gap:var(--ms-s-8)}}
+@media (prefers-reduced-motion:reduce){.ts-pbar i,.ts-bars .b i,.ts-share i{transition:none}}
+/* ---------- Timesheet on phones (js/57-timesheet-phone.js): Today · Entries · Team ----------
+   Reuses the desktop app's timeline, entry rows, day bars and share bars (56-timesheet.css) and the phone parts of Time off and Attendance (.tom-*, .atm-*). */
+#ws.mob .tsm-track{display:flex;flex-direction:column;gap:var(--ms-s-4)}
+#ws.mob .tsm-track .m-lbl{margin:0}
+#ws.mob .tsm-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--ms-s-3);font-variant-numeric:tabular-nums}
+#ws.mob .tsm-big b{font-size:var(--ms-fs-phone-title);font-weight:var(--ms-fw-semibold)}
+#ws.mob .tsm-big span{font-size:var(--ms-fs-phone);color:var(--ms-mute)}
+#ws.mob .tsm-big em{margin-inline-start:auto;font-style:normal;font-size:var(--ms-fs-body);font-weight:var(--ms-fw-medium);color:var(--ms-ok-text)}
+#ws.mob .tsm-track .ts-pbar{margin:0 0 var(--ms-s-4)}
+#ws.mob .tsm-track .m-row2 .ms-btn{gap:var(--ms-s-3);font-variant-numeric:tabular-nums}
+#ws.mob .tsm-seg{display:flex;width:100%;margin-top:var(--ms-s-8)}
+#ws.mob .tsm-seg button{flex:1}
+#ws.mob .tsm-day{display:flex;flex-direction:column}
+#ws.mob .tsm-tl{margin-top:0}
+#ws.mob .tsm-day .ts-er{grid-template-columns:68px 3px minmax(0,1fr) auto;gap:var(--ms-s-5);padding-inline:0} /* lint-allow: the time column on a phone */
+#ws.mob .tsm-day .ts-er .ms-tag{display:none}
+#ws.mob .tsm-day .ts-er.gap{grid-template-columns:68px 3px minmax(0,1fr) auto auto} /* lint-allow: the time column on a phone */
+#ws.mob .tsm-day .ts-er .t b{font-size:var(--ms-fs-phone)}
+#ws.mob .tsm-day .ts-er .tm{font-size:var(--ms-fs-body);white-space:nowrap}
+#ws.mob .tsm-wn{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--ms-s-4)}
+#ws.mob .tsm-wn b{font-size:var(--ms-fs-phone);font-weight:var(--ms-fw-medium)}
+#ws.mob .tsm-sum{margin-top:0}
+#ws.mob .tsm-proj{display:flex;flex-direction:column;gap:var(--ms-s-8)}
+#ws.mob .tsm-proj>div{display:flex;flex-direction:column;gap:var(--ms-s-3)}
+#ws.mob .tsm-proj .hd{display:flex;align-items:center;gap:var(--ms-s-4);font-size:var(--ms-fs-phone)}
+#ws.mob .tsm-proj .hd i{width:var(--ms-s-5);height:var(--ms-s-5);border-radius:var(--ms-r-pill);background:var(--c)}
+#ws.mob .tsm-proj .hd b{flex:1;font-weight:var(--ms-fw-medium)}
+#ws.mob .tsm-proj .hd span{font-weight:var(--ms-fw-semibold);font-variant-numeric:tabular-nums}
+#ws.mob .tsm-proj small{font-size:var(--ms-fs-body);color:var(--ms-mute)}
+#ws.mob .tsm-ask>button{display:flex;align-items:center;gap:var(--ms-s-6);width:100%;min-height:52px;padding:var(--ms-s-4) var(--ms-s-8);font-size:var(--ms-fs-phone);color:var(--ms-text);text-align:start} /* lint-allow: a phone row */
+#ws.mob .tsm-ask>button+button{border-top:1px solid var(--ms-line)}
+#ws.mob .tsm-ask>button span{flex:1}
+#ws.mob .tsm-ask>button svg:first-child{color:var(--ms-accent-ink)}
+#ws.mob .tsm-ask>button svg:last-child{color:var(--ms-dim)}
+#ws.mob .tsm-ans{display:flex;gap:var(--ms-s-5);padding:var(--ms-s-7) var(--ms-s-8);border-top:1px solid var(--ms-line);background:var(--ms-tint);font-size:var(--ms-fs-body);line-height:1.5;animation:maIn var(--ms-t-panel) var(--ms-e)}
+#ws.mob .tsm-ans svg{flex:none;color:var(--ms-accent-ink)}
+#ws.mob .tsm-in{display:flex;align-items:center;gap:var(--ms-s-3);padding:var(--ms-s-5) var(--ms-s-6) var(--ms-s-5) var(--ms-s-8);border-top:1px solid var(--ms-line)}
+#ws.mob .tsm-in input{flex:1;min-width:0;border:0;background:none;font-size:var(--ms-fs-phone)}
+#ws.mob .tsm-in input:focus{outline:0}
+#ws.mob .tsm-q{display:flex;align-items:center;gap:var(--ms-s-4);margin-bottom:var(--ms-s-4)}
+#ws.mob .tsm-q input{flex:1;min-width:0;border:0;background:none;font-size:var(--ms-fs-phone)}
+#ws.mob .tsm-q input:focus{outline:0}
+#ws.mob .tsm-el .tsm-c{flex:none;align-self:stretch;width:3px;border-radius:var(--ms-r-pill);background:var(--c)} /* lint-allow: the project's colour bar */
+#mSheet .ts-period{margin-top:var(--ms-s-6)}
+#mSheet .ms-field+.ms-field,#mSheet .ms-field+.ts-period{margin-top:var(--ms-s-6)}
+#mSheet .ms-opt{margin-top:var(--ms-s-6)}
+@media (prefers-reduced-motion:reduce){#ws.mob .tsm-ans{animation:none}}
+#mSheet .to-row2 .ms-field{margin-top:0}
 /* ===== Accounting app (Al-Ghadeer AG Finance) — built on the Mindspace design system ===== */
 .agx{container-type:inline-size;padding:20px 0 112px;max-width:1240px}
 .agx *{box-sizing:border-box}
@@ -15355,7 +15556,7 @@ function sideHTML(s, d, sel){
     <header class="x-sh"><button class="x-logo" data-a="leave" aria-label="AutoHuman Mindspace, back to all spaces" title="AutoHuman Mindspace · All spaces"><span class="lg">${RINGS(28)}</span><span class="hm">${xi('homeR', 25, 1.700)}</span></button><button class="x-switch" data-a="menu" aria-haspopup="menu" aria-expanded="false" title="Switch space"><b>${esc(s.name)}</b>${CH.dd}</button><button class="x-btn" data-a="side" aria-label="Collapse the sidebar">${xi('toggle', 16, 1.3)}</button></header>
     <div class="x-menu" id="wsMenu" role="menu" hidden>
       <button role="menuitem" data-a="leave"><em class="ring">${RINGS(19)}</em><b>All spaces</b><i>Esc</i></button><hr>
-      ${SPACES.map(o => `<button role="menuitem" data-a="hop" data-id="${o.id}" aria-current="${o.id === s.id}"><canvas data-th="${o.id}" width="40" height="40"></canvas><b>${esc(o.name)}</b>${o.id === s.id ? xi('check', 18, 1.6) : o.items.length ? `<span class="x-badge">${o.items.length}</span>` : ''}</button>`).join('')}
+      ${SPACES.map(o => `<button role="menuitem" data-a="hop" data-id="${o.id}" aria-current="${o.id === s.id}">${LX_LOGOS[o.id] ? `<img class="x-mlg" src="${LX_LOGOS[o.id]}" alt="">` : `<span class="x-mlg fb" aria-hidden="true">${LX_SHAPE(o.mark || 'oct', o.hue)}</span>`}<b>${esc(o.name)}</b>${o.id === s.id ? xi('check', 18, 1.6) : o.items.length ? `<span class="x-badge">${o.items.length}</span>` : ''}</button>`).join('')}
     </div>
     <button class="x-new" data-a="new">${PLUS15}New Chat</button>
     <div class="x-nav">
@@ -16246,7 +16447,7 @@ function primHTML(s, d){
     <button class="x-spc" data-a="menu" aria-haspopup="menu" aria-expanded="false" data-tip="Switch space">${LX_LOGOS[s.id] ? `<img class="x-spl" src="${LX_LOGOS[s.id]}" alt="">` : `<span class="x-spl fb" aria-hidden="true">${LX_SHAPE(s.mark || 'oct', s.hue)}</span>`}<i>${sv(8, 5, 'M1 1l3 3 3-3', 1.6)}</i></button>
     <div class="x-menu" id="wsMenu" role="menu" hidden>
       <button role="menuitem" data-a="leave"><em class="ring">${RINGS(19)}</em><b>All spaces</b><i>Esc</i></button><hr>
-      ${SPACES.map(o => `<button role="menuitem" data-a="hop" data-id="${o.id}" aria-current="${o.id === s.id}"><canvas data-th="${o.id}" width="40" height="40"></canvas><b>${esc(o.name)}</b>${o.id === s.id ? xi('check', 18, 1.6) : o.items.length ? `<span class="x-badge">${o.items.length}</span>` : ''}</button>`).join('')}
+      ${SPACES.map(o => `<button role="menuitem" data-a="hop" data-id="${o.id}" aria-current="${o.id === s.id}">${LX_LOGOS[o.id] ? `<img class="x-mlg" src="${LX_LOGOS[o.id]}" alt="">` : `<span class="x-mlg fb" aria-hidden="true">${LX_SHAPE(o.mark || 'oct', o.hue)}</span>`}<b>${esc(o.name)}</b>${o.id === s.id ? xi('check', 18, 1.6) : o.items.length ? `<span class="x-badge">${o.items.length}</span>` : ''}</button>`).join('')}
     </div>
     ${X.side === 'full' ? '' : `<button class="x-ps x-pshow" data-a="side" aria-label="Show the sidebar" data-tip="Show sidebar">${xi('toggle', 20, 1.35)}</button>`}
     <i class="x-psep"></i>
@@ -20099,7 +20300,7 @@ const MOB_KIND = { view: 'Simple app' };
 let MOB_LAY = {}; try { MOB_LAY = JSON.parse(localStorage.getItem('ms-mob-apps') || '{}') || {}; } catch (e) { MOB_LAY = {}; }
 const mobLaySave = () => { try { localStorage.setItem('ms-mob-apps', JSON.stringify(MOB_LAY)); } catch (e) { /* private window: the layout lasts this visit */ } };
 /* favourites, folders and the rest, in your order. Full apps are a:id, so a Files screen and the Files app never mix; a folder is f:id in the order */
-const MOB_LAST3 = ['a:leave', 'a:att', 'a:proj', 'a:recr', 'a:exp', 'a:payroll', 'a:perf', 'a:appr'];   /* Time off, Attendance, Projects, Recruitment, Expenses, Payroll, Performance, Approvals: the finished apps, at the end of All apps */
+const MOB_LAST3 = ['a:leave', 'a:att', 'a:proj', 'a:ts', 'a:recr', 'a:exp', 'a:payroll', 'a:perf', 'a:appr'];   /* Time off, Attendance, Projects, Timesheet, Recruitment, Expenses, Payroll, Performance, Approvals: the finished apps, at the end of All apps */
 function mobLayout(id, B){
   const full = (B.full === 'all' ? APPS.filter(a => !a.spaces || a.spaces.includes(id)).map(a => a.id) : B.full || []).map(a => 'a:' + a), every = [...B.views, ...full], L = MOB_LAY[id] || {};
   const fav = (L.fav || B.fav || []).filter(k => every.includes(k));
@@ -30563,6 +30764,466 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
   addEventListener('keydown', ev => { if ((ev.metaKey || ev.ctrlKey) && ev.key === ',') { ev.preventDefault(); D ? D.close() : openSettings(); } });
   window.openSettingsDlg = openSettings;
 })();
+/* ---------- Timesheet: an app of its own for logging hours (GitLab #11, T18 · the Timesheet week grid) ----------
+   Most people only log their hours and never manage projects, so time has its own app. It works on the same projects and tasks as Projects
+   (window.PJD from 41-projects.js), and a submitted week becomes a Timesheet there, so its hours land on the project's costs.
+   - Today: the Time tracking card (today's hours against 8, overtime, Start timer / Stop, Log time), the day's timeline (logged time in each
+     project's colour, unlogged gaps dashed, each with + Log) and its entries; at the side, this week as day bars.
+   - My week: the week grid. Tasks are rows, Saturday to Friday are columns (Friday is the weekend), you type the hours in a cell, and every row
+     and day has its total. Submit week sends it to your manager.
+   - By project: the week's hours per project and its share of the week. Time entries: every entry, grouped by day. Team (leads): each person's week.
+   Log time is one dialog (a sheet on phones): project, task (optional), what you did, the date and from–to with the duration.
+   The week starts on Saturday. The day's target is 8 hours, the week's 48 (Saturday to Thursday). The phone app is 57-timesheet-phone.js. */
+(() => {
+  const J = window.PJD, TX = window.TOX, AT = window.ATX; if (!J || !TX || !AT || !window.APPX) return;
+  const { PROJ, TASK, TS, P, T, PER, addD, pad } = J;
+  const { TODAY, ME, BOSS, MINE, MON, MONL, DOW, D, dialog, head, foot, xb } = TX;
+  const NOW = AT.NOW, hm = AT.hm;
+  XP.timesheet = softenSVG('<circle cx="12" cy="13.500" r="7"/><path d="M12 10v3.500l2.300 1.400M9.500 3h5M12 3v3.500M18.500 6.500l1.200-1.200"/>', 3);
+
+  const NAV = [['Today'], ['My week'], ['By project'], ['Time entries'], ['Team']];
+  APPS.push({ id: 'ts', name: 'Timesheet', d: 'Log your hours and submit your week', ic: 'timesheet', tone: 'green', title: 'Timesheet', sub: 'Your hours, your week and your team’s.', cta: 'Log time',
+    nav: NAV, spaces: ['swibit', 'najaf', 'karbala'], stats: [], tt: '', cols: [], rows: [] });
+
+  /* ---------- time ---------- */
+  const TARGET = 480, WEEK_T = 6 * TARGET;                       /* 8 hours a day, Saturday to Thursday */
+  const dow = s => D(s).getDay();
+  const satOf = s => addD(s, -((dow(s) + 1) % 7));                /* the week starts on Saturday */
+  const daysOf = sat => [0, 1, 2, 3, 4, 5, 6].map(i => addD(sat, i));
+  const weekend = s => dow(s) === 5;                              /* Friday */
+  const dur = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}h ${r}m` : `${h}h`) : `${r}m`; };
+  const hnum = m => { const v = Math.round(m / 60 * 100) / 100; return v ? String(v) : ''; };
+  const hshort = m => { const v = Math.round(m / 60 * 10) / 10; return (v % 1 ? v.toFixed(1) : String(v)) + 'h'; };
+  const dayLbl = s => `${DOW[dow(s)]} ${D(s).getDate()} ${MON[D(s).getMonth()]}`;
+  const dayLong = s => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dow(s)]} ${D(s).getDate()} ${MONL[D(s).getMonth()]}`;
+  const wkLbl = sat => { const a = D(sat), b = D(addD(sat, 6)); return a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MON[b.getMonth()]}` : `${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]}`; };
+  const toHHMM = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const toMin = v => { const [h, m] = String(v || '').split(':').map(Number); return isNaN(h) ? null : h * 60 + (m || 0); };
+  const CUR = satOf(TODAY);
+
+  /* ---------- projects, tasks and their colours ---------- */
+  const OPEN = PROJ.filter(p => p.status === 'Open');
+  const COLS = ['sky', 'pink', 'gold', 'violet', 'coral', 'sage', 'slate'];
+  const colOf = pid => { const i = OPEN.findIndex(p => p.id === pid); return `var(--ms-space-${COLS[i < 0 ? 6 : i % COLS.length]})`; };
+  const tasksOf = pid => TASK.filter(t => t.project === pid && !t.group && !['Cancelled', 'Template', 'Completed'].includes(t.status));
+  const pName = pid => (P(pid) || { name: 'No project' }).name;
+  const billOf = pid => (P(pid) || {}).type === 'Clients';
+
+  /* ---------- entries: one block of time each ---------- */
+  const E = []; let eid = 0;
+  const put = (who, d, f, t, p, task, desc, bill) => { const e = { id: 'te' + (++eid), who, d, f, t, p, task: task || '', desc: desc || '', bill: bill == null ? billOf(p) : !!bill }; E.push(e); return e; };
+  const titleOf = e => e.desc || (e.task && T(e.task) ? T(e.task).subject : pName(e.p));
+  const of = (who, d) => E.filter(e => e.who === who && e.d === d).sort((a, b) => a.f - b.f);
+  const minsOf = L => L.reduce((s, e) => s + e.t - e.f, 0);
+  const dayMins = (who, d) => minsOf(of(who, d));
+  const weekE = (who, sat) => { const dd = daysOf(sat); return E.filter(e => e.who === who && dd.includes(e.d)); };
+  const weekMins = (who, sat) => minsOf(weekE(who, sat));
+  const billPct = L => { const m = minsOf(L); return m ? Math.round(minsOf(L.filter(e => e.bill)) / m * 100) : 0; };
+
+  /* test data: your last six weeks, and two weeks for each person you lead */
+  let seed = 41119; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const MYP = OPEN.slice(0, 4).map(p => p.id);
+  /* a week works on a few tasks: one per project, and a second on the first */
+  const rowsFor = plist => { const R = plist.map(p => [p, (pick(tasksOf(p)) || {}).id || '']), L = tasksOf(plist[0]); if (L.length > 1) R.push([plist[0], L.find(t => t.id !== R[0][1]).id]); return R; };
+  const fillDay = (who, d, R, goal, sync) => {
+    let t = 540;
+    if (sync) { put(who, d, 540, 570, R[0][0], '', 'Daily sync'); t = 570; }
+    while (t < 540 + goal) { const [p, task] = pick(R), len = Math.min(540 + goal - t, pick([45, 60, 90, 105, 120, 150])); if (len < 15) break;
+      put(who, d, t, t + len, p, task); t += len + (rnd() < .25 ? 15 : 0); }
+  };
+  for (let w = 5; w >= 0; w--) { const R = rowsFor(MYP); daysOf(addD(CUR, -7 * w)).forEach((d, i) => {
+    if (i > 5 || d >= TODAY) return;
+    const goal = w === 0 && i === 2 ? 330 : w === 2 && i === 4 ? 360 : pick([450, 480, 480, 510, 540, 480]);   /* a short Monday this week */
+    fillDay(ME, d, R, goal, true);
+  }); }
+  /* today, as far as now: a gap before lunch, and the last half hour not logged yet */
+  { const [a, b, c] = MYP, tk = p => (tasksOf(p)[0] || {}).id;
+    put(ME, TODAY, 540, 570, a, '', 'Daily sync'); put(ME, TODAY, 570, 690, b, tk(b)); put(ME, TODAY, 690, 735, c, tk(c), 'Wrote the attendance API section');
+    put(ME, TODAY, 765, 810, b, tk(b), 'UX research notes'); }
+  MINE.forEach((n, k) => { const plist = OPEN.slice(k % 5, k % 5 + 3).map(p => p.id);
+    [1, 0].forEach(w => { const R = rowsFor(plist); daysOf(addD(CUR, -7 * w)).forEach((d, i) => { if (i > 5 || d > TODAY) return;
+      const goal = d === TODAY ? 180 + k * 15 : n === 'Nabil Hasan' ? pick([240, 300, 360]) : pick([450, 480, 480, 495, 510, 480]);
+      fillDay(n, d, R, goal, false); }); }); });
+
+  /* each person's week: Draft until it's submitted */
+  const WK = {}, wkey = (who, sat) => who + '|' + sat;
+  const wk = (who, sat) => WK[wkey(who, sat)] || (WK[wkey(who, sat)] = { status: sat < CUR ? 'Submitted' : 'Draft', at: sat < CUR ? addD(sat, 5) : '' });
+  wk('Hadi Jawad', addD(CUR, -7)).status = 'Draft';               /* last week, still not in */
+  const late = (who, sat) => sat < CUR && wk(who, sat).status === 'Draft';
+
+  /* submitting a week makes it a Timesheet in Projects, so its hours reach the project and task */
+  const toProjects = (who, sat) => { const L = weekE(who, sat); if (!L.length) return;
+    const id = 'TS-2026-' + pad(TS.length + 1, 5), act = { act: 'Execution', br: 35000, cr: 20000 };
+    TS.push({ id, emp: PER(who).emp, status: 'Submitted', start: sat, end: addD(sat, 5), note: 'From the Timesheet app', company: 'Swibit', made: 'today',
+      logs: L.map(e => ({ act: act.act, date: e.d, hours: Math.round((e.t - e.f) / 60 * 100) / 100, project: e.p, task: e.task, bill: e.bill ? 'Yes' : 'No', br: act.br, cr: act.cr, desc: e.desc })) }); };
+  const submit = (who, sat) => { const w = wk(who, sat); w.status = 'Submitted'; w.at = TODAY; toProjects(who, sat); };
+
+  /* gaps: unlogged time of 15 minutes or more between entries, and on today up to now */
+  const gapsOf = (who, d) => { const L = of(who, d), G = []; if (!L.length) return G;
+    for (let i = 1; i < L.length; i++) if (L[i].f - L[i - 1].t >= 15) G.push({ f: L[i - 1].t, t: L[i].f });
+    if (d === TODAY) { const end = Math.max(...L.map(e => e.t)), n = NOW(); if (n - end >= 15) G.push({ f: end, t: n }); }
+    return G; };
+
+  /* the timer: real seconds on the screen; the time logged is the app's clock */
+  const S = { run: null, sat: CUR, psat: CUR, tsat: CUR, q: '', rows: {}, hl: null };
+  const elapsed = () => { const s = Math.floor((Date.now() - S.run.t0) / 1000); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+
+  /* ---------- shared drawings ---------- */
+  /* the day's timeline: hours along the bottom, logged blocks, dashed gaps, the red line at now */
+  const timeline = (who, d, cls = '') => { const L = of(who, d), G = gapsOf(who, d), n = d === TODAY ? NOW() : null;
+    const a0 = Math.min(480, ...L.map(e => Math.floor(e.f / 60) * 60)), z0 = Math.max(1080, ...L.map(e => Math.ceil(e.t / 60) * 60), n ? Math.ceil(n / 60) * 60 : 0);
+    const x = t => (t - a0) / (z0 - a0) * 100, hrs = []; for (let h = a0; h <= z0; h += 60) hrs.push(h);
+    return `<div class="ts-tl ${cls}" role="img" aria-label="${esc(`${dayLong(d)}: ${dur(minsOf(L))} logged${G.length ? `, ${dur(minsOf(G))} not logged` : ''}`)}">
+      <div class="tr">${L.map(e => `<button class="blk" style="left:${x(e.f)}%;width:${x(e.t) - x(e.f)}%;--c:${colOf(e.p)}" data-ts="edit" data-id="${e.id}" data-tip="${esc(`${titleOf(e)} · ${hm(e.f)} – ${hm(e.t)}`)}" aria-label="${esc(titleOf(e))}"></button>`).join('')}
+        ${G.map(g => `<button class="gap" style="left:${x(g.f)}%;width:${x(g.t) - x(g.f)}%" data-ts="gap" data-d="${d}" data-f="${g.f}" data-t="${g.t}" data-tip="Log ${dur(g.t - g.f)} · ${hm(g.f)} – ${hm(g.t)}" aria-label="Log ${dur(g.t - g.f)} not logged"><span>${g.t - g.f >= 40 ? dur(g.t - g.f) : ''}</span></button>`).join('')}
+        ${n != null ? `<i class="now" style="left:${x(n)}%"></i>` : ''}</div>
+      <div class="ax">${hrs.map((h, i) => `<span style="left:${x(h)}%">${i % 2 ? '' : hm(h).replace(':00', '')}</span>`).join('')}</div></div>`; };
+  /* the day's entries in time order, with the gaps as rows you can log */
+  const entryRows = (who, d, mine) => { const L = of(who, d).map(e => ({ e, f: e.f })), G = mine ? gapsOf(who, d).map(g => ({ g, f: g.f })) : [];
+    const R = [...L, ...G].sort((a, b) => a.f - b.f);
+    if (!R.length) return `<p class="ts-none">Nothing logged ${d === TODAY ? 'yet. Start the timer, or Log time.' : 'on this day.'}</p>`;
+    return `<div class="ts-el">${R.map(r => r.e ? `<button class="ts-er${S.hl === r.e.id ? ' hl' : ''}" data-ts="${mine ? 'edit' : 'none'}" data-id="${r.e.id}"><span class="tm">${hm(r.e.f)}<br>${hm(r.e.t)}</span><i style="--c:${colOf(r.e.p)}"></i><span class="t"><b>${esc(titleOf(r.e))}</b><small>${esc(pName(r.e.p))}${r.e.task && r.e.desc && T(r.e.task) ? ' · ' + esc(T(r.e.task).subject) : ''}</small></span>${r.e.bill ? UI.tag('Billable', 'info') : ''}<span class="h">${dur(r.e.t - r.e.f)}</span></button>`
+      : `<div class="ts-er gap"><span class="tm">${hm(r.g.f)}<br>${hm(r.g.t)}</span><i></i><span class="t"><b>Not logged</b></span>${UI.btn({ label: 'Log', size: 'sm', icon: xi('plus', 14, 1.5), attrs: { 'data-ts': 'gap', 'data-d': d, 'data-f': r.g.f, 'data-t': r.g.t } })}<span class="h">${dur(r.g.t - r.g.f)}</span></div>`).join('')}</div>`; };
+  /* the week as day bars: green at the target, red under it, amber today, grey still to come */
+  const dayBars = (who, sat, act = 'day') => `<div class="ts-bars">${daysOf(sat).slice(0, 6).map(d => { const m = dayMins(who, d), up = d > TODAY, k = up ? 'up' : d === TODAY ? 'now' : m >= TARGET ? 'ok' : 'bad';
+    return `<button class="${k}" data-ts="${act}" data-d="${d}" ${up ? 'disabled' : ''} aria-label="${esc(`${dayLong(d)}: ${up ? 'still to come' : dur(m)}`)}"><small>${up ? 'Upc.' : hshort(m)}</small><span class="b"><i style="--h:${Math.min(100, m / (TARGET * 1.25) * 100)}"></i></span><b>${DOW[dow(d)]}</b></button>`; }).join('')}</div>`;
+  const weekNav = (k, sat) => `<span class="ts-wnav">${UI.ib({ icon: xi('left', 15, 1.4), label: 'Previous week', attrs: { 'data-ts': 'wk', 'data-k': k, 'data-d': -7 } })}<b>${wkLbl(sat)}</b>${UI.ib({ icon: xi('right', 15, 1.4), label: 'Next week', attrs: { 'data-ts': 'wk', 'data-k': k, 'data-d': 7, ...(sat >= CUR ? { disabled: '' } : {}) } })}</span>`;
+  const stTag = (who, sat) => late(who, sat) ? UI.tag('Late', 'bad') : wk(who, sat).status === 'Submitted' ? UI.tag('Submitted', 'ok') : UI.tag('Draft');
+  /* today's hours against the target, with overtime */
+  const progress = () => { const m = dayMins(ME, TODAY), ot = m - TARGET;
+    return { m, line: ot > 0 ? `${xi('check', 14, 1.6)}<span>${dur(TARGET)} of ${dur(TARGET)}</span><b class="ot">+${dur(ot)} overtime</b>` : m ? `<span>${dur(m)} of ${dur(TARGET)}</span>` : '<span>Not started yet</span>',
+      bar: `<span class="ts-pbar${ot > 0 ? ' over' : ''}"><i style="--w:${Math.min(100, m / TARGET * 100)}"></i>${ot > 0 ? `<i class="o" style="--w:${Math.min(100, ot / TARGET * 100)}"></i>` : ''}</span>` }; };
+
+  window.TSX = { TODAY, ME, BOSS, MINE, NOW, hm, dur, hnum, hshort, dayLbl, dayLong, wkLbl, satOf, daysOf, weekend, toHHMM, toMin, CUR, TARGET, WEEK_T, OPEN, colOf, tasksOf, pName, billOf,
+    E, put, titleOf, of, minsOf, dayMins, weekE, weekMins, billPct, wk, late, submit, gapsOf, S, elapsed, progress, timeline, entryRows, dayBars, DOW, MON, dow };
+
+  /* ---------- desktop pages ---------- */
+  const redraw = top => APPX.redraw(top);
+  const IN = '#ws .ms-apage[data-apapp=ts]';
+  const ic = (n, s = 16) => xi(n, s, s >= 18 ? 1.4 : 1.5);
+
+  function trackCard(){ const g = progress();
+    const run = S.run ? UI.btn({ label: `Stop · ${elapsed()}`, kind: 'primary', icon: ic('pause', 16), attrs: { 'data-ts': 'stop', 'data-tsl': 'run' } })
+      : UI.btn({ label: 'Start timer', kind: 'primary', icon: ic('play', 16), attrs: { 'data-ts': 'start' } });
+    return UI.card(UI.cardh({ label: 'Time tracking', html: `<span class="ts-pl">${g.line}</span>` }) + g.bar
+      + `<div class="ts-acts">${run}${UI.btn({ label: 'Log time', icon: ic('plus', 16), attrs: { 'data-ts': 'log' } })}</div>`, { cls: 'ts-track' }); }
+  function weekSide(){ const L = weekE(ME, CUR);
+    return UI.card(UI.cardh({ label: `This week · ${wkLbl(CUR)}`, html: UI.btn({ label: 'My week', size: 'sm', attrs: { 'data-ts': 'nav', 'data-g': 2 } }) })
+      + dayBars(ME, CUR, 'mywk') + `<div class="ts-kv"><div><span>Logged this week</span><b>${dur(minsOf(L))}</b></div><div><span>Target</span><b>${dur(WEEK_T)}</b></div><div><span>Billable</span><b>${billPct(L)}%</b></div></div>`); }
+  function today(){
+    return UI.ptitle({ title: 'Today', sub: dayLong(TODAY) })
+      + `<div class="to-grid ts-page"><div class="to-col">${trackCard()}${UI.card(UI.cardh({ label: 'Today’s log', html: `<span class="ms-sub">${dur(dayMins(ME, TODAY))} logged</span>` }) + timeline(ME, TODAY) + entryRows(ME, TODAY, true))}</div>
+        <div class="to-col">${weekSide()}</div></div>`; }
+
+  /* My week: the grid */
+  const rowKey = (p, t) => p + '|' + (t || '');
+  const rowsOf = (who, sat) => { const L = weekE(who, sat), keys = [...new Set(L.map(e => rowKey(e.p, e.task)))]; (who === ME ? S.rows[sat] || [] : []).forEach(k => { if (!keys.includes(k)) keys.push(k); });
+    return keys.map(k => { const [p, t] = k.split('|'); return { k, p, t }; }).sort((a, b) => pName(a.p).localeCompare(pName(b.p))); };
+  const cellMins = (who, k, d) => minsOf(E.filter(e => e.who === who && e.d === d && rowKey(e.p, e.task) === k));
+  function grid(who, sat, edit){
+    const dd = daysOf(sat), R = rowsOf(who, sat);
+    const head = `<div class="ts-wr hd"><span class="tk">Project and task</span>${dd.map(d => `<span class="dc${weekend(d) ? ' we' : ''}${d === TODAY ? ' now' : ''}"><b>${DOW[dow(d)]}</b><small>${weekend(d) ? 'Weekend' : D(d).getDate() + ' ' + MON[D(d).getMonth()]}</small></span>`).join('')}<span class="tot">Total</span></div>`;
+    const row = r => { const tk = r.t && T(r.t);
+      return `<div class="ts-wr" data-row="${r.k}"><span class="tk"><i style="--c:${colOf(r.p)}"></i><span class="nm"><b>${esc(tk ? tk.subject : pName(r.p))}</b><small>${esc(tk ? pName(r.p) : 'No task')}</small></span></span>
+        ${dd.map(d => { const m = cellMins(who, r.k, d); return `<span class="dc${weekend(d) ? ' we' : ''}${d === TODAY ? ' now' : ''}">${edit ? `<input class="ts-cell" inputmode="decimal" value="${hnum(m)}" placeholder="–" aria-label="${esc(`${tk ? tk.subject : pName(r.p)}, ${dayLong(d)}, hours`)}" data-row="${r.k}" data-d="${d}"${d > TODAY ? ' disabled' : ''}>` : `<span class="ts-cv">${hnum(m) || '–'}</span>`}</span>`; }).join('')}
+        <span class="tot" data-tot="${r.k}">${hnum(minsOf(E.filter(e => e.who === who && dd.includes(e.d) && rowKey(e.p, e.task) === r.k))) || '0'}</span></div>`; };
+    const sums = `<div class="ts-wr sum"><span class="tk">Total</span>${dd.map(d => { const m = dayMins(who, d), under = !weekend(d) && d < TODAY && m < TARGET; return `<span class="dc${weekend(d) ? ' we' : ''}${d === TODAY ? ' now' : ''}${under ? ' under' : ''}" data-dsum="${d}">${hnum(m) || '0'}</span>`; }).join('')}<span class="tot" data-wsum>${hnum(weekMins(who, sat)) || '0'}</span></div>`;
+    return `<div class="ts-wk${edit ? '' : ' ro'}" data-who="${esc(who)}" data-sat="${sat}">${head}${R.map(row).join('')}${edit ? `<div class="ts-wr add"><button type="button" class="ts-addr" data-ts="addrow">${ic('plus', 15)}Add a task</button></div>` : ''}${!R.length && !edit ? '<p class="ts-none">Nothing logged this week.</p>' : ''}${sums}</div>`; }
+  const weekFoot = (who, sat) => { const L = weekE(who, sat), m = minsOf(L);
+    return `<div class="ts-wfoot"><div class="ts-kv row"><div><span>Logged</span><b data-wlog>${dur(m)}</b></div><div><span>Target</span><b>${dur(WEEK_T)}</b></div><div><span>Billable</span><b data-wbill>${billPct(L)}%</b></div></div><span class="sp"></span>`; };
+  function myWeek(){ const sat = S.sat, w = wk(ME, sat), edit = w.status !== 'Submitted';
+    const act = edit ? UI.btn({ label: 'Submit week', kind: 'primary', icon: ic('send', 15), attrs: { 'data-ts': 'submit' } }) : UI.btn({ label: 'Withdraw', attrs: { 'data-ts': 'withdraw' } });
+    return UI.ptitle({ title: 'My week', sub: edit ? (late(ME, sat) ? 'Not submitted yet. It was due last Thursday.' : 'Type the hours in a cell. Friday is the weekend.') : `Submitted to ${BOSS} on ${dayLbl(w.at)}.`, tools: weekNav('sat', sat) + stTag(ME, sat) })
+      + `<div class="to-page ts-page">${UI.card(grid(ME, sat, edit) + weekFoot(ME, sat) + act + '</div>', { flush: true, cls: 'ts-wcard' })}</div>`; }
+
+  /* By project */
+  function byProject(){ const sat = S.psat, L = weekE(ME, sat), tot = minsOf(L), ps = [...new Set(L.map(e => e.p))].map(p => ({ p, m: minsOf(L.filter(e => e.p === p)) })).sort((a, b) => b.m - a.m);
+    return UI.ptitle({ title: 'By project', sub: `${dur(tot)} in ${wkLbl(sat)}`, tools: weekNav('psat', sat) })
+      + `<div class="to-page ts-page">${ps.length ? UI.card(`<div class="ts-proj">${ps.map(x => { const T2 = [...new Set(L.filter(e => e.p === x.p).map(e => e.task))].map(t => ({ t, m: minsOf(L.filter(e => e.p === x.p && e.task === t)) })).sort((a, b) => b.m - a.m);
+        return `<div class="ts-pr"><div class="hd"><i style="--c:${colOf(x.p)}"></i><b>${esc(pName(x.p))}</b><span class="sp"></span><b class="h">${dur(x.m)}</b></div><span class="ts-share" style="--c:${colOf(x.p)}"><i style="--w:${x.m / tot * 100}"></i></span>
+          <small>${Math.round(x.m / tot * 100)}% of the week</small><div class="tk">${T2.map(y => `<div><span>${esc(y.t && T(y.t) ? T(y.t).subject : 'No task')}</span><b>${dur(y.m)}</b></div>`).join('')}</div></div>`; }).join('')}</div>`)
+      : `<p class="ts-none">Nothing logged in this week.</p>`}</div>`; }
+
+  /* Time entries: every entry, grouped by day */
+  function entries(){ const q = S.q.trim().toLowerCase(), days = [...new Set(E.filter(e => e.who === ME).map(e => e.d))].sort().reverse().slice(0, 21);
+    const hit = e => !q || `${titleOf(e)} ${pName(e.p)} ${e.task && T(e.task) ? T(e.task).subject : ''}`.toLowerCase().includes(q);
+    const tools = UI.search({ placeholder: 'Search entries', value: S.q, attrs: { 'data-tsq': '1' } }) + UI.btn({ label: 'Log time', kind: 'primary', icon: ic('plus', 15), attrs: { 'data-ts': 'log' } });
+    return UI.ptitle({ title: 'Time entries', sub: 'The last three weeks, newest first', tools })
+      + `<div class="to-page ts-page ts-days">${days.map(d => { const L = of(ME, d), vis = L.filter(hit);
+        return `<section class="ts-day" data-day="${d}" ${vis.length ? '' : 'hidden'}>${UI.sh({ title: dayLong(d), html: `<span class="ms-sub">${dur(minsOf(L))}</span>` })}${UI.card(`<div class="ts-el">${L.map(e => `<button class="ts-er${S.hl === e.id ? ' hl' : ''}" data-ts="edit" data-id="${e.id}" data-q="${esc(`${titleOf(e)} ${pName(e.p)} ${e.task && T(e.task) ? T(e.task).subject : ''}`.toLowerCase())}" ${hit(e) ? '' : 'hidden'}><span class="tm">${hm(e.f)}<br>${hm(e.t)}</span><i style="--c:${colOf(e.p)}"></i><span class="t"><b>${esc(titleOf(e))}</b><small>${esc(pName(e.p))}</small></span>${e.bill ? UI.tag('Billable', 'info') : ''}<span class="h">${dur(e.t - e.f)}</span></button>`).join('')}</div>`, { flush: true })}</section>`; }).join('')}
+        <p class="ts-none" data-tsnone ${days.some(d => of(ME, d).some(hit)) ? 'hidden' : ''}>No entry matches this search.</p></div>`; }
+
+  /* Team: each person's week, for leads */
+  function team(){ const sat = S.tsat, dd = daysOf(sat);
+    const head = `<div class="ts-wr hd"><span class="tk">Person</span>${dd.map(d => `<span class="dc${weekend(d) ? ' we' : ''}${d === TODAY ? ' now' : ''}"><b>${DOW[dow(d)]}</b><small>${weekend(d) ? 'Weekend' : D(d).getDate() + ' ' + MON[D(d).getMonth()]}</small></span>`).join('')}<span class="tot">Total</span><span class="st">Status</span></div>`;
+    const rows = MINE.map(n => `<button type="button" class="ts-wr pr" data-ts="person" data-p="${esc(n)}"><span class="tk">${TX.av(n, 'md')}<span class="nm"><b>${esc(n)}</b><small>${esc((TX.P(n) || {}).dep || '')}</small></span></span>
+      ${dd.map(d => { const m = dayMins(n, d), under = !weekend(d) && d < TODAY && m < TARGET; return `<span class="dc${weekend(d) ? ' we' : ''}${d === TODAY ? ' now' : ''}${under ? ' under' : ''}">${d > TODAY ? '' : hnum(m) || '0'}</span>`; }).join('')}
+      <span class="tot">${hnum(weekMins(n, sat)) || '0'}</span><span class="st">${stTag(n, sat)}</span></button>`).join('');
+    const lateN = MINE.filter(n => late(n, sat)).length;
+    return UI.ptitle({ title: 'Team', sub: `${MINE.length} people · ${lateN ? `${lateN} late` : sat < CUR ? 'all submitted' : 'this week is still open'}`, tools: weekNav('tsat', sat) + (lateN ? UI.btn({ label: 'Remind the late ones', attrs: { 'data-ts': 'remind-all' } }) : '') })
+      + `<div class="to-page ts-page">${UI.card(`<div class="ts-wk ro team">${head}${rows}</div>`, { flush: true, cls: 'ts-wcard' })}</div>`; }
+
+  const prevHTML = appHTML;
+  appHTML = function (s, a) {
+    if (a.id !== 'ts') return prevHTML(s, a);
+    const page = APPX.pageOf(a) || 'Today';
+    const body = { Today: today, 'My week': myWeek, 'By project': byProject, 'Time entries': entries, Team: team }[page] || today;
+    return `<div class="ms-apage" data-apapp="ts" data-ts-page="${esc(page)}">${APPX.bar(a)}${body()}</div>`;
+  };
+
+  /* ---------- dialogs ---------- */
+  /* Log time (and editing an entry): project, task, what you did, the date, from–to */
+  function logFlow(o = {}){
+    const e0 = o.id ? E.find(x => x.id === o.id) : null, last = E.filter(x => x.who === ME).slice(-1)[0];
+    const st = e0 ? { p: e0.p, task: e0.task, desc: e0.desc, d: e0.d, f: e0.f, t: e0.t, bill: e0.bill } : { p: o.p || (last ? last.p : OPEN[0].id), task: o.task || '', desc: '', d: o.d || TODAY, f: o.f != null ? o.f : null, t: o.t != null ? o.t : null, bill: null };
+    if (!e0 && st.f == null) { const L = of(ME, st.d), end = L.length ? Math.max(...L.map(x => x.t)) : 540; st.f = end; st.t = st.d === TODAY ? Math.max(end + 15, Math.ceil(NOW() / 15) * 15) : end + 60; }
+    const api = dialog(e0 ? 'Edit entry' : 'Log time');
+    const ok = () => st.p && st.t > st.f;
+    const clash = () => of(ME, st.d).find(x => x !== e0 && x.f < st.t && x.t > st.f);
+    const durLine = () => st.t > st.f ? dur(st.t - st.f) : 'Ends before it starts';
+    const draw = () => { const L = tasksOf(st.p), c = clash(), bill = st.bill == null ? billOf(st.p) : st.bill;
+      api.set(head(e0 ? 'Edit entry' : 'Log time', e0 ? `${dayLong(e0.d)} · ${hm(e0.f)} – ${hm(e0.t)}` : 'Your hours go on this week’s timesheet.')
+        + `<div class="to-body ts-form">
+          <div class="ms-field"><span class="lbl">Project</span>${UI.dropdown({ options: OPEN.map(p => [p.id, p.name]), value: st.p, label: 'Project', search: true, attrs: { 'data-f': 'p' } })}</div>
+          <div class="ms-field"><span class="lbl">Task<span class="aside">Optional</span></span>${UI.dropdown({ options: [['', 'No task'], ...L.map(t => [t.id, t.subject])], value: st.task, label: 'Task', attrs: { 'data-f': 'task' } })}</div>
+          ${UI.field({ label: 'What you did', value: st.desc, placeholder: 'e.g. Fixed the login bug', optional: true, attrs: { 'data-f': 'desc', 'data-auto': '' } })}
+          ${UI.field({ label: 'Date', type: 'date', value: st.d, attrs: { 'data-f': 'd' } })}
+          <div class="ts-period"><span class="lbl">Time period<span class="aside" data-dur>${durLine()}</span></span><div class="to-row2">${UI.field({ label: 'From', type: 'time', value: toHHMM(st.f), attrs: { 'data-f': 'f' } })}${UI.field({ label: 'To', type: 'time', value: toHHMM(st.t), attrs: { 'data-f': 't' } })}</div></div>
+          <p class="ts-clash" ${c ? '' : 'hidden'}>${ic('info', 14)}<span>${c ? `Overlaps ${esc(titleOf(c))}, ${hm(c.f)} – ${hm(c.t)}.` : ''}</span></p>
+          ${UI.check({ label: 'Billable to the client', on: bill, attrs: { 'data-f': 'bill' } })}</div>`
+        + foot(e0 ? xb('Delete', 'del', 'danger') : '', xb('Cancel', 'close') + xb(e0 ? 'Save' : 'Log time', 'save', 'primary', !ok()))); };
+    const sync = () => { const b = api.d.querySelector('[data-x=save]'); if (b) ok() ? b.removeAttribute('aria-disabled') : b.setAttribute('aria-disabled', 'true');
+      const du = api.d.querySelector('[data-dur]'); if (du) du.textContent = durLine(); const c = clash(), cl = api.d.querySelector('.ts-clash'); if (cl) { cl.hidden = !c; if (c) cl.querySelector('span').textContent = `Overlaps ${titleOf(c)}, ${hm(c.f)} – ${hm(c.t)}.`; } };
+    api.on = {
+      input(t){ const f = t.dataset && t.dataset.f; if (!f) return;
+        if (f === 'p') { if (st.p !== t.value) { st.p = t.value; st.task = ''; st.bill = null; draw(); } return; }
+        if (f === 'task') st.task = t.value; else if (f === 'desc') st.desc = t.value; else if (f === 'd') st.d = t.value; else if (f === 'bill') st.bill = t.checked;
+        else if (f === 'f' || f === 't') { const m = toMin(t.value); if (m != null) st[f] = m; }
+        sync(); },
+      change(t){ if (t.dataset && t.dataset.f === 'bill') st.bill = t.checked; },
+      save(){ if (!ok()) return; const bill = st.bill == null ? billOf(st.p) : st.bill;
+        if (e0) Object.assign(e0, { p: st.p, task: st.task, desc: st.desc.trim(), d: st.d, f: st.f, t: st.t, bill });
+        const e = e0 || put(ME, st.d, st.f, st.t, st.p, st.task, st.desc.trim(), bill);
+        if (o.timer) S.run = null;
+        api.close(); flash(e.id); redraw(); toast(e0 ? 'Entry saved' : `${dur(e.t - e.f)} logged on ${pName(e.p)}`); },
+      del(){ const i = E.indexOf(e0); if (i < 0) return; const [gone] = E.splice(i, 1); api.close(); redraw();
+        toast('Entry deleted', { action: 'Undo', onAction: () => { E.splice(i, 0, gone); redraw(); } }); } };
+    draw();
+  }
+  /* a row for a task you haven't logged on yet this week */
+  function addRowFlow(){ const st = { p: OPEN[0].id, task: '' }, api = dialog('Add a task');
+    const draw = () => api.set(head('Add a task to this week', 'It shows as a row; type its hours in the days.')
+      + `<div class="to-body ts-form"><div class="ms-field"><span class="lbl">Project</span>${UI.dropdown({ options: OPEN.map(p => [p.id, p.name]), value: st.p, label: 'Project', search: true, attrs: { 'data-f': 'p' } })}</div>
+        <div class="ms-field"><span class="lbl">Task<span class="aside">Optional</span></span>${UI.dropdown({ options: [['', 'No task'], ...tasksOf(st.p).map(t => [t.id, t.subject])], value: st.task, label: 'Task', attrs: { 'data-f': 'task' } })}</div></div>`
+      + foot('', xb('Cancel', 'close') + xb('Add row', 'save', 'primary')));
+    api.on = { input(t){ if (t.dataset.f === 'p' && st.p !== t.value) { st.p = t.value; st.task = ''; draw(); } if (t.dataset.f === 'task') st.task = t.value; },
+      save(){ const k = rowKey(st.p, st.task), L = S.rows[S.sat] = S.rows[S.sat] || []; if (!L.includes(k)) L.push(k); api.close(); redraw();
+        setTimeout(() => { const i = document.querySelector(`${IN} .ts-cell[data-row="${CSS.escape(k)}"]:not([disabled])`); if (i) i.focus(); }, 60); } };
+    draw(); }
+  /* Submit week: what's in it, and the days under 8 hours */
+  function submitFlow(){ const sat = S.sat, L = weekE(ME, sat), short = daysOf(sat).slice(0, 6).filter(d => d <= TODAY && dayMins(ME, d) < TARGET), api = dialog('Submit week');
+    api.set(head(`Submit ${wkLbl(sat)}`, `It goes to ${BOSS}.`)
+      + `<div class="to-body"><div class="to-sum"><div class="r"><span>Logged</span><b>${dur(minsOf(L))} of ${dur(WEEK_T)}</b></div><div class="r"><span>Billable</span><b>${billPct(L)}%</b></div><div class="r"><span>Projects</span><b>${new Set(L.map(e => e.p)).size}</b></div></div>
+        ${short.length ? `<div class="to-warn">${ic('bell', 14)}<span>${short.map(d => `${dayLbl(d)} has ${dur(dayMins(ME, d))}`).join(', ')}. You can still submit.</span></div>` : ''}</div>`
+      + foot('', xb('Cancel', 'close') + xb('Submit week', 'go', 'primary', false, ic('send', 15))));
+    api.on = { go(){ submit(ME, sat); api.close(); redraw(); toast(`Week submitted to ${BOSS}`); } }; }
+  /* a person's week, for their lead */
+  function personFlow(n){ const sat = S.tsat, api = dialog(n, 'ts-dlgw'), w = wk(n, sat);
+    api.set(head(n, `${wkLbl(sat)} · ${dur(weekMins(n, sat))} of ${dur(WEEK_T)}`) + `<div class="to-body">${grid(n, sat, false)}</div>`
+      + foot(stTag(n, sat), w.status === 'Submitted' ? xb('Done', 'close', 'primary') : xb('Close', 'close') + xb('Send a reminder', 'nudge', 'primary')));
+    api.on = { nudge(){ api.close(); toast(`${n.split(' ')[0]} got a reminder to submit ${wkLbl(sat)}`); } }; }
+
+  /* typing in a cell: more hours add an entry after the day's last one, fewer trim from the end */
+  function setCell(k, d, mins){ const [p, task] = k.split('|'), L = E.filter(e => e.who === ME && e.d === d && rowKey(e.p, e.task) === k).sort((a, b) => a.f - b.f);
+    let diff = mins - minsOf(L);
+    if (diff > 0) { const day = of(ME, d), end = day.length ? Math.max(...day.map(e => e.t)) : 540; put(ME, d, end, end + diff, p, task); }
+    while (diff < 0 && L.length) { const e = L.pop(), len = e.t - e.f; if (len <= -diff) { E.splice(E.indexOf(e), 1); diff += len; } else { e.t += diff; diff = 0; } } }
+  const totals = () => { const g = document.querySelector(`${IN} .ts-wk`); if (!g) return; const sat = g.dataset.sat, dd = daysOf(sat);
+    g.querySelectorAll('[data-tot]').forEach(c => { c.textContent = hnum(minsOf(E.filter(e => e.who === ME && dd.includes(e.d) && rowKey(e.p, e.task) === c.dataset.tot))) || '0'; });
+    g.querySelectorAll('[data-dsum]').forEach(c => { const d = c.dataset.dsum, m = dayMins(ME, d); c.textContent = hnum(m) || '0'; c.classList.toggle('under', !weekend(d) && d < TODAY && m < TARGET); });
+    const ws = g.querySelector('[data-wsum]'); if (ws) ws.textContent = hnum(weekMins(ME, sat)) || '0';
+    const L = weekE(ME, sat), a = document.querySelector(`${IN} [data-wlog]`), b = document.querySelector(`${IN} [data-wbill]`); if (a) a.textContent = dur(minsOf(L)); if (b) b.textContent = billPct(L) + '%'; };
+
+  const flash = id => { S.hl = id; setTimeout(() => { S.hl = null; }, 1300); };
+  const go = g => { X.an = [g, -1]; redraw(true); };
+  Object.assign(window.TSX, { logFlow, setCell, submitFlow });
+
+  /* ---------- clicks, typing ---------- */
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest(`${IN} [data-ts]`); if (!b || b.getAttribute('aria-disabled') === 'true' || b.disabled) return; const k = b.dataset.ts;
+    if (k === 'nav') return go(+b.dataset.g);
+    if (k === 'mywk') { S.sat = satOf(b.dataset.d); return go(2); }
+    if (k === 'start') { S.run = { t0: Date.now(), f: NOW() }; redraw(); return toast('Timer started'); }
+    if (k === 'stop') { const f = S.run.f, t = Math.max(f + 1, NOW()); return logFlow({ d: TODAY, f, t, timer: 1 }); }
+    if (k === 'log') return logFlow();
+    if (k === 'gap') return logFlow({ d: b.dataset.d, f: +b.dataset.f, t: +b.dataset.t });
+    if (k === 'edit') return logFlow({ id: b.dataset.id });
+    if (k === 'wk') { const key = b.dataset.k; S[key] = addD(S[key], +b.dataset.d); return redraw(); }
+    if (k === 'addrow') return addRowFlow();
+    if (k === 'submit') return submitFlow();
+    if (k === 'withdraw') { const w = wk(ME, S.sat); w.status = 'Draft'; w.at = ''; redraw(); return toast('Week withdrawn. You can change it and submit again.'); }
+    if (k === 'person') return personFlow(b.dataset.p);
+    if (k === 'remind-all') { const L = MINE.filter(n => late(n, S.tsat)); return toast(`${L.map(n => n.split(' ')[0]).join(', ')} got a reminder`); }
+  });
+  /* a cell takes hours as 2, 2.5, 2:30 or 150m; Enter or leaving it saves, Esc puts it back */
+  const parseH = v => { v = String(v).trim().toLowerCase(); if (!v) return 0; let m;
+    if ((m = v.match(/^(\d+):(\d{1,2})$/))) return +m[1] * 60 + +m[2]; if ((m = v.match(/^(\d+)\s*m$/))) return +m[1];
+    const n = parseFloat(v.replace(',', '.')); return isNaN(n) || n < 0 ? null : Math.round(n * 60 / 5) * 5; };
+  document.addEventListener('change', ev => { const c = ev.target.closest && ev.target.closest(`${IN} .ts-cell`); if (!c) return;
+    const m = parseH(c.value), d = c.dataset.d; if (m == null || m > 24 * 60) { c.value = hnum(cellMins(ME, c.dataset.row, d)); toast('Type hours, like 2.5 or 2:30'); return; }
+    setCell(c.dataset.row, d, m); c.value = hnum(m); totals(); });
+  document.addEventListener('keydown', ev => { const c = ev.target.closest && ev.target.closest(`${IN} .ts-cell`); if (!c) return;
+    if (ev.key === 'Enter') { ev.preventDefault(); c.blur(); }
+    if (ev.key === 'Escape') { ev.stopPropagation(); c.value = hnum(cellMins(ME, c.dataset.row, c.dataset.d)); c.blur(); } });
+  document.addEventListener('focusin', ev => { const c = ev.target.closest && ev.target.closest(`${IN} .ts-cell`); if (c) c.select(); });
+  document.addEventListener('input', ev => { const f = ev.target.closest && ev.target.closest(`${IN} [data-tsq]`); if (!f) return; S.q = f.value; const q = f.value.trim().toLowerCase();
+    document.querySelectorAll(`${IN} .ts-day`).forEach(sec => { let n = 0; sec.querySelectorAll('.ts-er[data-q]').forEach(r => { r.hidden = !!q && !r.dataset.q.includes(q); n += !r.hidden; }); sec.hidden = !n; });
+    const none = document.querySelector(`${IN} [data-tsnone]`); if (none) none.hidden = !!document.querySelector(`${IN} .ts-day:not([hidden])`); });
+  /* the running timer ticks without redrawing */
+  setInterval(() => { if (!S.run) return; const b = document.querySelector(`${IN} [data-tsl=run]`); if (b) b.lastChild.textContent = `Stop · ${elapsed()}`; }, 1000);
+
+  /* ---------- Projects › Timesheets opens this app ---------- */
+  document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('#ws .ms-apage[data-apapp=proj] [data-ap=nav]'); if (!b) return;
+    const A = APP('proj'), g = A && A.nav[+b.dataset.g]; if (!g || g[0] !== 'Timesheets') return;
+    ev.stopPropagation(); ev.preventDefault(); const v = viewNow(); v.apps = v.apps || []; if (!v.apps.includes('ts')) v.apps.push('ts'); X.tab = 'ts'; X.an = null; renderSpace(SPACES.find(x => x.id === current)); }, true);
+})();
+/* ---------- Timesheet on phones: a mini app with its own bottom bar (Today · Entries · Team) ----------
+   The same entries as the desktop app (window.TSX from 56-timesheet.js), so time logged on the phone is on the desktop too.
+   Today: the Time tracking card (today's hours against 8, overtime, Start timer / Stop, Log time), then Day · Week · By project:
+   Day is today's timeline with the unlogged gaps and the entries (a gap has + Log); Week is the week as day bars with the totals and Submit week;
+   By project is the week's hours per project. Then the Timesheet assistant. Entries: every entry by day, with search. Team (leads): each person's week.
+   Log time is a bottom sheet: project, task (optional), what you did, the date and from–to with the duration. */
+(() => {
+  const X2 = window.TSX; if (!X2 || typeof MA_APPS === 'undefined') return;
+  const { TODAY, ME, BOSS, MINE, NOW, hm, dur, dayLbl, dayLong, wkLbl, daysOf, toHHMM, toMin, CUR, TARGET, WEEK_T, OPEN, colOf, tasksOf, pName, billOf,
+    E, put, titleOf, of, minsOf, dayMins, weekE, weekMins, billPct, wk, late, submit, gapsOf, S, elapsed, progress, timeline, entryRows, dayBars, DOW, dow } = X2;
+  const ic = (n, s = 20) => xi(n, s, 1.4);
+  const T = id => (window.PJD.T(id) || null);
+  /* the shared drawings say data-ts; on the phone the same taps go through the mini app (data-ma="ts-…") */
+  const ph = h => h.replace(/data-ts="/g, 'data-ma="ts-');
+  const wnav = (st, k) => `<div class="tsm-wn"><button class="ms-ib" data-ma="ts-wk" data-k="${k}" data-d="-7" aria-label="Previous week">${ic('left', 18)}</button><b>${wkLbl(st[k])}</b><button class="ms-ib" data-ma="ts-wk" data-k="${k}" data-d="7" aria-label="Next week" ${st[k] >= CUR ? 'disabled' : ''}>${ic('right', 18)}</button></div>`;
+
+  /* the tracking card: today's hours big, the bar, the timer and Log time */
+  const track = () => { const g = progress(), ot = g.m - TARGET;
+    return `<div class="ms-card tsm-track"><p class="m-lbl">Time tracking</p>
+      <div class="tsm-big"><b>${dur(g.m)}</b><span>/ ${dur(TARGET)}</span>${ot > 0 ? `<em>+${dur(ot)} overtime</em>` : ''}</div>${g.bar}
+      <div class="m-row2">${S.run ? `<button class="ms-btn primary" data-ma="ts-stop" data-tsl="run">${ic('pause', 18)}<span>Pause (${elapsed()})</span></button>` : `<button class="ms-btn primary" data-ma="ts-start">${ic('play', 18)}Start timer</button>`}
+        <button class="ms-btn" data-ma="ts-log">${ic('plus', 18)}Log time</button></div></div>`; };
+  /* Day · Week · By project */
+  const day = () => `<h2>Today’s log</h2><div class="ms-card tsm-day">${ph(timeline(ME, TODAY, 'tsm-tl'))}${ph(entryRows(ME, TODAY, true))}</div>`;
+  const week = st => { const L = weekE(ME, st.sat), w = wk(ME, st.sat), open = w.status !== 'Submitted';
+    return `<h2>Weekly log</h2><div class="ms-card">${wnav(st, 'sat')}${ph(dayBars(ME, st.sat, 'day'))}
+      <div class="tom-sum tsm-sum"><div><span>Logged this week</span><b>${dur(minsOf(L))}</b></div><div><span>Target</span><b>${dur(WEEK_T)}</b></div><div><span>Billable</span><b>${billPct(L)}%</b></div><div><span>Status</span><b>${late(ME, st.sat) ? 'Late' : w.status}</b></div></div>
+      ${open ? `<button class="ms-btn primary tom-wide m-mt" data-ma="ts-sub">${ic('send', 18)}Submit week</button>` : `<button class="ms-btn tom-wide m-mt" data-ma="ts-wd">Withdraw</button>`}</div>`; };
+  const byProj = st => { const L = weekE(ME, st.sat), tot = minsOf(L), ps = [...new Set(L.map(e => e.p))].map(p => ({ p, m: minsOf(L.filter(e => e.p === p)) })).sort((a, b) => b.m - a.m);
+    return `<h2>This week by project</h2><div class="ms-card">${wnav(st, 'sat')}${ps.length ? `<div class="tsm-proj">${ps.map(x => `<div><div class="hd"><i style="--c:${colOf(x.p)}"></i><b>${esc(pName(x.p))}</b><span>${dur(x.m)}</span></div><span class="ts-share" style="--c:${colOf(x.p)}"><i style="--w:${x.m / tot * 100}"></i></span><small>${Math.round(x.m / tot * 100)}% of the week</small></div>`).join('')}</div>` : maNone('Nothing logged in this week.')}</div>`; };
+
+  /* the assistant: three suggestions and a field */
+  const ASKQ = ['Fill my unlogged time', 'What did I work on yesterday?', 'Log 15m on the Daily sync'];
+  const yday = () => { let d = window.PJD.addD(TODAY, -1); while (!of(ME, d).length && d > window.PJD.addD(TODAY, -7)) d = window.PJD.addD(d, -1); return d; };
+  const answer = st => { if (st.ans == null) return '';
+    if (st.ans === 1) { const d = yday(), L = of(ME, d), ps = [...new Set(L.map(e => e.p))];
+      return `<div class="tsm-ans">${ic('spark', 18)}<span><b>${esc(dayLong(d))}: ${dur(minsOf(L))}.</b> ${ps.map(p => `${esc(pName(p))} ${dur(minsOf(L.filter(e => e.p === p)))}`).join(', ')}.</span></div>`; }
+    if (st.ans === 9) return `<div class="tsm-ans">${ic('spark', 18)}<span>${esc(st.said)}</span></div>`;
+    return ''; };
+  const assist = st => `<h2>Timesheet assistant</h2><div class="ms-card flush tsm-ask">${ASKQ.map((q, i) => `<button data-ma="ts-ask" data-q="${i}">${ic('spark', 18)}<span>${q}</span>${ic('right', 16)}</button>`).join('')}${answer(st)}
+    <label class="tsm-in"><input class="ms-input" data-tsask placeholder="Ask, or tell me what to do…" aria-label="Ask the Timesheet assistant"><button class="ms-ib" data-ma="ts-say" aria-label="Send">${ic('send', 18)}</button></label></div>`;
+
+  /* entries, grouped by day */
+  const entries = st => { const q = (st.q || '').trim().toLowerCase(), days = [...new Set(E.filter(e => e.who === ME).map(e => e.d))].sort().reverse().slice(0, 21);
+    const hit = e => !q || `${titleOf(e)} ${pName(e.p)}`.toLowerCase().includes(q);
+    const out = days.map(d => { const L = of(ME, d).filter(hit); return L.length ? `<div class="atm-sh"><p class="m-lbl">${esc(dayLong(d))}</p><span>${dur(dayMins(ME, d))}</span></div><div class="ms-card flush tsm-el">${L.map(e => `<button class="tom-row" data-ma="ts-edit" data-id="${e.id}"><i class="tsm-c" style="--c:${colOf(e.p)}"></i><span class="t"><b>${esc(titleOf(e))}</b><small>${hm(e.f)} – ${hm(e.t)} · ${esc(pName(e.p))}</small></span><span class="v">${dur(e.t - e.f)}</span></button>`).join('')}</div>` : ''; }).join('');
+    return out || maNone('No entry matches this search.'); };
+
+  /* a person's week, for their lead */
+  const personSheet = (n, sat) => { const w = wk(n, sat);
+    return `<div class="atm-sh"><p class="m-lbl">${esc(n)}</p><span>${wkLbl(sat)}</span></div><div class="ms-card">${dayBars(n, sat, 'none').replace(/data-ts="none"/g, 'disabled')}
+      <div class="tom-sum tsm-sum"><div><span>Logged</span><b>${dur(weekMins(n, sat))} of ${dur(WEEK_T)}</b></div><div><span>Billable</span><b>${billPct(weekE(n, sat))}%</b></div><div><span>Status</span><b>${late(n, sat) ? 'Late' : w.status}</b></div></div></div>
+      ${w.status === 'Submitted' ? '<button class="ms-btn tom-wide m-mt" data-ma="shut">Done</button>' : `<div class="m-row2 m-mt"><button class="ms-btn" data-ma="shut">Close</button><button class="ms-btn primary" data-ma="ts-nudge" data-p="${esc(n)}">Send a reminder</button></div>`}`; };
+  /* a day from the week bars */
+  const daySheet = d => `<div class="atm-sh"><p class="m-lbl">${esc(dayLong(d))}</p><span>${dur(dayMins(ME, d))}</span></div><div class="ms-card tsm-day">${ph(timeline(ME, d, 'tsm-tl'))}${ph(entryRows(ME, d, true))}</div>
+    <button class="ms-btn tom-wide m-mt" data-ma="ts-logd" data-d="${d}">${ic('plus', 18)}Log time on this day</button>`;
+
+  /* Log time, as a sheet */
+  let F = null;
+  const logSheet = () => { const e0 = F.id && E.find(x => x.id === F.id), L = tasksOf(F.p), c = of(ME, F.d).find(x => x !== e0 && x.f < F.t && x.t > F.f), bill = F.bill == null ? billOf(F.p) : F.bill;
+    return `<p class="m-lbl">${e0 ? 'Edit entry' : 'Log time'}</p>
+      ${UI.field({ label: 'Project', type: 'select', value: F.p, options: OPEN.map(p => [p.id, p.name]), attrs: { 'data-tsf': 'p' } })}
+      ${UI.field({ label: 'Task', type: 'select', optional: true, value: F.task, options: [['', 'No task'], ...L.map(t => [t.id, t.subject])], attrs: { 'data-tsf': 'task' } })}
+      ${UI.field({ label: 'What you did', value: F.desc, optional: true, placeholder: 'e.g. Fixed the login bug', attrs: { 'data-tsf': 'desc' } })}
+      ${UI.field({ label: 'Date', type: 'date', value: F.d, attrs: { 'data-tsf': 'd' } })}
+      <div class="ts-period"><span class="lbl">Time period<span class="aside" data-tsdur>${F.t > F.f ? dur(F.t - F.f) : 'Ends before it starts'}</span></span><div class="to-row2">${UI.field({ label: 'From', type: 'time', value: toHHMM(F.f), attrs: { 'data-tsf': 'f' } })}${UI.field({ label: 'To', type: 'time', value: toHHMM(F.t), attrs: { 'data-tsf': 't' } })}</div></div>
+      <p class="ts-clash" ${c ? '' : 'hidden'}>${ic('info', 14)}<span>${c ? `Overlaps ${esc(titleOf(c))}, ${hm(c.f)} – ${hm(c.t)}.` : ''}</span></p>
+      ${UI.check({ label: 'Billable to the client', on: bill, attrs: { 'data-tsf': 'bill' } })}
+      <div class="m-row2 m-mt">${e0 ? '<button class="ms-btn danger" data-ma="ts-del">Delete</button>' : '<button class="ms-btn" data-ma="shut">Cancel</button>'}<button class="ms-btn primary" data-ma="ts-save">${e0 ? 'Save' : 'Log time'}</button></div>`; };
+  const openLog = (o = {}) => { const e0 = o.id ? E.find(x => x.id === o.id) : null, last = E.filter(x => x.who === ME).slice(-1)[0];
+    F = e0 ? { id: e0.id, p: e0.p, task: e0.task, desc: e0.desc, d: e0.d, f: e0.f, t: e0.t, bill: e0.bill } : { p: last ? last.p : OPEN[0].id, task: '', desc: o.desc || '', d: o.d || TODAY, f: o.f, t: o.t, bill: null, timer: o.timer };
+    if (F.f == null) { const L = of(ME, F.d), end = L.length ? Math.max(...L.map(x => x.t)) : 540; F.f = end; F.t = F.d === TODAY ? Math.max(end + 15, Math.ceil(NOW() / 15) * 15) : end + 60; }
+    mobSheet(logSheet()); };
+  const sheetSync = () => { const du = $('#mSheet [data-tsdur]'); if (du) du.textContent = F.t > F.f ? dur(F.t - F.f) : 'Ends before it starts';
+    const e0 = F.id && E.find(x => x.id === F.id), c = of(ME, F.d).find(x => x !== e0 && x.f < F.t && x.t > F.f), cl = $('#mSheet .ts-clash'); if (cl) { cl.hidden = !c; if (c) cl.querySelector('span').textContent = `Overlaps ${titleOf(c)}, ${hm(c.f)} – ${hm(c.t)}.`; } };
+  document.addEventListener('input', ev => { const t = ev.target; if (!F || !t.closest || !t.closest('#mSheet')) return; const f = t.dataset && t.dataset.tsf; if (!f) return;
+    if (f === 'p') { F.p = t.value; F.task = ''; F.bill = null; mobSheet(logSheet()); return; }
+    if (f === 'f' || f === 't') { const m = toMin(t.value); if (m != null) F[f] = m; } else if (f === 'bill') F.bill = t.checked; else F[f] = t.value;
+    sheetSync(); });
+  document.addEventListener('change', ev => { const t = ev.target; if (F && t.closest && t.closest('#mSheet') && t.dataset && t.dataset.tsf === 'bill') F.bill = t.checked; });
+  document.addEventListener('input', ev => { const t = ev.target; if (!t.matches || !t.matches('#ws.mob [data-tsq]')) return; const st = MA.st.ts; if (!st) return; st.q = t.value;
+    const box = t.closest('.m-mav').querySelector('[data-tsents]'); if (box) box.innerHTML = entries(st); });
+  document.addEventListener('keydown', ev => { if (ev.key !== 'Enter' || !ev.target.matches || !ev.target.matches('#ws.mob [data-tsask]')) return; ev.preventDefault(); const b = ev.target.closest('.tsm-in').querySelector('[data-ma=ts-say]'); if (b) b.click(); });
+
+  MA_APPS.ts = {
+    tabs: [['today', 'Today', 'clock'], ['ents', 'Entries', 'list'], ['team', 'Team', 'users', 1]],
+    init: () => ({ v: 'day', sat: CUR, tsat: CUR, q: '', ans: null }),
+    badge: (st, t) => t === 'team' ? MINE.filter(n => late(n, window.PJD.addD(CUR, -7))).length : 0,
+    view: {
+      today: st => `${mhead('Timesheet', esc(dayLong(TODAY)))}${track()}
+        <div class="ms-seg m-fseg tsm-seg">${[['day', 'Day'], ['week', 'Week'], ['proj', 'By project']].map(([k, l]) => `<button data-ma="ts-v" data-k="${k}" aria-pressed="${st.v === k}">${l}</button>`).join('')}</div>
+        ${st.v === 'week' ? week(st) : st.v === 'proj' ? byProj(st) : day()}${assist(st)}`,
+      ents: st => `${mhead('Entries', 'The last three weeks')}<label class="ms-control tsm-q">${ic('search', 18)}<input type="search" data-tsq value="${esc(st.q || '')}" placeholder="Search entries" aria-label="Search entries"></label><div data-tsents>${entries(st)}</div>${maAdd('Log time').replace('data-ma="new"', 'data-ma="ts-log"')}`,
+      team: st => { const sat = st.tsat, lateN = MINE.filter(n => late(n, sat)).length;
+        return `${mhead('Team', `${MINE.length} people · ${lateN ? `${lateN} late` : sat < CUR ? 'all submitted' : 'this week is still open'}`)}${wnav(st, 'tsat')}
+          <div class="ms-card flush m-mt">${MINE.map(n => { const m = weekMins(n, sat); return `<button class="tom-row" data-ma="ts-person" data-p="${esc(n)}">${mav(n, 40)}<span class="t"><b>${esc(n)}</b><small>${dur(m)} of ${dur(WEEK_T)}</small></span>${late(n, sat) ? mtag('Late', 'bad') : wk(n, sat).status === 'Submitted' ? mtag('Submitted', 'ok') : mtag('Draft', '')}</button>`; }).join('')}</div>
+          ${lateN ? `<button class="ms-btn tom-wide m-mt" data-ma="ts-remind">Remind the late ones</button>` : ''}`; } },
+    act: (st, k, b) => {
+      if (k === 'ts-v') { st.v = b.dataset.k; return; }
+      if (k === 'ts-wk') { const key = b.dataset.k; st[key] = window.PJD.addD(st[key], +b.dataset.d); return; }
+      if (k === 'ts-start') { S.run = { t0: Date.now(), f: NOW() }; toast('Timer started'); return; }
+      if (k === 'ts-stop') { openLog({ d: TODAY, f: S.run.f, t: Math.max(S.run.f + 1, NOW()), timer: 1 }); return false; }
+      if (k === 'ts-log') { openLog(); return false; }
+      if (k === 'ts-logd') { openLog({ d: b.dataset.d }); return false; }
+      if (k === 'ts-gap') { openLog({ d: b.dataset.d, f: +b.dataset.f, t: +b.dataset.t }); return false; }
+      if (k === 'ts-edit') { openLog({ id: b.dataset.id }); return false; }
+      if (k === 'ts-day') { mobSheet(daySheet(b.dataset.d)); return false; }
+      if (k === 'ts-save') { if (!(F.t > F.f)) { toast('The end is before the start'); return false; } const bill = F.bill == null ? billOf(F.p) : F.bill, e0 = F.id && E.find(x => x.id === F.id);
+        if (e0) Object.assign(e0, { p: F.p, task: F.task, desc: F.desc.trim(), d: F.d, f: F.f, t: F.t, bill }); const e = e0 || put(ME, F.d, F.f, F.t, F.p, F.task, F.desc.trim(), bill);
+        if (F.timer) S.run = null; F = null; mobSheet(null); toast(e0 ? 'Entry saved' : `${dur(e.t - e.f)} logged on ${pName(e.p)}`); return; }
+      if (k === 'ts-del') { const e0 = E.find(x => x.id === F.id), i = E.indexOf(e0); if (i >= 0) { E.splice(i, 1); F = null; mobSheet(null); toast('Entry deleted', { action: 'Undo', onAction: () => { E.splice(i, 0, e0); maBody('ts', true); } }); } return; }
+      if (k === 'ts-sub') { const L = weekE(ME, st.sat), short = daysOf(st.sat).slice(0, 6).filter(d => d <= TODAY && dayMins(ME, d) < TARGET);
+        mobSheet(`<p class="m-lbl">Submit ${wkLbl(st.sat)}</p><p class="tom-hint">It goes to ${esc(BOSS)}.</p><div class="tom-sum"><div><span>Logged</span><b>${dur(minsOf(L))} of ${dur(WEEK_T)}</b></div><div><span>Billable</span><b>${billPct(L)}%</b></div></div>
+          ${short.length ? `<p class="atm-note warn">${short.map(d => `${dayLbl(d)} has ${dur(dayMins(ME, d))}`).join(', ')}. You can still submit.</p>` : ''}<div class="m-row2 m-mt"><button class="ms-btn" data-ma="shut">Cancel</button><button class="ms-btn primary" data-ma="ts-subgo">Submit week</button></div>`); return false; }
+      if (k === 'ts-subgo') { submit(ME, st.sat); mobSheet(null); toast(`Week submitted to ${BOSS}`); return; }
+      if (k === 'ts-wd') { const w = wk(ME, st.sat); w.status = 'Draft'; w.at = ''; toast('Week withdrawn. You can change it and submit again.'); return; }
+      if (k === 'ts-ask') { const q = +b.dataset.q;
+        if (q === 0) { const g = gapsOf(ME, TODAY)[0]; if (!g) { st.ans = 9; st.said = 'Today has no unlogged time. Nice.'; return; } st.ans = null; openLog({ d: TODAY, f: g.f, t: g.t }); return false; }
+        if (q === 1) { st.ans = st.ans === 1 ? null : 1; return; }
+        if (q === 2) { const L = of(ME, TODAY), end = L.length ? Math.max(...L.map(x => x.t)) : 540, s0 = L.find(e => e.desc === 'Daily sync'), e = put(ME, TODAY, end, end + 15, s0 ? s0.p : OPEN[0].id, '', 'Daily sync');
+          st.ans = null; toast('15m logged on the Daily sync', { action: 'Undo', onAction: () => { E.splice(E.indexOf(e), 1); maBody('ts', true); } }); return; } }
+      if (k === 'ts-say') { const i = b.closest('.tsm-in').querySelector('input'), v = i.value.trim(); if (!v) { i.focus(); return false; }
+        st.ans = 9; st.said = /log|add/i.test(v) ? 'I opened Log time with what I understood. Check it and tap Log time.' : `I looked through your hours: this week you have ${dur(weekMins(ME, CUR))} of ${dur(WEEK_T)}.`;
+        if (/log|add/i.test(v)) { openLog({ desc: v.replace(/^(log|add)\s*/i, '') }); }
+        return; }
+      if (k === 'ts-person') { mobSheet(personSheet(b.dataset.p, st.tsat)); return false; }
+      if (k === 'ts-nudge') { mobSheet(null); toast(`${b.dataset.p.split(' ')[0]} got a reminder to submit ${wkLbl(st.tsat)}`); return false; }
+      if (k === 'ts-remind') { toast(`${MINE.filter(n => late(n, st.tsat)).map(n => n.split(' ')[0]).join(', ')} got a reminder`); return false; }
+      if (k === 'ts-none') return false;
+      return false; } };
+  /* the running timer ticks without redrawing */
+  setInterval(() => { if (!S.run) return; const b = document.querySelector('#ws.mob .m-ma [data-tsl=run] span'); if (b) b.textContent = `Pause (${elapsed()})`; }, 1000);
+})();
+/* Projects on phones: its Timesheets tab opens the Timesheet app */
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('#ws.mob .m-ma[data-id=proj] [data-ma=tab][data-t=ts]'); if (!b || !window.TSX) return;
+  ev.stopPropagation(); ev.preventDefault(); maOpen('ts'); }, true);
 </script>
 </body>
 </html>
