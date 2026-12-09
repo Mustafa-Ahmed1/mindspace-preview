@@ -9756,9 +9756,9 @@ body.calm .st-in{animation:none}
 .ts-wnav b{min-width:112px;text-align:center;font-size:var(--ms-fs-control);font-weight:var(--ms-fw-medium)} /* lint-allow: keeps the arrows still */
 
 /* My week and Team: rows × Saturday to Friday, totals at the end and the bottom; Friday shaded as the weekend */
-.ts-wcard{overflow-x:auto}
+.ms-card.ts-wcard{overflow-x:auto;overscroll-behavior-x:contain}
 .ts-wk{--tk:minmax(220px,1fr);min-width:760px} /* lint-allow: the grid's narrowest width before it scrolls */
-.ts-wk.team{--tk:minmax(200px,1fr)}
+.ts-wk.team{--tk:minmax(200px,1fr);min-width:820px} /* lint-allow: the person column, seven days, Total and Status */
 .ts-wr{display:grid;grid-template-columns:var(--tk) repeat(7,72px) 72px;align-items:stretch;border-top:1px solid var(--ms-line)} /* lint-allow: the day columns */
 .ts-wk.team .ts-wr{grid-template-columns:var(--tk) repeat(7,64px) 64px 104px} /* lint-allow: the day and status columns */
 .ts-wr.hd{border-top:0;font-size:var(--ms-fs-sm);color:var(--ms-mute)}
@@ -9779,7 +9779,7 @@ body.calm .st-in{animation:none}
 .ts-wr .st{justify-content:flex-start}
 .ts-wr.sum{background:var(--ms-bg);font-weight:var(--ms-fw-semibold)}
 .ts-wr.sum .dc.under{color:var(--ms-bad-text)}
-.ts-wr.pr{width:100%;padding:0;border-inline:0;border-bottom:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color var(--ms-t-fast)}
+.ts-wr.pr{width:100%;padding:0;border-inline:0;border-bottom:0;background:var(--ms-panel);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color var(--ms-t-fast)}
 .ts-wr.pr:hover{background:var(--ms-raise)}
 .ts-wr .dc.under{color:var(--ms-bad-text)}
 #ws .ts-cell{width:56px;height:var(--ms-size-control);padding:0 var(--ms-s-2);border:1px solid var(--ms-line);border-radius:var(--ms-r-sm);background:var(--ms-panel);color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:center;transition:border-color var(--ms-t-fast),background-color var(--ms-t-fast)} /* lint-allow: the cell's width */
@@ -9826,6 +9826,35 @@ body.calm .st-in{animation:none}
 
 @container (max-width:880px){.ts-kv.row{gap:var(--ms-s-8)}}
 @media (prefers-reduced-motion:reduce){.ts-pbar i,.ts-bars .b i,.ts-share i{transition:none}}
+
+/* My week (v69): each day's header carries its hours and a thin bar against the 8h target; cells are quiet until you point at them */
+.ts-wk.bars{--tk:minmax(180px,1fr);min-width:784px} /* lint-allow: narrower than this, the grid scrolls sideways */
+.ts-wk.bars .ts-wr{grid-template-columns:var(--tk) repeat(7,minmax(74px,92px)) minmax(86px,104px)} /* lint-allow: the day and total columns shrink to fit "10h 45m" */
+.ts-wk.bars .ts-wr.add{display:block}
+.ts-wr.hd.bars .dc,.ts-wr.hd.bars .tot{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:var(--ms-s-2);padding:var(--ms-s-6) var(--ms-s-4) var(--ms-s-5);text-align:start}
+.ts-wr.hd.bars small{font-size:var(--ms-fs-caption);color:var(--ms-mute)}
+.ts-wr.hd.bars b{font-size:var(--ms-fs-lg);font-weight:var(--ms-fw-semibold);color:var(--ms-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ts-wr.hd.bars .we b,.ts-wr.hd.bars .up b{font-weight:var(--ms-fw-regular);color:var(--ms-mute)}
+.ts-wr.hd.bars .now small,.ts-wr.hd.bars .now b{color:var(--ms-accent-ink,var(--ms-accent))}
+.ts-wr.hd.bars .now{box-shadow:inset 0 2px 0 var(--ms-accent)}
+.ts-db{display:block;height:3px;border-radius:var(--ms-r-pill);background:var(--ms-raise);overflow:hidden} /* lint-allow: a hairline bar */
+.ts-db i{display:block;width:calc(var(--w) * 1%);height:100%;border-radius:inherit;background:var(--ms-accent);transition:width var(--ms-t) var(--ms-e-soft)}
+.ts-wr.hd.bars .bad .ts-db i{background:var(--ms-red)}
+.ts-wr.hd.bars .we .ts-db,.ts-wr.hd.bars .up .ts-db{opacity:.5}
+.ts-wk.bars .ts-wr>.dc,.ts-wk.bars .ts-wr>.tot{justify-content:flex-start;text-align:start}
+.ts-wk.bars .ts-wr:not(.hd)>.tot{padding-inline:var(--ms-s-4);font-variant-numeric:tabular-nums}
+.ts-wk.bars .ts-wr>.dc.now{background:color-mix(in srgb,var(--ms-accent) 6%,transparent)}
+.ts-wk.bars .ts-cv{padding-inline:var(--ms-s-4);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.ts-db i{transition:none}}
+/* when the grid scrolls sideways, the project and task (or person) column stays put */
+.ts-wk .ts-wr{background:var(--ms-panel)}
+.ts-wk .ts-wr>.tk{position:sticky;inset-inline-start:0;z-index:1;background:inherit}
+.ms-card.ts-wcard:has(.ts-wk) .ts-wr>.tk{box-shadow:inset -1px 0 0 var(--ms-line)}
+/* My week's cells: the whole cell is the field, with no border; pointing tints it, focus adds an accent line at its foot */
+.ts-wk.bars .ts-wr:not(.hd)>.dc{padding:0;align-items:stretch}
+#ws .ts-wk.bars .ts-cell{width:100%;height:auto;min-height:100%;padding:0 var(--ms-s-4);border:0;border-radius:0;background:transparent;text-align:start;transition:background-color var(--ms-t-fast),box-shadow var(--ms-t-fast)}
+#ws .ts-wk.bars .ts-cell:hover:not(:disabled){background:var(--ms-row-hover)}
+#ws .ts-wk.bars .ts-cell:focus{background:var(--ms-tint);box-shadow:inset 0 -2px 0 var(--ms-accent)}
 /* ---------- Timesheet on phones (js/57-timesheet-phone.js): Today · Entries · Team ----------
    Reuses the desktop app's timeline, entry rows, day bars and share bars (56-timesheet.css) and the phone parts of Time off and Attendance (.tom-*, .atm-*). */
 #ws.mob .tsm-track{display:flex;flex-direction:column;gap:var(--ms-s-4)}
@@ -30921,21 +30950,28 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
   const rowsOf = (who, sat) => { const L = weekE(who, sat), keys = [...new Set(L.map(e => rowKey(e.p, e.task)))]; (who === ME ? S.rows[sat] || [] : []).forEach(k => { if (!keys.includes(k)) keys.push(k); });
     return keys.map(k => { const [p, t] = k.split('|'); return { k, p, t }; }).sort((a, b) => pName(a.p).localeCompare(pName(b.p))); };
   const cellMins = (who, k, d) => minsOf(E.filter(e => e.who === who && e.d === d && rowKey(e.p, e.task) === k));
+  /* a cell's hours as h:mm (2, 0:30, 4:45), the way you can type them */
+  const hmm = m => { m = Math.round(m); if (!m) return ''; const h = Math.floor(m / 60), r = m % 60; return r ? `${h}:${String(r).padStart(2, '0')}` : String(h); };
+  /* a day's header: the day, its hours and a thin bar against the 8h target (lit today, red when a past day is short, none on the weekend) */
+  const dayKind = (who, d) => weekend(d) ? 'we' : d > TODAY ? 'up' : d === TODAY ? 'now' : dayMins(who, d) >= TARGET ? 'ok' : 'bad';
+  const dayHead = (who, d) => { const m = dayMins(who, d), k = dayKind(who, d);
+    return `<span class="dc ${k}" data-dh="${d}"><small>${DOW[dow(d)]} ${D(d).getDate()}</small><b>${k === 'we' ? 'Weekend' : k === 'up' ? '–' : dur(m) || '0h'}</b><span class="ts-db" aria-hidden="true"><i style="--w:${k === 'we' || k === 'up' ? 0 : Math.min(100, m / TARGET * 100)}"></i></span></span>`; };
+  const weekHead = (who, sat) => { const m = weekMins(who, sat);
+    return `<span class="tot" data-wh><small>Total</small><b>${dur(m) || '0h'}</b><span class="ts-db" aria-hidden="true"><i style="--w:${Math.min(100, m / WEEK_T * 100)}"></i></span></span>`; };
   function grid(who, sat, edit){
     const dd = daysOf(sat), R = rowsOf(who, sat);
-    const head = `<div class="ts-wr hd"><span class="tk">Project and task</span>${dd.map(d => `<span class="dc${weekend(d) ? ' we' : ''}${d === TODAY ? ' now' : ''}"><b>${DOW[dow(d)]}</b><small>${weekend(d) ? 'Weekend' : D(d).getDate() + ' ' + MON[D(d).getMonth()]}</small></span>`).join('')}<span class="tot">Total</span></div>`;
+    const head = `<div class="ts-wr hd bars"><span class="tk">Project and task</span>${dd.map(d => dayHead(who, d)).join('')}${weekHead(who, sat)}</div>`;
     const row = r => { const tk = r.t && T(r.t);
       return `<div class="ts-wr" data-row="${r.k}"><span class="tk"><i style="--c:${colOf(r.p)}"></i><span class="nm"><b>${esc(tk ? tk.subject : pName(r.p))}</b><small>${esc(tk ? pName(r.p) : 'No task')}</small></span></span>
-        ${dd.map(d => { const m = cellMins(who, r.k, d); return `<span class="dc${weekend(d) ? ' we' : ''}${d === TODAY ? ' now' : ''}">${edit ? `<input class="ts-cell" inputmode="decimal" value="${hnum(m)}" placeholder="–" aria-label="${esc(`${tk ? tk.subject : pName(r.p)}, ${dayLong(d)}, hours`)}" data-row="${r.k}" data-d="${d}"${d > TODAY ? ' disabled' : ''}>` : `<span class="ts-cv">${hnum(m) || '–'}</span>`}</span>`; }).join('')}
-        <span class="tot" data-tot="${r.k}">${hnum(minsOf(E.filter(e => e.who === who && dd.includes(e.d) && rowKey(e.p, e.task) === r.k))) || '0'}</span></div>`; };
-    const sums = `<div class="ts-wr sum"><span class="tk">Total</span>${dd.map(d => { const m = dayMins(who, d), under = !weekend(d) && d < TODAY && m < TARGET; return `<span class="dc${weekend(d) ? ' we' : ''}${d === TODAY ? ' now' : ''}${under ? ' under' : ''}" data-dsum="${d}">${hnum(m) || '0'}</span>`; }).join('')}<span class="tot" data-wsum>${hnum(weekMins(who, sat)) || '0'}</span></div>`;
-    return `<div class="ts-wk${edit ? '' : ' ro'}" data-who="${esc(who)}" data-sat="${sat}">${head}${R.map(row).join('')}${edit ? `<div class="ts-wr add"><button type="button" class="ts-addr" data-ts="addrow">${ic('plus', 15)}Add a task</button></div>` : ''}${!R.length && !edit ? '<p class="ts-none">Nothing logged this week.</p>' : ''}${sums}</div>`; }
-  const weekFoot = (who, sat) => { const L = weekE(who, sat), m = minsOf(L);
-    return `<div class="ts-wfoot"><div class="ts-kv row"><div><span>Logged</span><b data-wlog>${dur(m)}</b></div><div><span>Target</span><b>${dur(WEEK_T)}</b></div><div><span>Billable</span><b data-wbill>${billPct(L)}%</b></div></div><span class="sp"></span>`; };
+        ${dd.map(d => { const m = cellMins(who, r.k, d); return `<span class="dc ${dayKind(who, d)}">${edit && !weekend(d) ? `<input class="ts-cell" inputmode="decimal" value="${hmm(m)}" aria-label="${esc(`${tk ? tk.subject : pName(r.p)}, ${dayLong(d)}, hours`)}" data-row="${r.k}" data-d="${d}"${d > TODAY ? ' disabled' : ''}>` : `<span class="ts-cv">${hmm(m)}</span>`}</span>`; }).join('')}
+        <span class="tot" data-tot="${r.k}">${dur(minsOf(E.filter(e => e.who === who && dd.includes(e.d) && rowKey(e.p, e.task) === r.k))) || '0h'}</span></div>`; };
+    return `<div class="ts-wk bars${edit ? '' : ' ro'}" data-who="${esc(who)}" data-sat="${sat}">${head}${R.map(row).join('')}${edit ? `<div class="ts-wr add"><button type="button" class="ts-addr" data-ts="addrow">${ic('plus', 15)}Add a task</button></div>` : ''}${!R.length && !edit ? '<p class="ts-none">Nothing logged this week.</p>' : ''}</div>`; }
+  const weekSub = (who, sat) => { const L = weekE(who, sat); return `${dur(minsOf(L)) || '0h'} of ${dur(WEEK_T)} · ${billPct(L)}% billable`; };
   function myWeek(){ const sat = S.sat, w = wk(ME, sat), edit = w.status !== 'Submitted';
     const act = edit ? UI.btn({ label: 'Submit week', kind: 'primary', icon: ic('send', 15), attrs: { 'data-ts': 'submit' } }) : UI.btn({ label: 'Withdraw', attrs: { 'data-ts': 'withdraw' } });
-    return UI.ptitle({ title: 'My week', sub: edit ? (late(ME, sat) ? 'Not submitted yet. It was due last Thursday.' : 'Type the hours in a cell. Friday is the weekend.') : `Submitted to ${BOSS} on ${dayLbl(w.at)}.`, tools: weekNav('sat', sat) + stTag(ME, sat) })
-      + `<div class="to-page ts-page">${UI.card(grid(ME, sat, edit) + weekFoot(ME, sat) + act + '</div>', { flush: true, cls: 'ts-wcard' })}</div>`; }
+    const note = edit ? (late(ME, sat) ? ' · It was due last Thursday.' : '') : ` · Submitted to ${BOSS} on ${dayLbl(w.at)}`; S.wnote = note;
+    return UI.ptitle({ title: 'My week', sub: weekSub(ME, sat) + note, tools: weekNav('sat', sat) + stTag(ME, sat) + act })
+      + `<div class="to-page ts-page">${UI.card(grid(ME, sat, edit), { flush: true, cls: 'ts-wcard' })}</div>`; }
 
   /* By project */
   function byProject(){ const sat = S.psat, L = weekE(ME, sat), tot = minsOf(L), ps = [...new Set(L.map(e => e.p))].map(p => ({ p, m: minsOf(L.filter(e => e.p === p)) })).sort((a, b) => b.m - a.m);
@@ -31039,11 +31075,11 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     let diff = mins - minsOf(L);
     if (diff > 0) { const day = of(ME, d), end = day.length ? Math.max(...day.map(e => e.t)) : 540; put(ME, d, end, end + diff, p, task); }
     while (diff < 0 && L.length) { const e = L.pop(), len = e.t - e.f; if (len <= -diff) { E.splice(E.indexOf(e), 1); diff += len; } else { e.t += diff; diff = 0; } } }
-  const totals = () => { const g = document.querySelector(`${IN} .ts-wk`); if (!g) return; const sat = g.dataset.sat, dd = daysOf(sat);
-    g.querySelectorAll('[data-tot]').forEach(c => { c.textContent = hnum(minsOf(E.filter(e => e.who === ME && dd.includes(e.d) && rowKey(e.p, e.task) === c.dataset.tot))) || '0'; });
-    g.querySelectorAll('[data-dsum]').forEach(c => { const d = c.dataset.dsum, m = dayMins(ME, d); c.textContent = hnum(m) || '0'; c.classList.toggle('under', !weekend(d) && d < TODAY && m < TARGET); });
-    const ws = g.querySelector('[data-wsum]'); if (ws) ws.textContent = hnum(weekMins(ME, sat)) || '0';
-    const L = weekE(ME, sat), a = document.querySelector(`${IN} [data-wlog]`), b = document.querySelector(`${IN} [data-wbill]`); if (a) a.textContent = dur(minsOf(L)); if (b) b.textContent = billPct(L) + '%'; };
+  const totals = () => { const g = document.querySelector(`${IN} .ts-wk.bars`); if (!g) return; const sat = g.dataset.sat, dd = daysOf(sat);
+    g.querySelectorAll('[data-tot]').forEach(c => { c.textContent = dur(minsOf(E.filter(e => e.who === ME && dd.includes(e.d) && rowKey(e.p, e.task) === c.dataset.tot))) || '0h'; });
+    g.querySelectorAll('[data-dh]').forEach(c => { const d = c.dataset.dh, k = dayKind(ME, d), m = dayMins(ME, d); c.className = 'dc ' + k; c.querySelector('b').textContent = k === 'we' ? 'Weekend' : k === 'up' ? '–' : dur(m) || '0h'; c.querySelector('i').style.setProperty('--w', k === 'we' || k === 'up' ? 0 : Math.min(100, m / TARGET * 100)); });
+    const wh = g.querySelector('[data-wh]'), wm = weekMins(ME, sat); if (wh) { wh.querySelector('b').textContent = dur(wm) || '0h'; wh.querySelector('i').style.setProperty('--w', Math.min(100, wm / WEEK_T * 100)); }
+    const sub = document.querySelector(`${IN} .ms-ptitle p`); if (sub) sub.textContent = weekSub(ME, sat) + (S.wnote || ''); };
 
   const flash = id => { S.hl = id; setTimeout(() => { S.hl = null; }, 1300); };
   const go = g => { X.an = [g, -1]; redraw(true); };
@@ -31071,11 +31107,11 @@ const ST_LOGO = {"gmail":["EA4335","M24 5.457v13.909c0 .904-.732 1.636-1.636 1.6
     if ((m = v.match(/^(\d+):(\d{1,2})$/))) return +m[1] * 60 + +m[2]; if ((m = v.match(/^(\d+)\s*m$/))) return +m[1];
     const n = parseFloat(v.replace(',', '.')); return isNaN(n) || n < 0 ? null : Math.round(n * 60 / 5) * 5; };
   document.addEventListener('change', ev => { const c = ev.target.closest && ev.target.closest(`${IN} .ts-cell`); if (!c) return;
-    const m = parseH(c.value), d = c.dataset.d; if (m == null || m > 24 * 60) { c.value = hnum(cellMins(ME, c.dataset.row, d)); toast('Type hours, like 2.5 or 2:30'); return; }
-    setCell(c.dataset.row, d, m); c.value = hnum(m); totals(); });
+    const m = parseH(c.value), d = c.dataset.d; if (m == null || m > 24 * 60) { c.value = hmm(cellMins(ME, c.dataset.row, d)); toast('Type hours, like 2.5 or 2:30'); return; }
+    setCell(c.dataset.row, d, m); c.value = hmm(m); totals(); });
   document.addEventListener('keydown', ev => { const c = ev.target.closest && ev.target.closest(`${IN} .ts-cell`); if (!c) return;
     if (ev.key === 'Enter') { ev.preventDefault(); c.blur(); }
-    if (ev.key === 'Escape') { ev.stopPropagation(); c.value = hnum(cellMins(ME, c.dataset.row, c.dataset.d)); c.blur(); } });
+    if (ev.key === 'Escape') { ev.stopPropagation(); c.value = hmm(cellMins(ME, c.dataset.row, c.dataset.d)); c.blur(); } });
   document.addEventListener('focusin', ev => { const c = ev.target.closest && ev.target.closest(`${IN} .ts-cell`); if (c) c.select(); });
   document.addEventListener('input', ev => { const f = ev.target.closest && ev.target.closest(`${IN} [data-tsq]`); if (!f) return; S.q = f.value; const q = f.value.trim().toLowerCase();
     document.querySelectorAll(`${IN} .ts-day`).forEach(sec => { let n = 0; sec.querySelectorAll('.ts-er[data-q]').forEach(r => { r.hidden = !!q && !r.dataset.q.includes(q); n += !r.hidden; }); sec.hidden = !n; });
